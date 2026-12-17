@@ -150,11 +150,11 @@ sents:[
 ['« Itaque|itaque| gladium|gladius|acc dēposuit|depono|v3s,perf et|et|conj tōtam|totus|adj,acc noctem|nox|acc,time,decl3 cum|cum|prepabl sociīs|socius|ablpl,prepabl maerēbat|maereo|v3s,impf . »','"So he put down his sword and spent the whole night grieving with his comrades."'],
 ['Claudia|claudia|nom oculōs|oculus|accpl manibus|manus|ablpl,ablmeans,decl4 tegit|tego|v3s : « Ō|o| fābulam|fabula|acc terribilem|terribilis|adj,acc,decl3 ! » Mārcus|marcus|nom autem|autem| : « Nōlī|nolo|imp,noli verērī|vereor|inf,dep , soror|soror|voc,decl3 ! Ulixēs|ulixes|nom,decl3 Cyclōpem|cyclops|acc,decl3 vincet|vinco|v3s,fut ; ego|ego|nom,pers putō|puto|v1s Ulixem|ulixes|acc,decl3,indst effugitūrum|effugio|futptc,acc,futinf,inf6,indst esse|sum|inf,futinf,inf6,indst . »','Claudia covers her eyes with her hands: "What a terrifying story!" But Marcus: "Don\'t be afraid, sister! Ulysses will beat the Cyclops; I think Ulysses will escape."']],
 comp:[
-['Quālis erat Cyclōps?',['Ingēns, cum ūnō oculō in fronte.','Parvus et timidus.','Pulcher et benignus.'],'v:cyclops'],
+['Quālis erat Cyclōps?',['Ingēns, cum ūnō oculō in fronte.','Parvus, cum duōbus oculīs in fronte.','Pulcher et benignus, sīcut hospes.'],'v:cyclops'],
 ['Quōmodo Cyclōps exitum clausit?',['Saxō ingentī.','Iānuā ligneā.','Fūnibus.'],'v:exitus'],
 ['Quid Ulixēs ā Cyclōpe petīvit?',['Auxilium.','Cāseum.','Nāvem.'],'v:auxilium'],
 ['Quis est pater Cyclōpis?',['Neptūnus.','Iuppiter.','Ulixēs.'],'v:neptunus'],
-['Cūr Ulixēs Cyclōpem nōn necāvit?',['Saxum ab exitū movēre nōn poterant.','Gladium nōn habēbat.','Cyclōps nōn dormiēbat.'],'v:neco']],
+['Cūr Ulixēs Cyclōpem nōn necāvit?',['Saxum ab exitū movēre nōn poterant.','Gladium in nāve relīquerat.','Cyclōps nōn dormiēbat.'],'v:neco']],
 form:[
 ['Ulixēs prō sociīs ___ est.',['locūtus','loquēns','loquī'],'g:deptemp','Ulysses spoke for his comrades.'],
 ['Sociī Cyclōpem procul cōnspicātī ___.',['erant','erat','eram'],'g:deptemp','The comrades had caught sight of the Cyclops from far off.'],
@@ -183,7 +183,7 @@ comp:[
 ['Quid Ulixēs in antrō invēnerat?',['Pālum longum.','Gladium novum.','Fūnem.'],'g:plpf'],
 ['Quid Ulixēs Cyclōpī dedit?',['Vīnum dulce.','Cāseum.','Agnum.'],'v:vinum'],
 ['Quod nōmen sibi dedit Ulixēs?',['Nēmō.','Polyphēmus.','Neptūnus.'],'v:nemo'],
-['Quid Cyclōps Ulixī pollicitus est?',['Nēminem post omnēs edere.','Eum līberāre.','Eī nāvem dare.'],'v:polliceor'],
+['Quid Cyclōps Ulixī pollicitus est?',['Nēminem post omnēs edere.','Eum ex antrō līberāre.','Eī vīnum dulce dare.'],'v:polliceor'],
 ['Cūr cēterī Cyclōpēs abiērunt?',['Putāvērunt Polyphēmum ā deō pūnītum esse.','Ulixem et sociōs eius valdē timēbant.','Dormīre volēbant, nam nox erat.'],'g:inf6']],
 form:[
 ['Ulixēs sociōs hortātus ___.',['est','sunt','erat'],'g:deptemp','Ulysses urged on his comrades.'],
@@ -211,7 +211,7 @@ sents:[
 ['Līberī|liberi|nompl , etsī|etsi|etsi invītī|invitus|adj,nompl , surgunt|surgo|v3p et|et|conj cubitum|cubo|supine,acc eunt|eo|v3p ; Ferōx|ferox|nom eōs|is|accpl,isea sequitur|sequor|dep,v3s .','The children, although unwilling, get up and go to bed; Ferox follows them.']],
 comp:[
 ['Cūr Polyphēmus ovēs manibus tangēbat?',['Graecōs capere volēbat.','Ovēs numerāre volēbat.','Frīgidus erat.'],'v:tango'],
-['Quōmodo sociī ex antrō ēgressī sunt?',['Sub ventribus ovium ligātī.','Per fenestram.','Saxum remōvērunt.'],'g:deptemp'],
+['Quōmodo sociī ex antrō ēgressī sunt?',['Sub ventribus ovium ligātī.','Saxum ab exitū remōvērunt.','Cyclōpem dormientem necāvērunt.'],'g:deptemp'],
 ['Quid putāverant sociī quī nāvēs custōdiēbant?',['Amīcōs mortuōs esse.','Amīcōs domum redīsse.','Cyclōpem bonum esse.'],'g:inf6'],
 ['Quid Ulixēs ē nāve clāmāvit?',['Nōmen suum vērum.','Nōmen Neptūnī.','Nihil.'],'v:derideo'],
 ['Quid Polyphēmus precātus est?',['"Pater, Ulixem pūnī!"','"Pater, dā mihi oculum novum!"','"Pater, servā Ulixem!"'],'v:precor'],

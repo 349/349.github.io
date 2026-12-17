@@ -18,7 +18,7 @@ seq:['Sequence of tenses','present main verb → present subjunctive; past main 
 M.ln=Object.assign(M.ln||{},{subjimpf:'Coniūnctīvus imperfectī',result:'ut cōnsecūtīvum',seq:'Cōnsecūtiō temporum'});
 
 Object.assign(M.lex,{
-angustus:['angustus, -a, -um','nōn lātus','nārrow'],
+angustus:['angustus, -a, -um','nōn lātus','narrow'],
 periculosus:['perīculōsus, -a, -um','plēnus perīculī','dangerous'],
 operio:['operiō, operīre, -uisse, -ertum','tegere','cover'],
 tono:['tonō, tonāre, -uisse','sonum magnum facere (dē caelō)','thunder'],
@@ -78,9 +78,9 @@ sents:[
 ['Mārcus|marcus|nom : « Ego|ego|nom,pers nōn|non|conj timeō|timeo|v1s ! » Aurēlia|aurelia|nom rīdet|rideo|v3s : « Herī|heri| tamen|tamen| , ubi|ubi| tonuit|tono|v3s,perf , tam|tam| timidus|timidus|adj erās|sum|esse,impf,v2s ut|ut2|result sub|sub|prepabl lectō|lectus|abl,prepabl latērēs|lateo|v2s,subjimpf,result ! »','Marcus: "I\'m not afraid!" Aurelia laughs: "Yet yesterday, when it thundered, you were so frightened that you hid under the bed!"'],
 ['Titus|titus|nom pergit|pergo|v3s : « Gubernātor|gubernator|nom,decl3 , ut|ut2|ut nāvem|navis|acc,decl3 servāret|servo|v3s,subjimpf,ut,seq , nautīs|nauta|dat imperāvit|impero|v3s,perf ut|ut2|indcmd vēlum|velum|acc contraherent|contraho|v3p,subjimpf,indcmd et|et|conj ad|ad|adacc rēmōs|remus|accpl,adacc sedērent|sedeo|v3p,subjimpf,indcmd . »','Titus goes on: "The helmsman, to save the ship, ordered the sailors to take in the sail and sit at the oars."']],
 comp:[
-['Quid līberī patrem ōrant?',['Ut dē nāvigātiōne suā nārret.','Ut sēcum lūdat.','Ut in urbem redeat.'],'g:indcmd'],
+['Quid līberī patrem ōrant?',['Ut dē nāvigātiōne suā nārret.','Ut sēcum in vīneā labōret.','Ut dōna ē Graeciā ostendat.'],'g:indcmd'],
 ['Quam angustum erat fretum?',['Tam angustum ut ab utrāque parte terra vidērētur.','Tam lātum ut nūlla terra vidērētur.','Nōn angustum, sed lātum et tranquillum.'],'g:result'],
-['Quid gubernātor nautīs prīmum imperāvit?',['Ut dīligenter vigilārent.','Ut dormīrent.','Ut cantārent.'],'g:subjimpf'],
+['Quid gubernātor nautīs prīmum imperāvit?',['Ut dīligenter vigilārent.','Ut vēlum contraherent.','Ut fortiter rēmigārent.'],'g:subjimpf'],
 ['Quantus erat ventus?',['Tantus ut nēmō stāre posset.','Tam lēnis ut nautae cantārent.','Nūllus.'],'g:result'],
 ['Cūr Titus animum fortem ostendēbat?',['Nē nautae dēspērārent.','Ut fīliī eum laudārent.','Quia nihil timēbat.'],'g:ut']],
 form:[
@@ -105,8 +105,8 @@ sents:[
 ['Gāius|gaius|nom : « Quid|quis|quis tum|tum| fēcistis|facio|v2p,perf ? » Titus|titus|nom : « Gubernātor|gubernator|nom,decl3 nōs|nos|acc,pers monuit|moneo|v3s,perf nē|ne3|indcmd,seq dēsinerēmus|desino|v1p,subjimpf,indcmd,seq : ‹ Nōlīte|nolo|impl,noli dēspērāre|despero|inf ! Lūx|lux|nom,decl3 mox|mox| veniet|venio|v3s,fut . › »','Gaius: "What did you do then?" Titus: "The helmsman warned us not to stop: \'Don\'t despair! Daylight will come soon.\'"']],
 comp:[
 ['Cūr nāvis flūctūs superāre nōn poterat?',['Mercibus tam gravis erat.','Vēlum nūllum habēbat.','Gubernātor dormiēbat.'],'g:result'],
-['Quid gubernātor Titum rogāvit?',['Ut nautīs permitteret mercēs in mare iacere.','Ut Neptūnō sacrificāret.','Ut ad rēmōs sedēret.'],'g:subjimpf'],
-['Cūr Titus permīsit?',['Vīta nautārum eī cārior erat quam pecūnia.','Mercēs nūllīus pretiī erant.','Neptūnus eum iussit.'],'v:vita'],
+['Quid gubernātor Titum rogāvit?',['Ut nautīs permitteret mercēs in mare iacere.','Ut Neptūnō in portū sacrificāret.','Ut ipse ad rēmōs cum nautīs sedēret.'],'g:subjimpf'],
+['Cūr Titus permīsit?',['Vīta nautārum eī cārior erat quam pecūnia.','Mercēs eius nūllīus pretiī erant.','Neptūnus ipse eum id facere iussit.'],'v:vita'],
 ['Quid fēcērunt omnēs, ubi fulmen cecidit?',['In genua cecidērunt et deōs precātī sunt.','In mare saluērunt et ad lītus natāvērunt.','Rīsērunt et cantāre coepērunt.'],'g:result'],
 ['Quid gubernātor nautās monuit?',['Nē dēsinerent.','Ut dormīrent.','Ut nāvem relinquerent.'],'g:indcmd']],
 form:[
@@ -130,8 +130,8 @@ sents:[
 ['Aurēlia|aurelia|nom : « Et|et|conj nōs|nos|nom,pers hīc|hic2| tam|tam| sollicitae|sollicitus|adj,nompl erāmus|sum|esse,impf,v1p ut|ut2|result noctū|noctu| dormīre|dormio|inf nōn|non|conj possēmus|possum|poss,v1p,subjimpf,result ! Deīs|deus|dat grātiās|gratia|accpl agō|ago|v1s , quod|quod| salvus|salvus|adj rediistī|redeo|v2s,perf . »','Aurelia: "And we here were so anxious that we could not sleep at night! I thank the gods that you have come back safe."'],
 ['Titus|titus|nom uxōrem|uxor|acc,decl3 amplectitur|amplector|dep,v3s : « Mare|mare|nom,neut3 , ut|ut|ut vidētis|video|v2p , magnam|magnus|adj,acc potestātem|potestas|acc,decl3 habet|habeo|v3s ; nēmō|nemo|nom tam|tam| fortis|fortis|adj,decl3 est|sum|esse ut|ut2|result id|is|acc,isea nōn|non|conj timeat|timeo|v3s,subjpr,result . »','Titus hugs his wife: "The sea, as you see, has great power; no one is so brave that he does not fear it."']],
 comp:[
-['Quid accidit, ubi lūx vēnit?',['Ventus adeō cecidit ut mare tranquillum esset.','Procella maior facta est quam anteā.','Nāvis in fluctibus mersa est.'],'g:result'],
-['Cūr turba in lītore stābat?',['Fāma nāvem naufragium fēcisse per oppidum ierat.','Rēx cum mīlitibus advēnerat.','Diēs fēstus erat et lūdī parābantur.'],'v:fama'],
+['Quid accidit, ubi lūx vēnit?',['Ventus adeō cecidit ut mare tranquillum esset.','Procella maior facta est quam anteā.','Nāvis in flūctibus mersa est.'],'g:result'],
+['Cūr turba in lītore stābat?',['Fāma nāvem naufragium fēcisse per oppidum ierat.','Rēx cum mīlitibus multīs in oppidum advēnerat.','Diēs fēstus erat et lūdī in lītore parābantur.'],'v:fama'],
 ['Quid prīnceps servīs imperāvit?',['Ut nautīs cibum et vestēs siccās darent.','Ut nāvem frāctam celeriter vēnderent.','Ut tībiā canerent et cantārent.'],'g:subjimpf'],
 ['Cūr Titus ad āram Neptūnī iit?',['Ut vōtum solveret.','Ut nāvem reficeret.','Ut fugeret.'],'g:ut'],
 ['Quanta erat laetitia nautārum?',['Tanta ut alius alium amplecterētur.','Nūlla, nam nāvis āmissa erat.','Parva, quia fessī erant.'],'g:result']],
@@ -152,25 +152,25 @@ sents:[
 ['In|in|inabl prīmā|primus|adj,ordn,abl pāginā|pagina|inabl Gāius|gaius|nom dicta|dictum|accpl patris|pater|gen,decl3 scrībit|scribo|v3s : « Vīta|vita|nom hominum|homo|gen,decl3 cārior|carus|adj,comp est|sum|esse quam|quam2| aurum|aurum|nom . » « Nēmō|nemo|nom tam|tam| fortis|fortis|adj,decl3 est|sum|esse ut|ut2|result mare|mare|acc,neut3 nōn|non|conj timeat|timeo|v3s,subjpr,result . »','On the first page Gaius writes his father\'s sayings: "Human life is dearer than gold." "No one is so brave that he does not fear the sea."'],
 ['Deinde|deinde| dē|de|prepabl avō|avus|abl,prepabl scrībit|scribo|v3s : « Avus|avus|nom tam|tam| sapiēns|sapiens|adj,nom,decl3 est|sum|esse ut|ut2|result omnēs|omnis|adj,nompl,decl3 eum|is|acc,isea libenter|libenter|adv audiant|audio|v3p,subjpr,result ; colōnīs|colonus|dat imperat|impero|v3s ut|ut2|indcmd labōrent|laboro|v3p,subjpr,indcmd , sed|sed|conj numquam|numquam| īrātus|iratus|adj est|sum|esse . »','Then he writes about Grandfather: "Grandfather is so wise that everyone listens to him gladly; he orders the farmhands to work, but he is never angry."'],
 ['Mārcus|marcus|nom , quī|qui|nom,rel libellum|libellus|acc spectat|specto|v3s , clāmat|clamo|v3s : « Scrībe|scribo|imp etiam|etiam| dē|de|prepabl mē|ego|abl,pers,prepabl ! Scrībe|scribo|imp mē|ego|acc,pers,indst tam|tam| fortem|fortis|adj,acc,decl3 esse|sum|inf,indst ut|ut2|result nihil|nihil|acc timeam|timeo|v1s,subjpr,result ! »','Marcus, who is looking at the little book, shouts: "Write about me too! Write that I am so brave that I fear nothing!"'],
-['Gāius|gaius|nom rīdet|rideo|v3s et|et|conj scrībit|scribo|v3s : « Mārcus|marcus|nom herī|heri| tam|tam| fortis|fortis|adj,decl3 erat|sum|esse,impf ut|ut2|result tonitrū|tonitrus|abl,ablmeans,decl4 audītō|audio|perf,pass,perfpass,abl,ablabs sub|sub|prepabl lectum|lectus|acc fugeret|fugio|v3s,subjimpf,result . »','Gaius laughs and writes: "Yesterday Marcus was so brave that, on hearing the thunder, he fled under the bed."'],
+['Gāius|gaius|nom rīdet|rideo|v3s et|et|conj scrībit|scribo|v3s : « Mārcus|marcus|nom nūper|nuper| tam|tam| fortis|fortis|adj,decl3 erat|sum|esse,impf ut|ut2|result tonitrū|tonitrus|abl,ablmeans,decl4 audītō|audio|perf,pass,perfpass,abl,ablabs sub|sub|prepabl lectum|lectus|acc fugeret|fugio|v3s,subjimpf,result . »','Gaius laughs and writes: "Recently Marcus was so brave that, on hearing the thunder, he fled under the bed."'],
 ['Mārcus|marcus|nom īrātus|iratus|adj libellum|libellus|acc rapere|rapio|inf cōnātur|conor|dep,v3s , sed|sed|conj Gāius|gaius|nom eum|is|acc,isea tam|tam| altē|alte|adv tollit|tollo|v3s ut|ut2|result frāter|frater|nom,decl3 parvus|parvus|adj eum|is|acc,isea attingere|attingo|inf nōn|non|conj possit|possum|poss,v3s,subjpr,result .','Marcus angrily tries to snatch the little book, but Gaius lifts it so high that his little brother cannot reach it.'],
 ['Avus|avus|nom , quī|qui|nom,rel omnia|omnis|accpl,decl3 audīvit|audio|v3s,perf , dīcit|dico|v3s : « Dēsinite|desino|impl , puerī|puer|voc ! Hoc|hic|acc,hic quoque|quoque| dictum|dictum|acc in|in|inabl libellō|libellus|inabl scrībe|scribo|imp , Gāī|gaius|voc : nēmō|nemo|nom tam|tam| fortis|fortis|adj,decl3 est|sum|esse ut|ut2|result numquam|numquam| timeat|timeo|v3s,subjpr,result . »','Grandfather, who has heard everything, says: "Stop it, boys! Write this saying in your little book too, Gaius: no one is so brave that he is never afraid."'],
 ['Mārcus|marcus|nom tacet|taceo|v3s ; deinde|deinde| , ut|ut2|ut frātrī|frater|dat,decl3 placeat|placeo|v3s,subjpr,ut , dīcit|dico|v3s : « Scrībe|scribo|imp quod|qui|acc,rel vīs|volo|v2s,volo , Gāī|gaius|voc ; sed|sed|conj legere|lego|inf mihi|ego|dat,pers licet|licet|v3s ? »','Marcus is quiet; then, to please his brother, he says: "Write what you want, Gaius; but may I read it?"']],
 comp:[
 ['Cūr Gāius omnia in libellō scrībit?',['Nē oblīvīscātur.','Ut Mārcum vexet.','Quia magister iubet.'],'g:ut'],
-['Quantā cūrā Gāius scrībit?',['Tantā ut nihil omittat.','Nūllā.','Parvā.'],'g:result'],
-['Quālis est avus, ut Gāius scrībit?',['Tam sapiēns ut omnēs eum libenter audiant.','Tam īrātus ut omnēs eum timeant.','Tam piger ut numquam labōret.'],'g:result'],
+['Quantā cūrā Gāius scrībit?',['Tantā ut nihil omittat.','Tam parvā ut multa omittat.','Nūllā, quia piger est.'],'g:result'],
+['Quālis est avus, ut Gāius scrībit?',['Tam sapiēns ut omnēs eum libenter audiant.','Tam īrātus ut omnēs eum valdē timeant.','Tam piger ut numquam in agrīs labōret.'],'g:result'],
 ['Cūr Mārcus libellum attingere nōn potest?',['Gāius eum tam altē tollit.','Libellus in arcā est.','Mārcus dormit.'],'g:result'],
-['Quod dictum avus Gāium scrībere iubet?',['Nēminem tam fortem esse ut numquam timeat.','Vītam cāriōrem esse quam aurum.','Mare tranquillum esse.'],'v:dictum']],
+['Quod dictum avus Gāium scrībere iubet?',['Nēminem tam fortem esse ut numquam timeat.','Vītam hominis cāriōrem esse quam aurum.','Mare aestāte semper tranquillum esse.'],'v:dictum']],
 form:[
 ['Scrībō nē ___.',['oblīvīscar','oblīvīscerer','oblīvīscor'],'g:subjpr','I write so that I don\'t forget.'],
 ['Avus tam sapiēns est ut omnēs eum ___.',['audiant','audīrent','audiunt'],'g:seq','Grandfather is so wise that everyone listens to him.'],
-['Mārcus herī tam fortis erat ut sub lectum ___.',['fugeret','fugiat','fugit'],'g:seq','Yesterday Marcus was so brave that he fled under the bed.'],
+['Mārcus nūper tam fortis erat ut sub lectum ___.',['fugeret','fugiat','fugit'],'g:seq','Recently Marcus was so brave that he fled under the bed.'],
 ['Gāius eum tam altē tollit ut Mārcus attingere nōn ___.',['possit','posset','potest'],'g:result','Gaius lifts it so high that Marcus cannot reach it.']],
 prod:[
 ['Cūr Gāius scrībit? (oblīvīscī)',[['obliviscatur'],['obliviscar']],'Nē oblīvīscātur.','g:ut','Why does Gaius write?'],
 ['Quālis est avus? (audīre)',[['audiant']],'Tam sapiēns ut omnēs eum audiant.','g:result','What is Grandfather like?'],
-['Quid fēcit Mārcus herī? (fugere)',[['fugeret']],'Tam fortis erat ut sub lectum fugeret.','g:result','What did Marcus do yesterday?']]}
+['Quid fēcit Mārcus nūper? (fugere)',[['fugeret']],'Tam fortis erat ut sub lectum fugeret.','g:result','What did Marcus do recently?']]}
 ]}
 });
 

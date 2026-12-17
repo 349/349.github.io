@@ -94,7 +94,7 @@ T('Dīxitque|dico|v3s,perf,que eī|is|dat,isea fīlius|filius|nom : ‹ Pater|pa
 T('Dīxit|dico|v3s,perf autem|autem| pater|pater|nom,decl3 ad|ad|adacc servōs|servus|accpl,adacc suōs|suus|adj,accpl,suus : ‹ Citō|cito| prōferte|profero|impl stolam|stola|acc prīmam|primus|adj,acc,ordn et|et|conj induite|induo|impl illum|ille|acc , et|et|conj date|do|impl ānulum|anulus|acc in|in|adacc manum|manus|acc,adacc,decl4 eius|is|gen,isea et|et|conj calceāmenta|calceamentum|accpl in|in|adacc pedēs|pes|accpl,adacc,decl3 ;','But the father said to his servants: ‹Quickly, bring out the best robe and put it on him, and put a ring on his hand and shoes on his feet;'),
 T('et|et|conj addūcite|adduco|impl vitulum|vitulus|acc sagīnātum|sagino|ppp,acc et|et|conj occīdite|occido|impl , et|et|conj mandūcēmus|manduco|v1p,subjpr et|et|conj epulēmur|epulor|dep,v1p,subjpr , quia|quia| hic|hic|nom,hic fīlius|filius|nom meus|meus|adj,nom mortuus|mortuus|adj,nom erat|sum|esse,impf et|et|conj revīxit|revivisco|v3s,perf , perierat|pereo|v3s,plpf et|et|conj inventus|invenio|perf,pass,perfpass,nom est|sum|esse,perfpass . › Et|et|conj coepērunt|coepi|v3p,perf,coepi epulārī|epulor|dep,inf . »','and bring the fattened calf and kill it, and let us eat and feast, because this son of mine was dead and has come back to life, he was lost and has been found.› And they began to feast."')],
 comp:[
-['Quid adulēscentior fīlius ā patre petīvit?',['Portiōnem substantiae.','Equum novum.','Uxōrem.'],'v:substantia'],
+['Quid adulēscentior fīlius ā patre petīvit?',['Portiōnem substantiae.','Equum novum et servōs.','Uxōrem et domum.'],'v:substantia'],
 ['Quōmodo fīlius substantiam dissipāvit?',['Vīvendō luxuriōsē.','Agrōs emendō.','Pauperibus dandō.'],'g:gerund'],
 ['Quid fēcit fīlius in vīllā cīvis?',['Porcōs pāscēbat.','Vīnum bibēbat.','Librōs legēbat.'],'v:porcus'],
 ['Quid fēcit pater cum fīlium procul vīdisset?',['Accurrit et eum ōsculātus est.','Iānuam clausit.','Servōs vocāvit ut eum pellerent.'],'v:osculor'],
@@ -117,8 +117,8 @@ T('sapiās|sapio|v2s,subjpr , vīna|vinum|accpl liquēs|liquo|v2s,subjpr et|et|c
 T('Ultima|ultimus|adj,nom verba|verbum|nompl " carpe diem " hodiē|hodie| quoque|quoque| ab|ab|prepabl omnibus|omnis|ablpl,decl3,prepabl dīcuntur|dico|pass3,v3p ; sed|sed|conj Horātius|horatius|nom nōn|non| " fac|facio|imp quod|qui|acc,rel vīs|volo|volo,v2s " dīcit|dico|v3s , sed|sed|conj " hodiē|hodie| sapiēns|sapiens|adj,nom,decl3 vīve|vivo|imp , nam|nam| crās|cras| incertum|incertus|adj,nom est|sum|esse " .','The last words, carpe diem, are still said by everyone today; but Horace does not say "do what you like", but "live wisely today, for tomorrow is uncertain".')],
 comp:[
 ['Quid Horātius puellam monet?',['Nē dē futūrō quaerat.','Ut multum pecūniae quaerat.','Ut Babylōnem eat.'],'g:indcmd'],
-['Quid est "numerī Babylōniī"?',['Astrologia, ars futūra quaerendī.','Pecūnia Babylōnia.','Versūs Babylōniī.'],'v:babylonius'],
-['Quid facit nunc hiems?',['Mare Tyrrhēnum in pūmicibus dēbilitat.','Nāvēs in portū servat.','Nihil facit, nam sōl lūcet.'],'v:debilito'],
+['Quid est "numerī Babylōniī"?',['Astrologia, ars futūra quaerendī.','Pecūnia quā Babylōniī ūtēbantur.','Versūs quōs poētae Babylōniī scrīpsērunt.'],'v:babylonius'],
+['Quid facit nunc hiems?',['Mare Tyrrhēnum in pūmicibus dēbilitat.','Nāvēs nautārum in portū tūtās servat.','Nihil facit, nam sōl clārē lūcet.'],'v:debilito'],
 ['Quid fit, dum loquimur?',['Aetās fūgerit.','Puella dormit.','Iuppiter rīdet.'],'g:futp']],
 form:[
 ['Tū nē ___, scīre nefās.',['quaesierīs','quaeris','quaere'],'g:subjperf','Do not ask (it is wrong to know).'],
@@ -136,9 +136,9 @@ T('« Invide|invidus|adj,voc » dīcēbant|dico|v3p,impf « pariēs|paries|voc,d
 T('Nec|neque| sumus|sum|esse,v1p ingrātī|ingratus|adj,nompl : tibi|tu|dat,pers nōs|nos|acc,pers,indst dēbēre|debeo|inf,indst fatēmur|fateor|dep,v1p , / quod|quod| datus|do|perf,pass,perfpass,nom est|sum|esse,perfpass verbīs|verbum|dat ad|ad|adacc amīcās|amicus|adj,accpl,adacc trānsitus|transitus|nom,decl4 aurēs|auris|accpl,adacc,decl3 . »','And we are not ungrateful: we admit that we owe it to you that a passage has been given for words to reach loving ears."'),
 T('Tālia|talis|adj,accpl,decl3 dīversā|diversus|adj,abl nēquīquam|nequiquam| sēde|sedes|abl,decl3 locūtī|loquor|dep,deptemp,ppp,nompl / sub|sub|adacc noctem|nox|acc,decl3 dīxēre|dico|v3p,perf « valē|valeo|imp » partīque|pars|dat,decl3,que dedēre|do|v3p,perf / ōscula|osculum|accpl quisque|quisque|nom suae|suus|adj,dat,suus nōn|non| pervenientia|pervenio|ptcpres,accpl contrā|contra| .','Having said such things in vain from their separate places, at nightfall they said "farewell", and each gave kisses to his own side of the wall, kisses that did not reach the other side.')],
 comp:[
-['Ubi stābant amantēs?',['Hinc Thisbē, illinc Pȳramus, ad parietem.','In eādem domō, in ātriō.','In hortō, sub arbore altā.'],'v:hinc'],
-['Quid amantēs parietī dīcēbant?',['"Invide pariēs, quid amantibus obstās?"','"Grātiās tibi nūllās agimus."','"Cadē, pariēs, nam tē ōdimus!"'],'v:invidus'],
-['Cūr amantēs nōn sunt ingrātī?',['Quia per rīmam verba trānsīre possunt.','Quia pariēs cecidit.','Quia patrēs eōs iūvērunt.'],'v:ingratus'],
+['Ubi stābant amantēs?',['Hinc Thisbē, illinc Pȳramus, ad parietem.','In eādem domō, in ātriō parentum.','In viā ante portam urbis.'],'v:hinc'],
+['Quid amantēs parietī dīcēbant?',['"Invide pariēs, quid amantibus obstās?"','"Grātiās tibi nūllās agimus, pariēs."','"Cadē, pariēs, nam tē omnēs ōdimus!"'],'v:invidus'],
+['Cūr amantēs nōn sunt ingrātī?',['Quia per rīmam verba trānsīre possunt.','Quia pariēs tandem cecidit.','Quia patrēs eōs tandem iūvērunt.'],'v:ingratus'],
 ['Quid fēcērunt sub noctem?',['"Valē" dīxērunt et ōscula parietī dedērunt.','Domō fūgērunt et ad urbem iērunt.','Tacuērunt et sine ōsculō dormīvērunt.'],'v:osculum']],
 form:[
 ['Ubi ___ hinc Thisbē, Pȳramus illinc.',['cōnstiterant','cōnstitērunt','cōnsistunt'],'g:plpf','When they had taken their places, Thisbe here, Pyramus there.'],

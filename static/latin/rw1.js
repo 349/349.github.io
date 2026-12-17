@@ -124,7 +124,7 @@ comp:[
 ['Ubi est Tiberis?',['In Italiā.','In Aegyptō.','In Graeciā.'],'v:fluvius g:inabl'],
 ['Quid est Sicilia?',['Īnsula magna.','Īnsula parva.','Urbs magna.'],'v:insula g:adj'],
 ['Quid est Hispānia?',['Prōvincia Rōmāna.','Īnsula Graeca.','Oppidum parvum.'],'v:provincia v:romanus'],
-['Estne Sparta oppidum Rōmānum?',['Nōn est; Sparta oppidum Graecum est.','Est; Sparta in Italiā est.','Sparta fluvius est.'],'v:graecus g:adj']],
+['Estne Sparta oppidum Rōmānum?',['Nōn est; Sparta oppidum Graecum est.','Est; Sparta oppidum in Italiā est.','Nōn est; Sparta urbs in Aegyptō est.'],'v:graecus g:adj']],
 form:[
 ['Rōma urbs ___ est.',['magna','magnus','magnum'],'g:adj v:magnus','Rome is a big city.'],
 ['Ostia oppidum ___ est.',['parvum','parva','parvus'],'g:adj v:parvus','Ostia is a small town.'],

@@ -28,7 +28,7 @@ comp:[
 ['Cūr hieme diēs brevissimī sunt?',['Quia sōl paucās hōrās lūcet.','Quia nix cadit.','Quia Titus nōn nāvigat.'],'g:sup'],
 ['Quid Gāius putat dē nive?',['Nivem pulcherrimam esse.','Nivem frīgidissimam esse.','Nivem malam esse.'],'g:sup g:indst'],
 ['Quandō vēr incipit?',['Kalendīs Mārtiīs.','Īdibus Iānuāriīs.','Mēnse Iūniō.'],'g:dies'],
-['Quid Claudia dīcit dē diē nātālī suō?',['Eum frīgidiōrem esse quam diem Gāiī.','Eum longissimum esse.','Eum aestāte esse.'],'g:comp g:indst']],
+['Quid Claudia dīcit dē diē nātālī suō?',['Eum frīgidiōrem esse quam diem Gāiī.','Eum longiōrem esse quam diem Gāiī.','Eum aestāte esse, mēnse Iūniō.'],'g:comp g:indst']],
 form:[
 ['Hieme noctēs ___ sunt.',['longissimae','longior','longissimus'],'g:sup','In winter the nights are very long.'],
 ['Aestāte diēs ___ sunt quam noctēs.',['longiōrēs','longissimī','longī'],'g:comp','In summer the days are longer than the nights.'],
@@ -53,7 +53,7 @@ sents:[
 ['Gāius|gaius|nom enim|enim| , mālum|malum|acc parvum|parvus|adj,acc edēns|edo|nom,ptcpres , dīcit|dico|v3s sē|se|acc,indst semper|semper| prīmum|primus|adj,ordn,acc surgere|surgo|inf velle|volo|inf,indst .','For Gaius, eating the small apple, says that he always wants to get up first.']],
 comp:[
 ['Quem Aurēlia vocat?',['Līberōs in cubiculō dormientēs.','Titum in hortō labōrantem.','Ferōcem currentem.'],'g:ptcpres'],
-['Quid Aurēlia dē tunicīs respondet?',['Utramque pulchram, sed albam longiōrem esse.','Neutram pulchram esse.','Rubram longiōrem esse.'],'v:uterque g:indst'],
+['Quid Aurēlia dē tunicīs respondet?',['Utramque pulchram, sed albam longiōrem esse.','Neutram pulchram, sed rubram longiōrem esse.','Utramque parvam, sed rubram pulchriōrem esse.'],'v:uterque g:indst'],
 ['Quid Gāius videt, oculōs aperiēns?',['Canem in lectō stantem.','Lupum in hortō.','Patrem māla portantem.'],'g:ptcpres'],
 ['Cui Titus mālum magnum dat?',['Fīliae surgentī.','Fīliō dormientī.','Ferōcī.'],'g:ptcpres g:dat']],
 form:[
@@ -80,7 +80,7 @@ sents:[
 comp:[
 ['Quid magister videt?',['Aulum in iānuā stantem.','Iūliam dormientem.','Ferōcem in lūdō.'],'g:ptcpres'],
 ['Quid magister putat?',['Aulum nōn vērum dīcere.','Aulum aegrōtum esse.','Canem aegrōtum esse.'],'g:indst'],
-['Quid Iūlia dīcit?',['Aulum sēcum in forō lūdere, antequam ad lūdum veniunt.','Aulum domī manēre, quia aegrōtus est.','Canem Aulī in forō cum puerīs lūdere.'],'v:antequam'],
+['Quid Iūlia dīcit?',['Aulum sēcum in forō lūdere, antequam ad lūdum veniunt.','Aulum domī manēre, quia canis eius aegrōtus est.','Aulum cum Gāiō in forō lūdere, post lūdum.'],'v:antequam'],
 ['Quid Gāius Aulō dīcit?',['Sī mēcum venīs, numquam sērō venīs.','Nisi mēcum venīs, tē nōn exspectō.','Venī ad forum, sed nōlī currere!'],'v:si g:pers']],
 form:[
 ['___ iterum sērō venīs, tē pūniō.',['Sī','Nisi','Antequam'],'v:si','If you come late again, I punish you.'],
@@ -88,7 +88,7 @@ form:[
 ['Aulus ___ in forō lūdit.',['mēcum','mē','mihi'],'g:pers','Aulus plays with me in the forum.'],
 ['Aulus ā sorōre suā ___.',['accūsātur','accūsat','accūsant'],'g:pass3','Aulus is accused by his own sister.']],
 prod:[
-['Cūr Aulus sērō venit?',[['ludit'],['foro']],'Quia in forō cum Iūliā lūdit.','v:antequam','Why does Aulus come late?']]});
+['Cūr Aulus sērō venit?',[['ludit'],['foro']],'Quia in forō cum Iūliā lūdit.','v:ludo','Why does Aulus come late?']]});
 
 P('c16',{title:'Gāius gubernātor',
 sents:[

@@ -1,0 +1,24 @@
+{
+ "name": "Latina Viva",
+ "short_name": "Latina Viva",
+ "description": "Learn to read, write and speak Latin.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#faf7f0",
+ "theme_color": "#9b2627",
+ "lang": "la",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

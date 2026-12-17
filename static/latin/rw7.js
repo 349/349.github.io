@@ -2,7 +2,7 @@
 (function(){
 const M=window.LV_MORE;if(!M)return;
 Object.assign(M.lex,{
-atque:['atque','et (ante vōcālem: ac)','and (also)']
+atque:['atque','et (ac ante cōnsonantem)','and (also)']
 });
 const P=(id,part)=>{const r=M.rw[id];if(r&&r.parts)r.parts.push(part)};
 
@@ -32,7 +32,7 @@ comp:[
 ['Quid faciunt Gāius et Claudia, dum pāstor numerat?',['Ad collem veniunt.','In silvā dormiunt.','Ovēs numerant.'],'v:dum'],
 ['Quid Ferōx in silvā videt?',['Avem in arbore.','Lupum.','Ovem nigram.'],'g:acc'],
 ['Cui canis pāret?',['Hominibus.','Lupō.','Nēminī.'],'g:dat g:decl3'],
-['Quis color ovium est?',['Albus, et paucārum niger.','Ruber.','Semper niger.'],'g:gen g:decl3']],
+['Quis color ovium est?',['Albus, et paucārum niger.','Niger, et paucārum albus.','Ruber, et paucārum albus.'],'g:gen g:decl3']],
 form:[
 ['Pāstor ___ post gregem ambulat.',['ipse','ipsa','ipsum'],'v:ipse','The shepherd himself walks behind the flock.'],
 ['Color ___ albus est.',['ovium','ovēs','ovibus'],'g:gen g:decl3','The colour of the sheep is white.'],
@@ -96,11 +96,11 @@ sents:[
 ['Vesperī|vesperi| Pūblius|publius|nom dē|de| corpore|corpus|abl,neut3 hūmānō|humanus|adj,abl nārrat|narro|v3s : corpus|corpus|nom,neut3 caput|caput|acc,neut3 , pectus|pectus|acc,neut3 , bracchia|bracchium|accpl , pedēs|pes|accpl,decl3 habet|habeo|v3s ; in|in|inabl pectore|pectus|inabl,neut3 est|sum|esse cor|cor|nom,neut3 .','In the evening Publius talks about the human body: the body has a head, a chest, arms and feet; in the chest is the heart.'],
 ['Gāius|gaius|nom dīcit|dico|v3s cor|cor|acc,neut3,indst suum|suus|adj,acc,suus laetum|laetus|adj,acc,indst esse|sum|inf,indst , quia|quia| pēs|pes|nom,decl3 nōn|non|conj iam|iam| dolet|doleo|v3s .','Gaius says that his heart is happy, because his foot no longer hurts.']],
 comp:[
-['Quid Aurēlia Aulō dīcit?',['Gāium aegrōtum esse nec exīre posse.','Gāium in hortō esse.','Gāium stultum esse.'],'g:indst'],
+['Quid Aurēlia Aulō dīcit?',['Gāium aegrōtum esse nec exīre posse.','Gāium in hortō esse cum Claudiā.','Gāium sānum esse et cum Aulō exīre.'],'g:indst'],
 ['Quid medicus dīcit dē vulnere?',['Vulnus nōn grave esse.','Vulnus magnum esse.','Pedem dolēre.'],'g:indst'],
-['Quid Gāius audit?',['Sē mox ambulāre et currere posse.','Sē in lectō manēre.','Aulum aegrōtum esse.'],'g:indst g:inf'],
+['Quid Gāius audit?',['Sē mox ambulāre et currere posse.','Sē nec ambulāre nec currere posse.','Vulnus magnum et grave esse.'],'g:indst g:inf'],
 ['Quid Claudia dīcit dē puerīs?',['Puerōs semper stultōs esse.','Puerōs aegrōtōs esse.','Puerōs bonōs esse.'],'g:indst'],
-['Quid Ferōx timet?',['Nec lupōs nec hominēs.','Avēs.','Medicum.'],'v:nec']],
+['Quid Ferōx timet?',['Nec lupōs nec hominēs.','Et lupōs et hominēs.','Avēs et medicum.'],'v:nec']],
 form:[
 ['Aurēlia dīcit Gāium aegrōtum ___.',['esse','est','sunt'],'g:indst','Aurelia says that Gaius is ill.'],
 ['Gāius dīcit pedem suum ___.',['dolēre','dolet','dolent'],'g:indst g:inf','Gaius says that his foot hurts.'],

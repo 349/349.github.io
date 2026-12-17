@@ -6,12 +6,12 @@ kalendae:['Kalendae, -ārum f.','diēs prīmus mēnsis','the Kalends (1st day of
 nonae:['Nōnae, -ārum f.','diēs quīntus vel septimus mēnsis','the Nones (5th or 7th)'],
 idus:['Īdūs, -uum f.','diēs tertius decimus vel quīntus decimus mēnsis','the Ides (13th or 15th)'],
 vel:['vel','aut (quod tibi placet)','or'],
-quintus:['quīntus, -a, -um','V','fifth'],
-decimus:['decimus, -a, -um','X','tenth'],
+quintus:['quīntus, -a, -um','V (ōrdō)','fifth'],
+decimus:['decimus, -a, -um','X (ōrdō)','tenth'],
 utrum:['utrum … an …?','duās rēs rogat','(whether) … or …?'],
 an:['an','aut (in interrogātiōne)','or (in questions)'],
 vigilo:['vigilō, -āre','nōn dormīre','be awake'],
-quartus:['quārtus, -a, -um','IV','fourth'],
+quartus:['quārtus, -a, -um','IV (ōrdō)','fourth'],
 sextus2:['sextus, -a, -um','VI','sixth']
 });
 Object.assign(M.gr,{dies:['Roman dates','Kalendae, Nōnae, Īdūs; Kalendīs Mārtiīs, ante diem quīntum Nōnās Mārtiās.',2]});
@@ -37,10 +37,10 @@ sents:[
 ['Vesperī|vesperi| mīlitēs|miles|nompl,decl3 Rōmam|roma|acc,town eunt|eo|v3p ; Gāius|gaius|nom mīlitēs|miles|accpl,decl3 spectat|specto|v3s , quī|qui|nompl,rel scūta|scutum|accpl et|et|conj hastās|hasta|accpl ferunt|fero|v3p .','In the evening the soldiers go to Rome; Gaius watches the soldiers, who carry shields and spears.']],
 comp:[
 ['Quid Sextus fert?',['Scūtum magnum.','Piscēs.','Gladium ligneum.'],'v:fero'],
-['Cūr mīles scūtum fert?',['Quia scūtum eum ab hostium gladiīs dēfendit.','Quia scūtum leve est.','Quia dux scūtum nōn habet.'],'g:gen g:decl3'],
-['Quid Sextus dīcit dē nautīs et mīlitibus?',['Nautās fortēs, mīlitēs fortiōrēs esse.','Nautās fortiōrēs esse.','Omnēs piscātōrēs esse.'],'g:comp g:indst'],
+['Cūr mīles scūtum fert?',['Quia scūtum eum ab hostium gladiīs dēfendit.','Quia scūtum levius est quam gladius ligneus.','Quia dux exercitūs scūtum nōn habet.'],'g:gen g:decl3'],
+['Quid Sextus dīcit dē nautīs et mīlitibus?',['Nautās fortēs, mīlitēs fortiōrēs esse.','Nautās fortiōrēs esse quam mīlitēs.','Nautās et mīlitēs nōn fortēs esse.'],'g:comp g:indst'],
 ['Quid peditēs ferunt?',['Gladiōs et scūta.','Hastās longās.','Piscēs.'],'v:fero'],
-['Quid Ferōx in ōre fert?',['Gladium ligneum Gāiī.','Hastam Sextī.','Mālum.'],'v:fero']],
+['Quid Ferōx in ōre fert?',['Gladium ligneum Gāiī.','Hastam longam Sextī.','Scūtum magnum mīlitis.'],'v:fero']],
 form:[
 ['Mīlitēs scūta ___.',['ferunt','fert','ferre'],'v:fero','The soldiers carry shields.'],
 ['Gāius scūtum ___ nōn potest.',['ferre','fert','ferunt'],'v:fero g:inf','Gaius cannot carry the shield.'],
@@ -71,7 +71,7 @@ sents:[
 comp:[
 ['Quī sunt trēs diēs clārī in omnī mēnse?',['Kalendae, Nōnae, Īdūs.','Hōra prīma, secunda, tertia.','Hiems, aestās, autumnus.'],'g:dies'],
 ['Quī diēs sunt Kalendae?',['Diēs prīmus mēnsis.','Diēs septimus.','Diēs ultimus annī.'],'g:dies'],
-['Quandō est diēs nātālis Gāiī?',['Ante diem quīntum Nōnās Mārtiās.','Īdibus Iānuāriīs.','Kalendīs Februāriīs.'],'g:dies'],
+['Quandō est diēs nātālis Gāiī?',['Ante diem quīntum Nōnās Mārtiās.','Īdibus Iānuāriīs, diē tertiō decimō.','Kalendīs Mārtiīs, diē prīmō mēnsis.'],'g:dies'],
 ['Quandō est diēs nātālis Claudiae?',['Īdibus Iānuāriīs.','Nōnīs Mārtiīs.','Kalendīs Iānuāriīs.'],'g:dies g:time'],
 ['Quid Ferōx scit?',['Sōlum hōram cibī.','Kalendās et Īdūs.','Omnēs diēs.'],'v:scio']],
 form:[
@@ -102,7 +102,7 @@ sents:[
 ['Mox|mox| in|in|inabl ātriō|atrium|inabl canis|canis|nom,decl3 mālum|malum|acc edēns|edo|nom,ptcpres vidētur|video|pass3 : māter|mater|nom,decl3 mālum|malum|acc Ferōcī|ferox|dat,decl3 dat|do|v3s !','Soon the dog is seen in the atrium eating the apple: mother gives the apple to Ferox!'],
 ['Claudia|claudia|nom rīdet|rideo|v3s : « Mālum|malum|nom nec|nec| mihi|ego|dat,pers nec|nec| tibi|tu|dat,pers , sed|sed|conj canī|canis|dat,decl3 est|sum|esse ! »','Claudia laughs: "The apple is neither for me nor for you, but for the dog!"']],
 comp:[
-['Quid Claudia cōgitat?',['«Utrum frāter dormit an vigilat?»','«Ubi est mālum?»','«Cūr Ferōx lātrat?»'],'v:utrum'],
+['Quid Claudia cōgitat?',['«Utrum frāter dormit an vigilat?»','«Utrum māter mālum edit an dat?»','«Cūr Ferōx sub lectō lātrat?»'],'v:utrum'],
 ['Quid Claudia puerō dormientī ostendit?',['Mālum.','Ānulum.','Librum.'],'g:ptcpres g:dat'],
 ['Cuius vōcem Aurēlia audit?',['Canis lātrantis.','Gāiī dormientis.','Titī venientis.'],'g:ptcpres g:gen'],
 ['Quid Aurēlia rogat?',['Utrum hīc lūdus est an cubiculum.','Utrum Gāius dormiat an vigilet.','Ubi Ferōx sit et cūr lātret.'],'v:utrum'],

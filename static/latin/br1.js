@@ -47,9 +47,9 @@ sents:[
 ['Claudia|claudia|nom : « Māter|mater|voc,decl3 , eme|emo|imp māla|malum|accpl ! Haec|hic|nompl,hic māla|malum|nompl rubra|ruber|adj,nompl et|et|conj magna|magnus|adj,nompl sunt|sum|esse,v3p . » Fēmina|femina|nom : « Decem|decem|num māla|malum|nompl duōbus|duo|adj,ablpl assibus|as|ablpl,price,decl3 cōnstant|consto|v3p . »','Claudia: "Mother, buy apples! These apples are red and big." The woman: "Ten apples cost two asses."'],
 ['Aurēlia|aurelia|nom decem|decem|num māla|malum|accpl emit|emo|v3s , et|et|conj Claudia|claudia|nom ūnum|unus|adj,acc statim|statim| edit|edo|v3s ; fēmina|femina|nom rīdet|rideo|v3s et|et|conj puellae|puella|dat aliud|alius|adj,acc mālum|malum|acc dat|do|v3s : « Hoc|hic|nom,hic mālum|malum|nom tuum|tuus|adj,nom est|sum|esse , puella|puella|voc : nihil|nihil|nom cōnstat|consto|v3s ! »','Aurelia buys ten apples, and Claudia eats one at once; the woman laughs and gives the girl another apple: "This apple is yours, girl: it costs nothing!"']],
 comp:[
-['Quid in macellō vēnditur?',['Piscēs, carō, māla, ūvae.','Librī et stilī.','Equī et asinī.'],'v:macellum'],
+['Quid in macellō vēnditur?',['Piscēs, carō, māla, ūvae.','Librī, stilī, tabulae.','Equī, asinī, bovēs.'],'v:macellum'],
 ['Quantī piscis prīmō cōnstat?',['Octō assibus.','Sex assibus.','Duōbus assibus.'],'g:price'],
-['Cūr Aurēlia "Nimis cārus est" dīcit?',['Alius piscis sex assibus cōnstat.','Piscis nōn recēns est.','Pecūniam nōn habet.'],'v:carus'],
+['Cūr Aurēlia "Nimis cārus est" dīcit?',['Alius piscis sex assibus cōnstat.','Piscis nōn recēns esse vidētur.','Pecūniam sēcum nōn habet.'],'v:carus'],
 ['Quantum pendit piscis?',['Duās lībrās.','Decem lībrās.','Ūnam lībram.'],'v:pendo'],
 ['Quantī Claudiae alterum mālum cōnstat?',['Nihil cōnstat.','Duōbus assibus.','Ūnō asse.'],'g:price']],
 form:[
@@ -72,8 +72,8 @@ sents:[
 ['Mercātor|mercator|nom,decl3 Aurēliae|aurelia|dat duās|duo|adj,accpl lībrās|libra|accpl farīnae|farina|gen reddidit|reddo|v3s,perf , et|et|conj ūnam|unus|adj,acc praetereā|praeterea| dōnō|donum|dat dedit|do|v3s,perf ; Aurēlia|aurelia|nom rīsit|rideo|v3s,perf : « Hodiē|hodie| pānis|panis|nom,decl3 noster|noster|adj,nom maior|magnus|adj,comp,nom,decl3 erit|sum|esse,fut ! »','The merchant gave Aurelia back two pounds of flour, and one more besides as a gift; Aurelia laughed: "Today our bread will be bigger!"']],
 comp:[
 ['Quantum farīnae Aurēlia ēmit?',['Decem lībrās.','Octō lībrās.','Duās lībrās.'],'v:libra'],
-['Quid ancilla domī invēnit?',['Farīnam octō tantum lībrās pendere.','Farīnam nimis albam esse.','Pānem iam factum esse.'],'v:pendo'],
-['Quid aedīlis probat?',['Pondera et mēnsūrās mercātōrum.','Pānem et vīnum.','Nāvēs in portū.'],'v:aedilis'],
+['Quid ancilla domī invēnit?',['Farīnam octō tantum lībrās pendere.','Farīnam nimis albam et siccam esse.','Pānem iam ab aliō factum esse.'],'v:pendo'],
+['Quid aedīlis probat?',['Pondera et mēnsūrās mercātōrum.','Pānem et vīnum macellī.','Nāvēs et mercēs in portū.'],'v:aedilis'],
 ['Quid aedīlis mercātōrī fēcit?',['Pondera falsa frēgit et multam imposuit.','Eum laudāvit et praemium dedit.','Pondera eius probāvit et dīmīsit.'],'v:multa'],
 ['Quid est mercātor quī falsīs ponderibus ūtitur, ut aedīlis dīcit?',['Fūr.','Bonus mercātor.','Aedīlis.'],'v:fur']],
 form:[
@@ -102,7 +102,7 @@ sents:[
 comp:[
 ['Quid discipulī in genibus tenent?',['Tabulam cērātam.','Librum magnum.','Pānem.'],'v:tabula'],
 ['Quōmodo Mārcus prīmō legit?',['Lentē et male.','Bene et clārē.','Nōn legit.'],'v:lente'],
-['Quid est stilus?',['Id quō in tabulā scrībimus.','Liber parvus.','Sella discipulī.'],'v:stilus'],
+['Quid est stilus?',['Id quō in tabulā scrībimus.','Liber parvus discipulī.','Sella magistrī.'],'v:stilus'],
 ['Quid Mārcus in tabulā facit?',['Mendum in verbō "Italiā" facit.','Pictūram Italiae in tabulā facit.','Nōmen suum sine mendō scrībit.'],'v:mendum'],
 ['Quis scit ubi Rōma sit?',['Gāius.','Mārcus.','Nēmō.'],'v:scio']],
 form:[

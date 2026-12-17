@@ -70,7 +70,7 @@ comp:[
 ['Quid Gāius facit, dum pater rēte parat?',['Caelum intuētur.','Piscēs numerat.','Dormit.'],'v:dum g:dep'],
 ['Quid piscātōrēs fīunt?',['Patientēs.','Īrātī.','Fessī.'],'v:fio'],
 ['Quid Rūfus clāmat?',['Ad portum redīte!','Piscēs capite!','Ventus cessat!'],'g:impl'],
-['Quid facit Aurēlia, nāve in portum intrante?',['Fīlium amplectitur.','Rēte iacit.','Dormit.'],'g:ablabs g:dep']],
+['Quid facit Aurēlia, nāve in portum intrante?',['Fīlium amplectitur.','Rēte in mare iacit.','In casā dormit.'],'g:ablabs g:dep']],
 form:[
 ['___ sōl lūcet sīve imber cadit, Titus nāvigat.',['Sīve','Sī','Dum'],'v:sive','Whether the sun shines or rain falls, Titus sails.'],
 ['Gāius caelum ___.',['intuētur','intuet','intuentur'],'g:dep','Gaius gazes at the sky.'],
@@ -97,7 +97,7 @@ sents:[
 ['Omnēs|omnis|adj,nompl,decl3 rīdent|rideo|v3p ; magister|magister|nom quoque|quoque| rīdet|rideo|v3s : « Tot|tot| rīsūs|risus|nompl,decl4 audiuntur|audio|pass3 quot|quot2| discipulī|discipulus|nompl adsunt|adsum|v3p ! »','Everyone laughs; the teacher laughs too: "As many laughs are heard as there are pupils present!"'],
 ['Post|post| lūdum|ludus|acc discipulī|discipulus|nompl clāmant|clamo|v3p : « Hodiē|hodie| omnēs|omnis|adj,nompl,decl3 laudāmur|laudo|pass12 , etiam|etiam| Aulus|aulus|nom ! »','After school the pupils shout: "Today we are all praised, even Aulus!"']],
 comp:[
-['Quot tabulae in lūdō sunt?',['Tot quot discipulī.','Mīlle.','Nūllae.'],'v:quot2'],
+['Quot tabulae in lūdō sunt?',['Tot quot discipulī.','Plūrēs quam discipulī.','Paucae: Aulus nūllam habet.'],'v:quot2'],
 ['Quid quisque discipulus habet?',['Suam tabulam.','Suum librum.','Nihil.'],'v:quisque'],
 ['Cūr Gāius laudātur?',['Quia rēctē respondet.','Quia piger est.','Quia nihil scrībit.'],'g:pass12'],
 ['Quid Aulus vult, quamquam piger est?',['Laudārī.','Dormīre.','Domum īre.'],'v:quamquam'],

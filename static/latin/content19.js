@@ -50,7 +50,7 @@ eques:['eques, -itis m.','mīles quī in equō pugnat','horseman'],
 sagittarius:['sagittārius, -ī m.','mīles quī sagittās mittit','archer'],
 subvenio:['subveniō, subvenīre (+ dat.)','auxilium ferre','come to help'],
 victoria:['victōria, -ae f.','rēs victa, vincere','victory'],
-vasto:['vāstō, vāstāre','dēlēre, rēs alienās capere et ūrere','lay waste'],
+vasto:['vāstō, vāstāre','dēlēre, rēs aliēnās capere et ūrere','lay waste'],
 densus:['dēnsus, -a, -um','arborēs multae et propinquae','thick, dense'],
 stringo:['stringō, stringere, strīnxisse, strictum','gladium ē vāgīnā ēdūcere','draw (a sword)'],
 ruo:['ruō, ruere','magnā vī currere','rush'],
@@ -74,7 +74,7 @@ M.ch.push({id:'c33',title:'Mīles in Germāniā',svg:SVG33a,sents:[['Mīles|mile
 Object.assign(M.rw,{
 c33:{parts:[{title:'Epistula ē Germāniā',svg:SVG33a,
 sents:[
-['Paucīs|paucus|adj,ablpl diēbus|dies|ablpl,time,decl5 post|post| , cum|cum|cumsubj Aurēlia|aurelia|nom epistulam|epistula|acc Titī|titus|gen iterum|iterum| legeret|lego|v3s,subjimpf,cumsubj , alius|alius|adj,nom nūntius|nuntius|nom vēnit|venio|v3s,perf , quī|qui|nom,rel epistulam|epistula|acc ā|ab|prepabl Pūbliō|publius|abl,prepabl , fīliō|filius|abl frātris|frater|gen,decl3 eius|is|gen,isea , attulit|affero|v3s,perf ; Pūblius|publius|nom enim|enim| iam|iam| duōs|duo|adj,accpl annōs|annus|accpl mīles|miles|nom,decl3 in|in|inabl legiōne|legio|inabl,decl3 quīntā|quintus|adj,ordn,abl in|in|inabl Germāniā|germania|inabl erat|sum|esse,impf .','A few days later, while Aurelia was reading Titus\'s letter again, another messenger came, who brought a letter from Publius, her brother\'s son; for Publius had already been a soldier in the Fifth Legion in Germany for two years.'],
+['Paucīs|paucus|adj,ablpl diēbus|dies|ablpl,time,decl5 post|post| , cum|cum|cumsubj Aurēlia|aurelia|nom epistulam|epistula|acc Titī|titus|gen iterum|iterum| legeret|lego|v3s,subjimpf,cumsubj , alius|alius|adj,nom nūntius|nuntius|nom vēnit|venio|v3s,perf , quī|qui|nom,rel epistulam|epistula|acc ā|ab|prepabl Pūbliō|publius|abl,prepabl , fīliō|filius|abl frātris|frater|gen,decl3 eius|is|gen,isea , attulit|affero|v3s,perf ; Pūblius|publius|nom enim|enim| iam|iam| duōs|duo|adj,accpl annōs|annus|accpl mīles|miles|nom,decl3 in|in|inabl legiōne|legio|inabl,decl3 prīmā|primus|adj,ordn,abl in|in|inabl Germāniā|germania|inabl erat|sum|esse,impf .','A few days later, while Aurelia was reading Titus\'s letter again, another messenger came, who brought a letter from Publius, her brother\'s son; for Publius had already been a soldier in the Fifth Legion in Germany for two years.'],
 ['Gāius|gaius|nom , quī|qui|nom,rel Pūblium|publius|acc valdē|valde| amābat|amo|v3s,impf , epistulam|epistula|acc rapuit|rapio|v3s,perf et|et|conj , cum|cum|cumsubj frātrem|frater|acc,decl3 sorōremque|soror|acc,decl3,que tacēre|taceo|inf iussisset|iubeo|v3s,subjplpf,cumsubj , magnā|magnus|adj,abl vōce|vox|abl,ablmeans,decl3 legere|lego|inf coepit|coepi|v3s,perf,coepi .','Gaius, who was very fond of Publius, snatched the letter and, after he had ordered his brother and sister to be quiet, began to read aloud.'],
 ['« Pūblius|publius|nom Aurēliae|aurelia|dat et|et|conj līberīs|liberi|dat eius|is|gen,isea salūtem|salus|acc,decl3 dīcit|dico|v3s . Sī|si| valētis|valeo|v2p , bene|bene| est|sum|esse ; ego|ego|nom,pers valeō|valeo|v1s , quamquam|quamquam| nūper|nuper| in|in|inabl proeliō|proelium|inabl vulnerātus|vulnero|perf,pass,perfpass,nom sum|sum|esse,v1s,perfpass . »','"Publius sends greetings to Aurelia and her children. If you are well, good; I am well, although I was recently wounded in battle."'],
 ['« Cum|cum|cumsubj legiō|legio|nom,decl3 nostra|noster|adj,nom tōtam|totus|adj,acc hiemem|hiems|acc,time,decl3 in|in|inabl castrīs|castra|inabl,ablpl ad|ad|adacc Rhēnum|rhenus|acc,adacc mānsisset|maneo|v3s,subjplpf,cumsubj , prīmō|primus|adj,ordn,abl vēre|ver|abl,time,decl3 imperātor|imperator|nom,decl3 nōs|nos|acc,pers trāns|trans| flūmen|flumen|acc,neut3 dūxit|duco|v3s,perf , ut|ut2|ut Germānōs|germanus|accpl , quī|qui|nompl,rel agrōs|ager|accpl sociōrum|socius|gen vāstāverant|vasto|v3p,plpf , pūnīret|punio|v3s,subjimpf,ut,seq . »','"After our legion had stayed the whole winter in camp on the Rhine, at the beginning of spring the commander led us across the river to punish the Germans, who had laid waste the fields of our allies."'],
@@ -83,9 +83,9 @@ sents:[
 ['« Tam|tam| dēnsa|densus|adj,nom erat|sum|esse,impf silva|silva|nom ut|ut2|result neque|neque| equitēs|eques|nompl,decl3 neque|neque| sagittāriī|sagittarius|nompl nōs|nos|acc,pers adiuvāre|adiuvo|inf possent|possum|poss,v3p,subjimpf,result ; itaque|itaque| nōbīs|nos|dat,pers,datag pīlīs|pilum|ablpl,ablmeans et|et|conj gladiīs|gladius|ablpl,ablmeans pugnandum|pugno|gerv,pass,nom erat|sum|esse,impf . »','"The forest was so thick that neither the horsemen nor the archers could help us; so we had to fight with javelins and swords."']],
 comp:[
 ['Quid accidit, cum Aurēlia epistulam Titī legeret?',['Alius nūntius epistulam ā Pūbliō attulit.','Titus ipse subitō domum rediit.','Ferōx epistulam rapuit et aufūgit.'],'g:cumsubj'],
-['Quid Gāius fēcit, cum frātrem sorōremque tacēre iussisset?',['Epistulam magnā vōce legere coepit.','Epistulam cēlāvit.','Ad avum cucurrit.'],'g:cumsubj'],
+['Quid Gāius fēcit, cum frātrem sorōremque tacēre iussisset?',['Epistulam magnā vōce legere coepit.','Epistulam cēlāvit et tacitus lēgit.','Cum epistulā ad avum cucurrit.'],'g:cumsubj'],
 ['Quō tempore imperātor legiōnem trāns flūmen dūxit?',['Prīmō vēre, cum legiō hiemem in castrīs mānsisset.','Mediā hieme, cum flūmen glaciē tegerētur.','Nocte, cum hostēs dormīrent.'],'g:subjplpf'],
-['Quid accidit, cum mīlitēs per silvās iter facerent?',['Germānī in agmen impetum fēcērunt.','Pontem fēcērunt.','Imperātor eōs laudāvit.'],'g:cumsubj'],
+['Quid accidit, cum mīlitēs per silvās iter facerent?',['Germānī in agmen impetum fēcērunt.','Pontem in flūmine Rhēnō fēcērunt.','Imperātor mīlitēs laudāvit.'],'g:cumsubj'],
 ['Cūr equitēs mīlitēs adiuvāre nōn poterant?',['Silva tam dēnsa erat.','Equī aegrī erant.','Flūmen altum erat.'],'g:result']],
 form:[
 ['Cum Aurēlia epistulam ___, nūntius vēnit.',['legeret','legit','legēbat'],'g:cumsubj','While Aurelia was reading the letter, a messenger came.'],
@@ -133,9 +133,9 @@ sents:[
 ['Claudia|claudia|nom avum|avus|acc amplectitur|amplector|dep,v3s : « Utinam|utinam|utinam Pūblius|publius|nom iam|iam| incolumis|incolumis|adj,nom,decl3 domī|domus|loc,domus esset|sum|esse,subjimpf,utinam ! Sī|si|condirr hīc|hic2| esset|sum|esse,subjimpf,condirr , eī|is|dat,isea omnēs|omnis|adj,accpl,decl3 nucēs|nux|accpl,decl3 meās|meus|adj,accpl darem|do|v1s,subjimpf,condirr . »','Claudia hugs Grandfather: "If only Publius were safe at home already! If he were here, I would give him all my nuts."']],
 comp:[
 ['Quid accidisset, sī cohortēs nōn vēnissent?',['Pūblius periisset.','Germānī fūgissent.','Imperātor laudātus esset.'],'g:condirr'],
-['Quid avus fēcisset, sī imperātor fuisset?',['Cohortēs prius mīsisset.','Aufūgisset.','Nihil fēcisset.'],'g:subjplpf'],
-['Quid Mārcus faceret, sī mīles esset?',['Germānōs omnēs vinceret.','Domī manēret.','Medicus fieret.'],'g:condirr'],
-['Quid Gāius dīcit dē Pūbliō?',['Sī domī mānsisset, numquam vulnerātus esset.','Pūblius ignāvus est.','Pūblius mox redībit.'],'g:condirr'],
+['Quid avus fēcisset, sī imperātor fuisset?',['Cohortēs prius mīsisset.','Ipse cum cohortibus aufūgisset.','Nihil omnīnō fēcisset.'],'g:subjplpf'],
+['Quid Mārcus faceret, sī mīles esset?',['Germānōs omnēs vinceret.','Domī cum mātre manēret.','Medicus castrōrum fieret.'],'g:condirr'],
+['Quid Gāius dīcit dē Pūbliō?',['Sī domī mānsisset, numquam vulnerātus esset.','Sī domī mānsisset, praemium accēpisset.','Sī mīles essem, Germānōs vincerem.'],'g:condirr'],
 ['Quid avus fēcit, cum iuvenis esset?',['Decem annōs stipendia fēcit.','In Graeciā multōs annōs habitāvit.','Pīrāta fuit et nāvēs cēpit.'],'g:cumsubj']],
 form:[
 ['Sī cohortēs nōn vēnissent, Pūblius ___.',['periisset','periit','perībit'],'g:condirr','If the cohorts had not come, Publius would have died.'],
@@ -158,8 +158,8 @@ sents:[
 comp:[
 ['Quid avus Gāium facere iubet?',['Pūbliō rescrībere.','Mīlitem fierī.','Germāniam vīsere.'],'g:futimp'],
 ['Quid Gāius fēcit, cum diū cōgitāvisset?',['Epistulam scrīpsit.','Dormīvit.','Ad castra iit.'],'g:subjplpf'],
-['Quid māter Pūblium monet?',['Hostēs cavētō, nec temere in proelium ruitō.','Multōs hostēs occīditō.','Domum statim redītō.'],'g:futimp'],
-['Quid Mārcus rogat?',['Quot Germānōs Pūblius occīderit.','Num Pūblius nucēs velit.','Ubi castra sint.'],'g:subjperf'],
+['Quid māter Pūblium monet?',['Hostēs cavētō, nec temere in proelium ruitō.','Multōs Germānōs occīditō et vincitō.','Statim domum redītō, sī mē amās.'],'g:futimp'],
+['Quid Mārcus rogat?',['Quot Germānōs Pūblius occīderit.','Num Pūblius nucēs edere velit.','Ubi castra Rōmāna sint.'],'g:subjperf'],
 ['Quid accidisset, sī līberī cum patre nāvigāvissent?',['Pīrātās quoque vīdissent.','In Germāniā essent.','Nihil.'],'g:condirr']],
 form:[
 ['Tū Pūbliō ___.',['rescrībitō','rescrībis','rescrīpsistī'],'g:futimp','You are to write back to Publius.'],

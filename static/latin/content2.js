@@ -28,7 +28,7 @@ ${fig(500,170,.85,'#e0a32a','#d39d76','#3b2a20')}${dog(660,290,.75)}</svg>`;
 Object.assign(M.lex,{
 lucius:['Lūcius, -ī m.','nōmen virī','Lucius (a name)',1],
 tabernarius:['tabernārius, -ī m.','vir quī in tabernā vēndit','shopkeeper'],
-qui:['quī, quae, quod','pronōmen relātīvum','who, which, that'],
+qui:['quī, quae, quod','prōnōmen relātīvum','who, which, that'],
 quantus:['quantus, -a, -um','quam magnus? quantī: quō pretiō?','how great; quantī: how much (price)'],
 consto:['cōnstō, -āre','pretium habēre','cost'],
 hic:['hic, haec, hoc','quī prope est','this'],
