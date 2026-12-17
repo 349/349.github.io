@@ -468,10 +468,6 @@
 "de": "Der Hymnus entfällt heute.",
 "fr": "L’hymne est omise aujourd’hui."
 },
-"In the Sacred Triduum Matins begins in silence with the Pater noster, Ave Maria and Credo, without Domine labia mea or Deus in adiutorium; the Gloria Patri, the blessings and the Te Deum are omitted.": {
-"de": "Im Heiligen Triduum beginnt die Matutin still mit Pater noster, Ave Maria und Credo, ohne Domine labia mea und Deus in adiutorium; Gloria Patri, Segensworte und Te Deum entfallen.",
-"fr": "Durant le Triduum sacré, les Matines commencent en silence par le Pater noster, l’Ave Maria et le Credo, sans Domine labia mea ni Deus in adiutorium ; le Gloria Patri, les bénédictions et le Te Deum sont omis."
-},
 "Loading the lessons…": {
 "de": "Die Lesungen werden geladen …",
 "fr": "Chargement des leçons…"
@@ -503,5 +499,133 @@
 "Saturday of Our Lady: the invitatory, hymn, blessings and third lesson are of the Blessed Virgin; the psalms are of the Saturday.": {
 "de": "Marien-Samstag: Invitatorium, Hymnus, Segensworte und dritte Lesung sind von der seligen Jungfrau; die Psalmen sind vom Samstag.",
 "fr": "Samedi de Notre-Dame : l’invitatoire, l’hymne, les bénédictions et la troisième leçon sont de la Sainte Vierge ; les psaumes sont du samedi."
+},
+"Play intonation": {
+"de": "Intonation abspielen",
+"fr": "Jouer l’intonation"
+},
+"Play the psalm-tone intonation": {
+"de": "Intonation des Psalmtons abspielen",
+"fr": "Jouer l’intonation du ton psalmodique"
+},
+"Play the antiphon's intonation": {
+"de": "Intonation der Antiphon abspielen",
+"fr": "Jouer l’intonation de l’antienne"
+},
+"Play the hymn's first line": {
+"de": "Erste Zeile des Hymnus abspielen",
+"fr": "Jouer le premier vers de l’hymne"
+},
+"Play the responsory's intonation": {
+"de": "Intonation des Responsoriums abspielen",
+"fr": "Jouer l’intonation du répons"
+},
+"First Vespers of Sunday: the collect of tomorrow's Sunday.": {
+"de": "Erste Vesper des Sonntags: die Oration des morgigen Sonntags.",
+"fr": "Premières Vêpres du dimanche : l’oraison du dimanche de demain."
+},
+"The Sacred Triduum: the Hour begins at once with the psalms, and the psalms end without Gloria Patri.": {
+"de": "Das heilige Triduum: Die Hore beginnt sogleich mit den Psalmen, und die Psalmen schließen ohne Gloria Patri.",
+"fr": "Le saint Triduum : l’Heure commence aussitôt par les psaumes, qui se terminent sans Gloria Patri."
+},
+"Compline is said only by those who do not attend the Easter Vigil.": {
+"de": "Die Komplet beten nur jene, die nicht an der Osternacht teilnehmen.",
+"fr": "Les Complies ne sont dites que par ceux qui n’assistent pas à la Vigile pascale."
+},
+"All kneel.": {
+"de": "Alle knien.",
+"fr": "Tous se mettent à genoux."
+},
+"The collect is said without Oremus; its conclusion is said in silence.": {
+"de": "Die Oration wird ohne Oremus gesprochen; ihr Schluss still.",
+"fr": "L’oraison se dit sans Oremus ; sa conclusion se dit en silence."
+},
+"The Hour ends in silence: no Benedicamus Domino, no antiphon of Our Lady.": {
+"de": "Die Hore endet in Stille: kein Benedicamus Domino, keine Marianische Antiphon.",
+"fr": "L’Heure s’achève en silence : ni Benedicamus Domino, ni antienne à la Vierge."
+},
+"In Easter week the antiphon Hæc dies is said in place of the chapter, and the hymn is omitted.": {
+"de": "In der Osteroktav wird anstelle des Kapitels die Antiphon Hæc dies gesprochen; der Hymnus entfällt.",
+"fr": "Durant la semaine de Pâques, l’antienne Hæc dies remplace le capitule, et l’hymne est omise."
+},
+"In the Sacred Triduum Matins begins at once with the first antiphon, without Domine labia mea or Deus in adiutorium; the Gloria Patri, the blessings and the Te Deum are omitted.": {
+"de": "Im heiligen Triduum beginnt die Matutin sogleich mit der ersten Antiphon, ohne Domine labia mea und Deus in adiutorium; Gloria Patri, Segensbitten und Te Deum entfallen.",
+"fr": "Durant le saint Triduum, les Matines commencent aussitôt par la première antienne, sans Domine labia mea ni Deus in adiutorium ; le Gloria Patri, les bénédictions et le Te Deum sont omis."
+},
+"Office of the Dead: the Hour begins at once with the psalms, without Deus in adiutorium or hymn; each psalm ends with Requiem aeternam instead of Gloria Patri.": {
+"de": "Totenoffizium: Die Hore beginnt sogleich mit den Psalmen, ohne Deus in adiutorium und Hymnus; jeder Psalm schließt mit Requiem aeternam statt Gloria Patri.",
+"fr": "Office des défunts : l’Heure commence aussitôt par les psaumes, sans Deus in adiutorium ni hymne ; chaque psaume se termine par Requiem aeternam au lieu du Gloria Patri."
+},
+"Office of the Dead: Matins begins at once with the invitatory, without Domine labia mea or Deus in adiutorium. There is no hymn; each psalm ends with Requiem aeternam instead of Gloria Patri; the lessons have no absolution or blessings, and the Te Deum is omitted.": {
+"de": "Totenoffizium: Die Matutin beginnt sogleich mit dem Invitatorium, ohne Domine labia mea und Deus in adiutorium. Es gibt keinen Hymnus; jeder Psalm schließt mit Requiem aeternam statt Gloria Patri; die Lesungen haben weder Absolution noch Segensbitten, und das Te Deum entfällt.",
+"fr": "Office des défunts : les Matines commencent aussitôt par l’invitatoire, sans Domine labia mea ni Deus in adiutorium. Pas d’hymne ; chaque psaume se termine par Requiem aeternam au lieu du Gloria Patri ; les leçons sont sans absolution ni bénédictions, et le Te Deum est omis."
+},
+"The Pater noster is said silently; the lessons follow without absolution or blessings.": {
+"de": "Das Vaterunser wird still gebetet; die Lesungen folgen ohne Absolution und Segensbitten.",
+"fr": "Le Pater noster est dit en silence ; les leçons suivent sans absolution ni bénédictions."
+},
+"Compline begins at once with the Confiteor; there is no blessing, short lesson or examination.": {
+"de": "Die Komplet beginnt sogleich mit dem Confiteor; es gibt weder Segen noch Kurzlesung noch Gewissenserforschung.",
+"fr": "Les Complies commencent aussitôt par le Confiteor ; ni bénédiction, ni leçon brève, ni examen."
+},
+"Where the Martyrology is read, it follows here.": {
+"de": "Wo das Martyrologium gelesen wird, folgt es hier.",
+"fr": "Là où on lit le Martyrologe, il suit ici."
+},
+"Compline ends here: no blessing and no antiphon of Our Lady.": {
+"de": "Die Komplet endet hier: kein Segen und keine Marianische Antiphon.",
+"fr": "Les Complies s’achèvent ici : ni bénédiction, ni antienne à la Vierge."
+},
+"The Hour ends here: no Benedicamus Domino and no Fidelium animæ.": {
+"de": "Die Hore endet hier: kein Benedicamus Domino und kein Fidelium animæ.",
+"fr": "L’Heure s’achève ici : ni Benedicamus Domino, ni Fidelium animæ."
+},
+"Prayers for the dead": {
+"de": "Gebete für die Verstorbenen",
+"fr": "Prières pour les défunts"
+},
+"Psalms — of the Office of the Dead": {
+"de": "Psalmen — aus dem Totenoffizium",
+"fr": "Psaumes — de l’office des défunts"
+},
+"Psalms — of the Office of the Dead, without antiphon": {
+"de": "Psalmen — aus dem Totenoffizium, ohne Antiphon",
+"fr": "Psaumes — de l’office des défunts, sans antienne"
+},
+"In Lent and Passiontide each weekday has its own proper collect; at Vespers it is the prayer over the people.": {
+"de": "In der Fasten- und Passionszeit hat jeder Wochentag seine eigene Oration; in der Vesper ist es das Gebet über das Volk.",
+"fr": "En Carême et au temps de la Passion, chaque férie a sa collecte propre ; aux Vêpres, c’est l’oraison sur le peuple."
+},
+"Said three times; then:": {
+"de": "Dreimal gesprochen; dann:",
+"fr": "Dit trois fois ; puis :"
+},
+"Martyrology & chapter office": {
+"de": "Martyrologium & Kapiteloffizium",
+"fr": "Martyrologe & office du chapitre"
+},
+"Short lesson": {
+"de": "Kurzlesung",
+"fr": "Leçon brève"
+},
+"the Sunday": {
+"de": "des Sonntags",
+"fr": "du dimanche"
+},
+"the Ember day": {
+"de": "des Quatembertages",
+"fr": "du jour des Quatre-Temps"
+},
+"the Advent feria": {
+"de": "des Adventswochentages",
+"fr": "de la férie de l’Avent"
+},
+"the feria of Passiontide": {
+"de": "des Wochentages der Passionszeit",
+"fr": "de la férie du temps de la Passion"
+},
+"the Lenten feria": {
+"de": "des Fastenwochentages",
+"fr": "de la férie de Carême"
 }
 }

@@ -1,332 +1,1823 @@
 {
-"apostles": {
-"lAnts": [
-"Hoc est præcéptum meum, ut diligátis ínvicem, sicut diléxi vos.",
-"Maiórem caritátem nemo habet, ut ánimam suam ponat quis pro amícis suis.",
-"Vos amíci mei estis, si fecéritis quæ præcípio vobis, dicit Dóminus.",
-"Beáti pacífici, beáti mundo corde: quóniam ipsi Deum vidébunt.",
-"In patiéntia vestra possidébitis ánimas vestras."
-],
-"lPs": [
-92,
-99,
-62,
-"cant",
-148
-],
-"vAnts": [
-"Hoc est præcéptum meum, ut diligátis ínvicem, sicut diléxi vos.",
-"Maiórem caritátem nemo habet, ut ánimam suam ponat quis pro amícis suis.",
-"Vos amíci mei estis, si fecéritis quæ præcípio vobis, dicit Dóminus.",
-"Beáti pacífici, beáti mundo corde: quóniam ipsi Deum vidébunt.",
-"In patiéntia vestra possidébitis ánimas vestras."
-],
-"vPs": [
-109,
-110,
-111,
-112,
-113
-]
-},
-"martyr": {
-"lAnts": [
-"Qui me conféssus fúerit coram homínibus, confitébor et ego eum coram Patre meo.",
-"Qui séquitur me, non ámbulat in ténebris, sed habébit lumen vitæ, dicit Dóminus.",
-"Qui mihi minístrat, me sequátur: et ubi ego sum, illic sit et miníster meus.",
-"Si quis mihi ministráverit, honorificábit eum Pater meus, qui est in cælis, dicit Dóminus.",
-"Volo Pater, ut ubi ego sum, illic sit et miníster meus."
-],
-"lPs": [
-92,
-99,
-62,
-"cant",
-148
-],
-"vAnts": [
-"Qui me conféssus fúerit coram homínibus, confitébor et ego eum coram Patre meo.",
-"Qui séquitur me, non ámbulat in ténebris, sed habébit lumen vitæ, dicit Dóminus.",
-"Qui mihi minístrat, me sequátur: et ubi ego sum, illic sit et miníster meus.",
-"Si quis mihi ministráverit, honorificábit eum Pater meus, qui est in cælis, dicit Dóminus.",
-"Volo Pater, ut ubi ego sum, illic sit et miníster meus."
-],
-"vPs": [
-109,
-110,
-111,
-112,
-113
-]
-},
-"martyrs": {
-"lAnts": [
-"Omnes Sancti, quanta passi sunt torménta, ut secúri pervenírent ad palmam martýrii.",
-"Cum palma ad regna pervenérunt Sancti, corónas decóris meruérunt de manu Dei.",
-"Córpora Sanctórum in pace sepúlta sunt: et vivent nómina eórum in ætérnum.",
-"Mártyres Dómini Dóminum benedícite in ætérnum.",
-"Mártyrum chorus laudáte Dóminum de cælis, allelúia."
-],
-"lPs": [
-92,
-99,
-62,
-"cant",
-148
-],
-"vAnts": [
-"Omnes Sancti, quanta passi sunt torménta, ut secúri pervenírent ad palmam martýrii.",
-"Cum palma ad regna pervenérunt Sancti, corónas decóris meruérunt de manu Dei.",
-"Córpora Sanctórum in pace sepúlta sunt: et vivent nómina eórum in ætérnum.",
-"Mártyres Dómini Dóminum benedícite in ætérnum.",
-"Mártyrum chorus laudáte Dóminum de cælis, allelúia."
-],
-"vPs": [
-109,
-110,
-111,
-112,
-113
-]
-},
-"confBishop": {
-"lAnts": [
-"Ecce sacérdos magnus, qui in diébus suis plácuit Deo, et invéntus est iustus.",
-"Non est invéntus símilis illi, qui conserváret legem Excélsi.",
-"Ideo iureiurándo fecit illum Dóminus créscere in plebem suam.",
-"Sacerdótes Dei, benedícite Dóminum: servi Dómini, hymnum dícite Deo. Allelúia.",
-"Serve bone et fidélis, intra in gáudium Dómini tui."
-],
-"lPs": [
-92,
-99,
-62,
-"cant",
-148
-],
-"vAnts": [
-"Ecce sacérdos magnus, qui in diébus suis plácuit Deo, et invéntus est iustus.",
-"Non est invéntus símilis illi, qui conserváret legem Excélsi.",
-"Ideo iureiurándo fecit illum Dóminus créscere in plebem suam.",
-"Sacerdótes Dei, benedícite Dóminum: servi Dómini, hymnum dícite Deo. Allelúia.",
-"Serve bone et fidélis, intra in gáudium Dómini tui."
-],
-"vPs": [
-109,
-110,
-111,
-112,
-113
-]
-},
-"conf": {
-"lAnts": [
-"Dómine, quinque talénta tradidísti mihi, ecce ália quinque superlucrátus sum.",
-"Euge, serve bone in módico fidélis, intra in gáudium Dómini tui.",
-"Fidélis servus et prudens, quem constítuit Dóminus super famíliam suam.",
-"Beátus ille servus, quem, cum vénerit Dóminus eius et pulsáverit iánuam, invénerit vigilántem.",
-"Serve bone et fidélis, intra in gáudium Dómini tui."
-],
-"lPs": [
-92,
-99,
-62,
-"cant",
-148
-],
-"vAnts": [
-"Dómine, quinque talénta tradidísti mihi, ecce ália quinque superlucrátus sum.",
-"Euge, serve bone in módico fidélis, intra in gáudium Dómini tui.",
-"Fidélis servus et prudens, quem constítuit Dóminus super famíliam suam.",
-"Beátus ille servus, quem, cum vénerit Dóminus eius et pulsáverit iánuam, invénerit vigilántem.",
-"Serve bone et fidélis, intra in gáudium Dómini tui."
-],
-"vPs": [
-109,
-110,
-111,
-112,
-113
-]
-},
-"virginMartyr": {
-"lAnts": [],
-"lPs": [
-92,
-99,
-62,
-"cant",
-148
-],
-"vAnts": [
-"Hæc est Virgo sápiens, et una de número prudéntum.",
-"Hæc est Virgo sápiens, quam Dóminus vigilántem invénit.",
-"Hæc est quæ nescívit torum in delícto: habébit fructum in respectióne animárum sanctárum.",
-"Veni, elécta mea, et ponam in te thronum meum, allelúia.",
-"Ista est speciósa inter fílias Ierúsalem."
-],
-"vPs": [
-109,
-112,
-121,
-126,
-147
-]
-},
-"holyWoman": {
-"lAnts": [],
-"lPs": [
-92,
-99,
-62,
-"cant",
-148
-],
-"vAnts": [
-"Dum esset Rex in accúbitu suo, nardus mea dedit odórem suavitátis.",
-"In odórem unguentórum tuórum cúrrimus: adolescéntulæ dilexérunt te nimis.",
-"Iam hiems tránsiit, imber ábiit et recéssit: surge, amíca mea, et veni.",
-"Veni, elécta mea, et ponam in te thronum meum, allelúia.",
-"Ista est speciósa inter fílias Ierúsalem."
-],
-"vPs": [
-109,
-112,
-121,
-126,
-147
-]
-},
-"bvm": {
-"lAnts": [],
-"lPs": [
-92,
-99,
-62,
-"cant",
-148
-],
-"vAnts": [],
-"vPs": []
-},
-"trinity": {
-"lAnts": [
-"Glória tibi, Trínitas * æquális, una Déitas, et ante ómnia sǽcula, et nunc et in perpétuum.",
-"Laus et perénnis glória * Deo Patri, et Fílio, Sancto simul Paráclito, in sæculórum sǽcula.",
-"Glória laudis * résonet in ore ómnium, Patri, genitǽque Proli, Spirítui Sancto páriter resúltet laude perénni.",
-"Laus Deo Patri, * parilíque Proli, et tibi, Sancte, stúdio perénni, Spíritus, nostro résonet ab ore, omne per ævum.",
-"Ex quo ómnia, * per quem ómnia, in quo ómnia: ipsi glória in sǽcula."
-],
-"lPs": [
-92,
-99,
-62,
-"cant",
-148
-],
-"vAnts": [
-"Glória tibi, Trínitas * æquális, una Déitas, et ante ómnia sǽcula, et nunc et in perpétuum.",
-"Laus et perénnis glória * Deo Patri, et Fílio, Sancto simul Paráclito, in sæculórum sǽcula.",
-"Glória laudis * résonet in ore ómnium, Patri, genitǽque Proli, Spirítui Sancto páriter resúltet laude perénni.",
-"Laus Deo Patri, * parilíque Proli, et tibi, Sancte, stúdio perénni, Spíritus, nostro résonet ab ore, omne per ævum.",
-"Ex quo ómnia, * per quem ómnia, in quo ómnia: ipsi glória in sǽcula."
-],
-"vPs": [
-109,
-110,
-111,
-112,
-113
-]
-},
-"corpus": {
-"lAnts": [
-"Sapiéntia * ædificávit sibi domum, míscuit vinum et pósuit mensam, allelúia.",
-"Angelórum esca * nutrivísti pópulum tuum, et panem de cælo præstitísti eis, allelúia.",
-"Pinguis est panis * Christi, et præbébit delícias régibus, allelúia.",
-"Sacerdótes sancti * incénsum et panes ófferunt Deo, allelúia.",
-"Vincénti dabo * manna abscónditum, et nomen novum, allelúia."
-],
-"lPs": [
-92,
-99,
-62,
-"cant",
-148
-],
-"vAnts": [
-"Sacérdos in ætérnum * Christus Dóminus secúndum órdinem Melchísedech, panem et vinum óbtulit.",
-"Miserátor Dóminus * escam dedit timéntibus se in memóriam suórum mirabílium.",
-"Cálicem salutáris * accípiam: et sacrificábo hóstiam laudis.",
-"Sicut novéllæ olivárum, * Ecclésiæ fílii sint in circúitu mensæ Dómini.",
-"Qui pacem * ponit fines Ecclésiæ, fruménti ádipe sátiat nos Dóminus."
-],
-"vPs": [
-109,
-110,
-115,
-127,
-147
-]
-},
-"sacredheart": {
-"lAnts": [
-"Unus mílitum * láncea latus eius apéruit et contínuo exívit sanguis et aqua.",
-"Stans Iesus * clamábat dicens: Si quis sitit, véniat ad me et bibat.",
-"In caritáte perpétua * diléxit nos Deus, ídeo, exaltátus a terra, attráxit nos ad Cor suum, míserans.",
-"Veníte ad me * omnes qui laborátis et oneráti estis et ego refíciam vos.",
-"Fili, * præbe mihi cor tuum, et óculi tui custódiant vias meas."
-],
-"lPs": [
-92,
-99,
-62,
-"cant",
-148
-],
-"vAnts": [
-"Unus mílitum * láncea latus eius apéruit et contínuo exívit sanguis et aqua.",
-"Stans Iesus * clamábat dicens: Si quis sitit, véniat ad me et bibat.",
-"In caritáte perpétua * diléxit nos Deus, ídeo, exaltátus a terra, attráxit nos ad Cor suum, míserans.",
-"Veníte ad me * omnes qui laborátis et oneráti estis et ego refíciam vos.",
-"Fili, * præbe mihi cor tuum, et óculi tui custódiant vias meas."
-],
-"vPs": [
-109,
-110,
-115,
-127,
-147
-]
-},
-"christking": {
-"lAnts": [
-"Suscitábit * Deus cæli regnum quod commínuet et consúmet univérsa regna, et ipsum stabit in ætérnum.",
-"Dedit ei Dóminus * potestátem et honórem et regnum; et omnes pópuli, tribus et linguæ ipsi sérvient.",
-"Exíbunt aquæ vivæ * de Ierúsalem; et erit Dóminus Rex super omnem terram.",
-"Magnificábitur * usque ad términos terræ, et erit iste pax.",
-"Gens et regnum * quod non servíerit tibi, períbit: et gentes solitúdine vastabúntur."
-],
-"lPs": [
-92,
-99,
-62,
-"cant",
-148
-],
-"vAnts": [
-"Pacíficus * vocábitur, et thronus eius erit firmíssimus in perpétuum.",
-"Regnum eius * regnum sempitérnum est, et omnes reges sérvient ei et obédient.",
-"Ecce Vir Oriens * nomen eius: sedébit et dominábitur, et loquétur pacem géntibus.",
-"Dóminus * iudex noster, Dóminus légifer noster: Dóminus Rex noster, ipse salvábit nos.",
-"Ecce dedi te * in lucem géntium, ut sis salus mea usque ad extrémum terræ."
-],
-"vPs": [
-109,
-110,
-111,
-112,
-116
-]
-}
+ "apostles": {
+  "lAnts": [
+   "Hoc est præcéptum meum, ut diligátis ínvicem, sicut diléxi vos.",
+   "Maiórem caritátem nemo habet, ut ánimam suam ponat quis pro amícis suis.",
+   "Vos amíci mei estis, si fecéritis quæ præcípio vobis, dicit Dóminus.",
+   "Beáti pacífici, beáti mundo corde: quóniam ipsi Deum vidébunt.",
+   "In patiéntia vestra possidébitis ánimas vestras."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Hoc est præcéptum meum, ut diligátis ínvicem, sicut diléxi vos.",
+   "Maiórem caritátem nemo habet, ut ánimam suam ponat quis pro amícis suis.",
+   "Vos amíci mei estis, si fecéritis quæ præcípio vobis, dicit Dóminus.",
+   "Beáti pacífici, beáti mundo corde: quóniam ipsi Deum vidébunt.",
+   "In patiéntia vestra possidébitis ánimas vestras."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "martyr": {
+  "lAnts": [
+   "Qui me conféssus fúerit coram homínibus, confitébor et ego eum coram Patre meo.",
+   "Qui séquitur me, non ámbulat in ténebris, sed habébit lumen vitæ, dicit Dóminus.",
+   "Qui mihi minístrat, me sequátur: et ubi ego sum, illic sit et miníster meus.",
+   "Si quis mihi ministráverit, honorificábit eum Pater meus, qui est in cælis, dicit Dóminus.",
+   "Volo Pater, ut ubi ego sum, illic sit et miníster meus."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Qui me conféssus fúerit coram homínibus, confitébor et ego eum coram Patre meo.",
+   "Qui séquitur me, non ámbulat in ténebris, sed habébit lumen vitæ, dicit Dóminus.",
+   "Qui mihi minístrat, me sequátur: et ubi ego sum, illic sit et miníster meus.",
+   "Si quis mihi ministráverit, honorificábit eum Pater meus, qui est in cælis, dicit Dóminus.",
+   "Volo Pater, ut ubi ego sum, illic sit et miníster meus."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "martyrs": {
+  "lAnts": [
+   "Omnes Sancti, quanta passi sunt torménta, ut secúri pervenírent ad palmam martýrii.",
+   "Cum palma ad regna pervenérunt Sancti, corónas decóris meruérunt de manu Dei.",
+   "Córpora Sanctórum in pace sepúlta sunt: et vivent nómina eórum in ætérnum.",
+   "Mártyres Dómini Dóminum benedícite in ætérnum.",
+   "Mártyrum chorus laudáte Dóminum de cælis, allelúia."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Omnes Sancti, quanta passi sunt torménta, ut secúri pervenírent ad palmam martýrii.",
+   "Cum palma ad regna pervenérunt Sancti, corónas decóris meruérunt de manu Dei.",
+   "Córpora Sanctórum in pace sepúlta sunt: et vivent nómina eórum in ætérnum.",
+   "Mártyres Dómini Dóminum benedícite in ætérnum.",
+   "Mártyrum chorus laudáte Dóminum de cælis, allelúia."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "confBishop": {
+  "lAnts": [
+   "Ecce sacérdos magnus, qui in diébus suis plácuit Deo, et invéntus est iustus.",
+   "Non est invéntus símilis illi, qui conserváret legem Excélsi.",
+   "Ideo iureiurándo fecit illum Dóminus créscere in plebem suam.",
+   "Sacerdótes Dei, benedícite Dóminum: servi Dómini, hymnum dícite Deo. Allelúia.",
+   "Serve bone et fidélis, intra in gáudium Dómini tui."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Ecce sacérdos magnus, qui in diébus suis plácuit Deo, et invéntus est iustus.",
+   "Non est invéntus símilis illi, qui conserváret legem Excélsi.",
+   "Ideo iureiurándo fecit illum Dóminus créscere in plebem suam.",
+   "Sacerdótes Dei, benedícite Dóminum: servi Dómini, hymnum dícite Deo. Allelúia.",
+   "Serve bone et fidélis, intra in gáudium Dómini tui."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "conf": {
+  "lAnts": [
+   "Dómine, quinque talénta tradidísti mihi, ecce ália quinque superlucrátus sum.",
+   "Euge, serve bone in módico fidélis, intra in gáudium Dómini tui.",
+   "Fidélis servus et prudens, quem constítuit Dóminus super famíliam suam.",
+   "Beátus ille servus, quem, cum vénerit Dóminus eius et pulsáverit iánuam, invénerit vigilántem.",
+   "Serve bone et fidélis, intra in gáudium Dómini tui."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Dómine, quinque talénta tradidísti mihi, ecce ália quinque superlucrátus sum.",
+   "Euge, serve bone in módico fidélis, intra in gáudium Dómini tui.",
+   "Fidélis servus et prudens, quem constítuit Dóminus super famíliam suam.",
+   "Beátus ille servus, quem, cum vénerit Dóminus eius et pulsáverit iánuam, invénerit vigilántem.",
+   "Serve bone et fidélis, intra in gáudium Dómini tui."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "virginMartyr": {
+  "lAnts": [],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Hæc est Virgo sápiens, et una de número prudéntum.",
+   "Hæc est Virgo sápiens, quam Dóminus vigilántem invénit.",
+   "Hæc est quæ nescívit torum in delícto: habébit fructum in respectióne animárum sanctárum.",
+   "Veni, elécta mea, et ponam in te thronum meum, allelúia.",
+   "Ista est speciósa inter fílias Ierúsalem."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "holyWoman": {
+  "lAnts": [],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Dum esset Rex in accúbitu suo, nardus mea dedit odórem suavitátis.",
+   "In odórem unguentórum tuórum cúrrimus: adolescéntulæ dilexérunt te nimis.",
+   "Iam hiems tránsiit, imber ábiit et recéssit: surge, amíca mea, et veni.",
+   "Veni, elécta mea, et ponam in te thronum meum, allelúia.",
+   "Ista est speciósa inter fílias Ierúsalem."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "bvm": {
+  "lAnts": [],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [],
+  "vPs": []
+ },
+ "trinity": {
+  "lAnts": [
+   "Glória tibi, Trínitas * æquális, una Déitas, et ante ómnia sǽcula, et nunc et in perpétuum.",
+   "Laus et perénnis glória * Deo Patri, et Fílio, Sancto simul Paráclito, in sæculórum sǽcula.",
+   "Glória laudis * résonet in ore ómnium, Patri, genitǽque Proli, Spirítui Sancto páriter resúltet laude perénni.",
+   "Laus Deo Patri, * parilíque Proli, et tibi, Sancte, stúdio perénni, Spíritus, nostro résonet ab ore, omne per ævum.",
+   "Ex quo ómnia, * per quem ómnia, in quo ómnia: ipsi glória in sǽcula."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Glória tibi, Trínitas * æquális, una Déitas, et ante ómnia sǽcula, et nunc et in perpétuum.",
+   "Laus et perénnis glória * Deo Patri, et Fílio, Sancto simul Paráclito, in sæculórum sǽcula.",
+   "Glória laudis * résonet in ore ómnium, Patri, genitǽque Proli, Spirítui Sancto páriter resúltet laude perénni.",
+   "Laus Deo Patri, * parilíque Proli, et tibi, Sancte, stúdio perénni, Spíritus, nostro résonet ab ore, omne per ævum.",
+   "Ex quo ómnia, * per quem ómnia, in quo ómnia: ipsi glória in sǽcula."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "corpus": {
+  "lAnts": [
+   "Sapiéntia * ædificávit sibi domum, míscuit vinum et pósuit mensam, allelúia.",
+   "Angelórum esca * nutrivísti pópulum tuum, et panem de cælo præstitísti eis, allelúia.",
+   "Pinguis est panis * Christi, et præbébit delícias régibus, allelúia.",
+   "Sacerdótes sancti * incénsum et panes ófferunt Deo, allelúia.",
+   "Vincénti dabo * manna abscónditum, et nomen novum, allelúia."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Sacérdos in ætérnum * Christus Dóminus secúndum órdinem Melchísedech, panem et vinum óbtulit.",
+   "Miserátor Dóminus * escam dedit timéntibus se in memóriam suórum mirabílium.",
+   "Cálicem salutáris * accípiam: et sacrificábo hóstiam laudis.",
+   "Sicut novéllæ olivárum, * Ecclésiæ fílii sint in circúitu mensæ Dómini.",
+   "Qui pacem * ponit fines Ecclésiæ, fruménti ádipe sátiat nos Dóminus."
+  ],
+  "vPs": [
+   109,
+   110,
+   115,
+   127,
+   147
+  ]
+ },
+ "sacredheart": {
+  "lAnts": [
+   "Unus mílitum * láncea latus eius apéruit et contínuo exívit sanguis et aqua.",
+   "Stans Iesus * clamábat dicens: Si quis sitit, véniat ad me et bibat.",
+   "In caritáte perpétua * diléxit nos Deus, ídeo, exaltátus a terra, attráxit nos ad Cor suum, míserans.",
+   "Veníte ad me * omnes qui laborátis et oneráti estis et ego refíciam vos.",
+   "Fili, * præbe mihi cor tuum, et óculi tui custódiant vias meas."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Unus mílitum * láncea latus eius apéruit et contínuo exívit sanguis et aqua.",
+   "Stans Iesus * clamábat dicens: Si quis sitit, véniat ad me et bibat.",
+   "In caritáte perpétua * diléxit nos Deus, ídeo, exaltátus a terra, attráxit nos ad Cor suum, míserans.",
+   "Veníte ad me * omnes qui laborátis et oneráti estis et ego refíciam vos.",
+   "Fili, * præbe mihi cor tuum, et óculi tui custódiant vias meas."
+  ],
+  "vPs": [
+   109,
+   110,
+   115,
+   127,
+   147
+  ]
+ },
+ "christking": {
+  "lAnts": [
+   "Suscitábit * Deus cæli regnum quod commínuet et consúmet univérsa regna, et ipsum stabit in ætérnum.",
+   "Dedit ei Dóminus * potestátem et honórem et regnum; et omnes pópuli, tribus et linguæ ipsi sérvient.",
+   "Exíbunt aquæ vivæ * de Ierúsalem; et erit Dóminus Rex super omnem terram.",
+   "Magnificábitur * usque ad términos terræ, et erit iste pax.",
+   "Gens et regnum * quod non servíerit tibi, períbit: et gentes solitúdine vastabúntur."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Pacíficus * vocábitur, et thronus eius erit firmíssimus in perpétuum.",
+   "Regnum eius * regnum sempitérnum est, et omnes reges sérvient ei et obédient.",
+   "Ecce Vir Oriens * nomen eius: sedébit et dominábitur, et loquétur pacem géntibus.",
+   "Dóminus * iudex noster, Dóminus légifer noster: Dóminus Rex noster, ipse salvábit nos.",
+   "Ecce dedi te * in lucem géntium, ut sis salus mea usque ad extrémum terræ."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   116
+  ]
+ },
+ "01-01": {
+  "lAnts": [
+   "O admirábile commércium: Creátor géneris humáni, animátum corpus sumens, de Vírgine nasci dignátus est; et procédens homo sine sémine, largítus est nobis suam Deitátem.",
+   "Quando natus es ineffabíliter ex Vírgine, tunc implétæ sunt Scriptúræ: sicut plúvia in vellus descendísti, ut salvum fáceres genus humánum: te laudámus, Deus noster.",
+   "Rubum, quem víderat Móyses incombústum, conservátam agnóvimus tuam laudábilem virginitátem: Dei Génetrix, intercéde pro nobis.",
+   "Germinávit radix Iesse, orta est stella ex Iacob: Virgo péperit Salvatórem; te laudámus, Deus noster.",
+   "Ecce María génuit nobis Salvatórem, quem Ioánnes videns, exclamávit, dicens: Ecce Agnus Dei, ecce qui tollit peccáta mundi, allelúia."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "O admirábile commércium: Creátor géneris humáni, animátum corpus sumens, de Vírgine nasci dignátus est; et procédens homo sine sémine, largítus est nobis suam Deitátem.",
+   "Quando natus es ineffabíliter ex Vírgine, tunc implétæ sunt Scriptúræ: sicut plúvia in vellus descendísti, ut salvum fáceres genus humánum: te laudámus, Deus noster.",
+   "Rubum, quem víderat Móyses incombústum, conservátam agnóvimus tuam laudábilem virginitátem: Dei Génetrix, intercéde pro nobis.",
+   "Germinávit radix Iesse, orta est stella ex Iacob: Virgo péperit Salvatórem; te laudámus, Deus noster.",
+   "Ecce María génuit nobis Salvatórem, quem Ioánnes videns, exclamávit, dicens: Ecce Agnus Dei, ecce qui tollit peccáta mundi, allelúia."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "01-06": {
+  "lAnts": [
+   "Ante lucíferum génitus, et ante sǽcula, Dóminus Salvátor noster hódie mundo appáruit.",
+   "Venit lumen tuum Ierúsalem, et glória Dómini super te orta est, et ambulábunt gentes in lúmine tuo, allelúia.",
+   "Apértis thesáuris suis obtulérunt Magi Dómino aurum, thus, et myrrham, allelúia.",
+   "Mária et flúmina benedícite Dómino: hymnum dícite fontes Dómino, allelúia.",
+   "Stella ista sicut flamma corúscat, et Regem regum Deum demónstrat: Magi eam vidérunt, et magno Regi múnera obtulérunt."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Ante lucíferum génitus, et ante sǽcula, Dóminus Salvátor noster hódie mundo appáruit.",
+   "Venit lumen tuum Ierúsalem, et glória Dómini super te orta est, et ambulábunt gentes in lúmine tuo, allelúia.",
+   "Apértis thesáuris suis obtulérunt Magi Dómino aurum, thus, et myrrham, allelúia.",
+   "Mária et flúmina benedícite Dómino: hymnum dícite fontes Dómino, allelúia.",
+   "Stella ista sicut flamma corúscat, et Regem regum Deum demónstrat: Magi eam vidérunt, et magno Regi múnera obtulérunt."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "02-02": {
+  "lAnts": [
+   "Símeon iustus et timorátus exspectábat redemptiónem Israël, et Spíritus Sanctus erat in eo.",
+   "Respónsum accépit Símeon a Spíritu Sancto, non visúrum se mortem, nisi vidéret Dóminum.",
+   "Accípiens Símeon Púerum in mánibus, grátias agens benedíxit Dóminum.",
+   "Lumen ad revelatiónem géntium, et glóriam plebis tuæ Israël.",
+   "Obtulérunt pro eo Dómino par túrturum aut duos pullos columbárum."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "O admirábile commércium: Creátor géneris humáni, animátum corpus sumens, de Vírgine nasci dignátus est; et procédens homo sine sémine, largítus est nobis suam Deitátem.",
+   "Quando natus es ineffabíliter ex Vírgine, tunc implétæ sunt Scriptúræ: sicut plúvia in vellus descendísti, ut salvum fáceres genus humánum: te laudámus, Deus noster.",
+   "Rubum, quem víderat Móyses incombústum, conservátam agnóvimus tuam laudábilem virginitátem: Dei Génetrix, intercéde pro nobis.",
+   "Germinávit radix Iesse, orta est stella ex Iacob: Virgo péperit Salvatórem; te laudámus, Deus noster.",
+   "Ecce María génuit nobis Salvatórem, quem Ioánnes videns, exclamávit, dicens: Ecce Agnus Dei, ecce qui tollit peccáta mundi, allelúia."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ],
+  "v3Ants": [
+   "Símeon iustus et timorátus exspectábat redemptiónem Israël, et Spíritus Sanctus erat in eo.",
+   "Respónsum accépit Símeon a Spíritu Sancto, non visúrum se mortem, nisi vidéret Dóminum.",
+   "Accípiens Símeon Púerum in mánibus, grátias agens benedíxit Dóminum.",
+   "Lumen ad revelatiónem géntium, et glóriam plebis tuæ Israël.",
+   "Obtulérunt pro eo Dómino par túrturum aut duos pullos columbárum."
+  ],
+  "v3Ps": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "03-19": {
+  "lAnts": [
+   "Ibant paréntes Iesu per omnes annos in Ierúsalem, in die solémni Paschæ.",
+   "Cum redírent, remánsit puer Iesus in Ierúsalem, et non cognovérunt paréntes eius.",
+   "Non inveniéntes Iesum, regréssi sunt in Ierúsalem requiréntes eum; et post tríduum invenérunt illum in templo sedéntem in médio doctórum, audiéntem et interrogántem eos.",
+   "Dixit Mater eius ad illum: Fili, quid fecísti nobis sic? Ecce pater tuus, et ego doléntes quærebámus te.",
+   "Descéndit Iesus cum eis, et venit Názareth, et erat súbditus illis."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Iacob autem génuit Ioseph, virum Maríæ, de qua natus est Iesus, qui vocátur Christus.",
+   "Missus est Angelus Gábriel a Deo ad Vírginem desponsátam viro, cui nomen erat Ioseph, de domo David, et nomen Vírginis María.",
+   "Cum esset desponsáta Mater Iesu María Ioseph, ántequam convenírent, invénta est in útero habens de Spíritu Sancto.",
+   "Ioseph vir eius, cum esset iustus, et nollet eam tradúcere, vóluit occúlte dimíttere eam.",
+   "Angelus Dómini appáruit Ioseph, dicens: Ioseph, fili David, noli timére accípere Maríam cóniugem tuam; quod enim in ea natum est, de Spíritu Sancto est: páriet autem fílium, et vocábis nomen eius Iesum."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   116
+  ],
+  "v3Ants": [
+   "Ibant paréntes Iesu per omnes annos in Ierúsalem, in die solémni Paschæ.",
+   "Cum redírent, remánsit puer Iesus in Ierúsalem, et non cognovérunt paréntes eius.",
+   "Non inveniéntes Iesum, regréssi sunt in Ierúsalem requiréntes eum; et post tríduum invenérunt illum in templo sedéntem in médio doctórum, audiéntem et interrogántem eos.",
+   "Dixit Mater eius ad illum: Fili, quid fecísti nobis sic? Ecce pater tuus, et ego doléntes quærebámus te.",
+   "Descéndit Iesus cum eis, et venit Názareth, et erat súbditus illis."
+  ],
+  "v3Ps": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "03-25": {
+  "lAnts": [
+   "Missus est Gábriel Angelus ad Maríam Vírginem desponsátam Ioseph.",
+   "Ave, María, grátia plena; Dóminus tecum: benedícta tu in muliéribus.",
+   "Ne tímeas, María, invenísti grátiam apud Dóminum: ecce concípies et páries fílium.",
+   "Dabit ei Dóminus sedem David, patris eius, et regnábit in ætérnum.",
+   "Ecce ancílla Dómini: fiat mihi secúndum verbum tuum."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Missus est Gábriel Angelus ad Maríam Vírginem desponsátam Ioseph.",
+   "Ave, María, grátia plena; Dóminus tecum: benedícta tu in muliéribus.",
+   "Ne tímeas, María, invenísti grátiam apud Dóminum: ecce concípies et páries fílium.",
+   "Dabit ei Dóminus sedem David, patris eius, et regnábit in ætérnum.",
+   "Ecce ancílla Dómini: fiat mihi secúndum verbum tuum."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "05-01": {
+  "lAnts": [
+   "Deus, mundi ópifex, pósuit hóminem ut operarétur et custodíret terram, allelúia.",
+   "Christus, Dei Fílius, mánibus suis operári dignátus est, allelúia.",
+   "Artem fabri fidéliter exércens sanctus Ioseph, labóris mirábile refúlget exémplar, allelúia.",
+   "Fidélis servus et prudens, quem constítuit Dóminus super famíliam suam, allelúia.",
+   "Ioseph, ópifex sancte, ópera nostra tuére, allelúia."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Deus, mundi ópifex, pósuit hóminem ut operarétur et custodíret terram, allelúia.",
+   "Christus, Dei Fílius, mánibus suis operári dignátus est, allelúia.",
+   "Artem fabri fidéliter exércens sanctus Ioseph, labóris mirábile refúlget exémplar, allelúia.",
+   "Fidélis servus et prudens, quem constítuit Dóminus super famíliam suam, allelúia.",
+   "Ioseph, ópifex sancte, ópera nostra tuére, allelúia."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "05-11": {
+  "lAnts": [
+   "Dómine, osténde nobis Patrem, et súfficit nobis, allelúia.",
+   "Philíppe, qui videt me, videt et Patrem meum, allelúia.",
+   "Tanto témpore vobíscum sum, et non cognovístis me? Philíppe, qui videt me, videt et Patrem meum, allelúia.",
+   "Si cognovissétis me, et Patrem meum útique cognovissétis, et ámodo cognoscétis eum, et vidístis eum, allelúia, allelúia, allelúia.",
+   "Si dilígitis me, mandáta mea serváte, allelúia, allelúia, allelúia."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Dómine, osténde nobis Patrem, et súfficit nobis, allelúia.",
+   "Philíppe, qui videt me, videt et Patrem meum, allelúia.",
+   "Tanto témpore vobíscum sum, et non cognovístis me? Philíppe, qui videt me, videt et Patrem meum, allelúia.",
+   "Si cognovissétis me, et Patrem meum útique cognovissétis, et ámodo cognoscétis eum, et vidístis eum, allelúia, allelúia, allelúia.",
+   "Si dilígitis me, mandáta mea serváte, allelúia, allelúia, allelúia."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   116
+  ],
+  "v3Ants": [
+   "Dómine, osténde nobis Patrem, et súfficit nobis, allelúia.",
+   "Philíppe, qui videt me, videt et Patrem meum, allelúia.",
+   "Tanto témpore vobíscum sum, et non cognovístis me? Philíppe, qui videt me, videt et Patrem meum, allelúia.",
+   "Si cognovissétis me, et Patrem meum útique cognovissétis, et ámodo cognoscétis eum, et vidístis eum, allelúia, allelúia, allelúia.",
+   "Si dilígitis me, mandáta mea serváte, allelúia, allelúia, allelúia."
+  ],
+  "v3Ps": [
+   109,
+   112,
+   115,
+   125,
+   138
+  ]
+ },
+ "07-01": {
+  "lAnts": [
+   "Hi qui amícti sunt stolis albis, qui sunt, et unde venérunt?",
+   "Hi sunt qui venérunt de tribulatióne magna et lavérunt stolas suas in sánguine Agni.",
+   "Ideo sunt ante thronum Dei et sérviunt ei die ac nocte.",
+   "Et ipsi vicérunt dracónem propter sánguinem Agni et propter testaméntum Verbi sui.",
+   "Beáti qui lavant stolas suas in sánguine Agni."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Quis est iste qui venit de Edom tinctis véstibus de Bosra? iste formósus in stola sua.",
+   "Ego qui loquor iustítiam et propugnátor sum ad salvándum.",
+   "Vestítus erat veste aspérsa sánguine, et vocátur nomen eius Verbum Dei.",
+   "Quare ergo rubrum est induméntum tuum, et vestiménta tua sicut calcántium in torculári?",
+   "Tórcular calcávi solus, et de géntibus non est vir mecum."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "07-02": {
+  "lAnts": [
+   "Exsúrgens María, ábiit in montána cum festinatióne in civitátem Iuda.",
+   "Intrávit María in domum Zacharíæ, et salutávit Elísabeth.",
+   "Ut audívit salutatiónem Maríæ Elísabeth, exsultávit infans in útero eius, et repléta est Spíritu Sancto, allelúia.",
+   "Benedícta tu inter mulíeres, et benedíctus fructus ventris tui.",
+   "Ex quo facta est vox salutatiónis tuæ in áuribus meis, exsultávit infans in útero meo, allelúia."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Exsúrgens María, ábiit in montána cum festinatióne in civitátem Iuda.",
+   "Intrávit María in domum Zacharíæ, et salutávit Elísabeth.",
+   "Ut audívit salutatiónem Maríæ Elísabeth, exsultávit infans in útero eius, et repléta est Spíritu Sancto, allelúia.",
+   "Benedícta tu inter mulíeres, et benedíctus fructus ventris tui.",
+   "Ex quo facta est vox salutatiónis tuæ in áuribus meis, exsultávit infans in útero meo, allelúia."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "08-06": {
+  "lAnts": [
+   "Assúmpsit Iesus Petrum, et Iacóbum, et Ioánnem fratrem eius, et duxit eos in montem excélsum seórsum, et transfigurátus est ante eos.",
+   "Resplénduit fácies eius sicut sol, vestiménta autem eius facta sunt alba sicut nix, allelúia.",
+   "Et ecce apparuérunt eis Móyses et Elías loquéntes cum Iesu.",
+   "Respóndens autem Petrus, dixit ad Iesum: Dómine, bonum est nos hic esse.",
+   "Adhuc eo loquénte, ecce nubes lúcida obumbrávit eos."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Assúmpsit Iesus Petrum, et Iacóbum, et Ioánnem fratrem eius, et duxit eos in montem excélsum seórsum, et transfigurátus est ante eos.",
+   "Resplénduit fácies eius sicut sol, vestiménta autem eius facta sunt alba sicut nix, allelúia.",
+   "Et ecce apparuérunt eis Móyses et Elías loquéntes cum Iesu.",
+   "Respóndens autem Petrus, dixit ad Iesum: Dómine, bonum est nos hic esse.",
+   "Adhuc eo loquénte, ecce nubes lúcida obumbrávit eos."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "08-10": {
+  "lAnts": [
+   "Lauréntius ingréssus est Martyr, et conféssus est nomen Dómini Iesu Christi.",
+   "Lauréntius bonum opus operátus est, qui per signum crucis cæcos illuminávit.",
+   "Adhǽsit ánima mea post te, quia caro mea igne cremáta est pro te, Deus meus.",
+   "Misit Dóminus Angelum suum, et liberávit me de médio ignis, et non sum æstuátus.",
+   "Beátus Lauréntius orábat, dicens: Grátias tibi ago, Dómine, quia iánuas tuas íngredi mérui."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Lauréntius ingréssus est Martyr, et conféssus est nomen Dómini Iesu Christi.",
+   "Lauréntius bonum opus operátus est, qui per signum crucis cæcos illuminávit.",
+   "Adhǽsit ánima mea post te, quia caro mea igne cremáta est pro te, Deus meus.",
+   "Misit Dóminus Angelum suum, et liberávit me de médio ignis, et non sum æstuátus.",
+   "Beátus Lauréntius orábat, dicens: Grátias tibi ago, Dómine, quia iánuas tuas íngredi mérui."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "08-15": {
+  "lAnts": [
+   "Assúmpta est María in cælum: gaudent Angeli, laudántes benedícunt Dóminum.",
+   "María Virgo assúmpta est ad æthéreum thálamum, in quo Rex regum stelláto sedet sólio.",
+   "In odórem unguentórum tuórum cúrrimus: adolescéntulæ dilexérunt te nimis.",
+   "Benedícta fília tu a Dómino: quia per te fructum vitæ communicávimus.",
+   "Pulchra es et decóra, fília Ierúsalem, terríbilis ut castrórum ácies ordináta."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Assúmpta est María in cælum: gaudent Angeli, laudántes benedícunt Dóminum.",
+   "María Virgo assúmpta est ad æthéreum thálamum, in quo Rex regum stelláto sedet sólio.",
+   "In odórem unguentórum tuórum cúrrimus: adolescéntulæ dilexérunt te nimis.",
+   "Benedícta fília tu a Dómino: quia per te fructum vitæ communicávimus.",
+   "Pulchra es et decóra, fília Ierúsalem, terríbilis ut castrórum ácies ordináta."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "09-08": {
+  "lAnts": [
+   "Natívitas gloriósæ Vírginis Maríæ ex sémine Abrahæ, ortæ de tribu Iuda, clara ex stirpe David.",
+   "Natívitas est hódie sanctæ Maríæ Vírginis, cuius vita ínclita cunctas illústrat ecclésias.",
+   "Regáli ex progénie María exórta refúlget; cuius précibus nos adiuvári, mente et spíritu devotíssime póscimus.",
+   "Corde et ánimo Christo canámus glóriam in hac sacra solemnitáte præcélsæ Genetrícis Dei Maríæ.",
+   "Cum iucunditáte Nativitátem beátæ Maríæ celebrémus, ut ipsa pro nobis intercédat ad Dóminum Iesum Christum."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Natívitas gloriósæ Vírginis Maríæ ex sémine Abrahæ, ortæ de tribu Iuda, clara ex stirpe David.",
+   "Natívitas est hódie sanctæ Maríæ Vírginis, cuius vita ínclita cunctas illústrat ecclésias.",
+   "Regáli ex progénie María exórta refúlget; cuius précibus nos adiuvári, mente et spíritu devotíssime póscimus.",
+   "Corde et ánimo Christo canámus glóriam in hac sacra solemnitáte præcélsæ Genetrícis Dei Maríæ.",
+   "Cum iucunditáte Nativitátem beátæ Maríæ celebrémus, ut ipsa pro nobis intercédat ad Dóminum Iesum Christum."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "09-14": {
+  "lAnts": [
+   "O magnum pietátis opus: mors mórtua tunc est, in ligno quando mórtua Vita fuit.",
+   "Salva nos, Christe Salvátor, per virtútem Crucis: qui salvásti Petrum in mari, miserére nobis.",
+   "Ecce Crucem Dómini, fúgite, partes advérsæ, vicit leo de tribu Iuda, radix David, allelúia.",
+   "Nos autem gloriári opórtet in Cruce Dómini nostri Iesu Christi.",
+   "Per signum Crucis de inimícis nostris líbera nos, Deus noster."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ]
+ },
+ "10-07": {
+  "lAnts": [
+   "Lætáre, Virgo Mater; surréxit Christus de sepúlcro.",
+   "Ascéndit Deus in iubilatióne, et Dóminus in voce tubæ.",
+   "Spíritus Dómini replévit orbem terrárum.",
+   "Assúmpta est María in cælum: gaudent Angeli, laudántes benedícunt Dóminum, allelúia.",
+   "Exaltáta est Virgo María super choros Angelórum, et in cápite eius coróna stellárum duódecim."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Quæ est ista, speciósa sicut colúmba, quasi rosa plantáta super rivos aquárum?",
+   "Virgo potens, sicut turris David: mille clípei pendent ex ea, omnis armatúra fórtium.",
+   "Ave, María, grátia plena; Dóminus tecum: benedícta tu in muliéribus.",
+   "Benedíxit te Dóminus in virtúte sua, quia per te ad níhilum redégit inimícos nostros.",
+   "Vidérunt eam fíliæ Sion vernántem in flóribus rosárum, et beatíssimam prædicavérunt."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "11-01": {
+  "lAnts": [
+   "Vidi turbam magnam, quam dinumeráre nemo póterat, ex ómnibus géntibus, stantes ante thronum.",
+   "Et omnes Ángeli stabant in circúitu throni, et cecidérunt in conspéctu throni in fácies suas, et adoravérunt Deum.",
+   "Redemísti nos, Dómine Deus, in sánguine tuo ex omni tribu, et lingua, et pópulo, et natióne, et fecísti nos Deo nostro regnum.",
+   "Benedícite Dóminum omnes elécti eius: ágite dies lætítiæ, et confitémini illi.",
+   "Hymnus ómnibus Sanctis eius: fíliis Israël, pópulo appropinquánti sibi: glória hæc est ómnibus sanctis eius."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Vidi turbam magnam, quam dinumeráre nemo póterat, ex ómnibus géntibus, stantes ante thronum.",
+   "Et omnes Ángeli stabant in circúitu throni, et cecidérunt in conspéctu throni in fácies suas, et adoravérunt Deum.",
+   "Redemísti nos, Dómine Deus, in sánguine tuo ex omni tribu, et lingua, et pópulo, et natióne, et fecísti nos Deo nostro regnum.",
+   "Benedícite Dóminum omnes elécti eius: ágite dies lætítiæ, et confitémini illi.",
+   "Hymnus ómnibus Sanctis eius: fíliis Israël, pópulo appropinquánti sibi: glória hæc est ómnibus sanctis eius."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "11-30": {
+  "lAnts": [
+   "Salve, crux pretiósa, súscipe discípulum eius, qui pepéndit in te magíster meus Christus.",
+   "Beátus Andréas orábat, dicens: Dómine, Rex ætérnæ glóriæ, súscipe me pendéntem in patíbulo.",
+   "Andréas Christi fámulus, dignus Dei Apóstolus, germánus Petri, et in passióne sócius.",
+   "Maximílla Christo amábilis tulit corpus Apóstoli, óptimo loco cum aromátibus sepelívit.",
+   "Qui persequebántur iustum, demersísti eos, Dómine, in inférno, et in ligno crucis dux iusti fuísti."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Salve, crux pretiósa, súscipe discípulum eius, qui pepéndit in te magíster meus Christus.",
+   "Beátus Andréas orábat, dicens: Dómine, Rex ætérnæ glóriæ, súscipe me pendéntem in patíbulo.",
+   "Andréas Christi fámulus, dignus Dei Apóstolus, germánus Petri, et in passióne sócius.",
+   "Maximílla Christo amábilis tulit corpus Apóstoli, óptimo loco cum aromátibus sepelívit.",
+   "Qui persequebántur iustum, demersísti eos, Dómine, in inférno, et in ligno crucis dux iusti fuísti."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ],
+  "v3Ants": [
+   "Salve, crux pretiósa, súscipe discípulum eius, qui pepéndit in te magíster meus Christus.",
+   "Beátus Andréas orábat, dicens: Dómine, Rex ætérnæ glóriæ, súscipe me pendéntem in patíbulo.",
+   "Andréas Christi fámulus, dignus Dei Apóstolus, germánus Petri, et in passióne sócius.",
+   "Maximílla Christo amábilis tulit corpus Apóstoli, óptimo loco cum aromátibus sepelívit.",
+   "Qui persequebántur iustum, demersísti eos, Dómine, in inférno, et in ligno crucis dux iusti fuísti."
+  ],
+  "v3Ps": [
+   109,
+   110,
+   111,
+   112,
+   109
+  ]
+ },
+ "12-08": {
+  "lAnts": [
+   "Tota pulchra es, María, et mácula originális non est in te.",
+   "Vestiméntum tuum cándidum quasi nix, et fácies tua sicut sol.",
+   "Tu glória Ierúsalem, tu lætítia Israël, tu honorificéntia pópuli nostri.",
+   "Benedícta es tu, Virgo María, a Dómino Deo excélso præ ómnibus muliéribus super terram.",
+   "Trahe nos, Virgo immaculáta, post te currémus in odórem unguentórum tuórum."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Tota pulchra es, María, et mácula originális non est in te.",
+   "Vestiméntum tuum cándidum quasi nix, et fácies tua sicut sol.",
+   "Tu glória Ierúsalem, tu lætítia Israël, tu honorificéntia pópuli nostri.",
+   "Benedícta es tu, Virgo María, a Dómino Deo excélso præ ómnibus muliéribus super terram.",
+   "Trahe nos, Virgo immaculáta, post te currémus in odórem unguentórum tuórum."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "12-25": {
+  "lAnts": [
+   "Quem vidístis, pastóres? dícite, annuntiáte nobis, in terris quis appáruit? Natum vídimus, et choros Angelórum collaudántes Dóminum, allelúia, allelúia.",
+   "Génuit puérpera Regem, cui nomen ætérnum, et gáudia matris habens cum virginitátis honóre: nec primam símilem visa est, nec habére sequéntem, allelúia.",
+   "Angelus ad pastóres ait: Annúntio vobis gáudium magnum: quia natus est vobis hódie Salvátor mundi, allelúia.",
+   "Facta est cum Angelo multitúdo cæléstis exércitus laudántium Deum, et dicéntium: Glória in excélsis Deo, et in terra pax homínibus bonæ voluntátis, allelúia.",
+   "Párvulus fílius hódie natus est nobis: et vocábitur Deus, Fortis, allelúia, allelúia."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Rex pacíficus magnificátus est, cuius vultum desíderat univérsa terra.",
+   "Magnificátus est Rex pacíficus super omnes reges univérsæ terræ.",
+   "Compléti sunt dies Maríæ, ut páreret Fílium suum primogénitum.",
+   "Scitóte quia prope est regnum Dei: amen dico vobis, quia non tardábit.",
+   "Leváte cápita vestra: ecce appropínquat redémptio vestra."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   116
+  ],
+  "v3Ants": [
+   "Tecum princípium in die virtútis tuæ, in splendóribus sanctórum, ex útero ante lucíferum génui te.",
+   "Redemptiónem misit Dóminus pópulo suo: mandávit in ætérnum testaméntum suum.",
+   "Exórtum est in ténebris lumen rectis corde: miséricors, et miserátor, et iustus Dóminus.",
+   "Apud Dóminum misericórdia, et copiósa apud eum redémptio.",
+   "De fructu ventris tui ponam super sedem tuam."
+  ],
+  "v3Ps": [
+   109,
+   110,
+   111,
+   129,
+   131
+  ]
+ },
+ "12-26": {
+  "lAnts": [
+   "Lapidavérunt Stéphanum, et ipse invocábat Dóminum, dicens: Ne státuas illis hoc peccátum.",
+   "Lápides torréntis illi dulces fuérunt: ipsum sequúntur omnes ánimæ iustæ.",
+   "Adhǽsit ánima mea post te, quia caro mea lapidáta est pro te, Deus meus.",
+   "Stéphanus vidit cælos apértos, vidit, et introívit: beátus homo, cui cæli patébant.",
+   "Ecce vídeo cælos apértos, et Iesum stantem a dextris virtútis Dei."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "v3Ants": [
+   "Tecum princípium in die virtútis tuæ, in splendóribus sanctórum, ex útero ante lucíferum génui te.",
+   "Redemptiónem misit Dóminus pópulo suo: mandávit in ætérnum testaméntum suum.",
+   "Exórtum est in ténebris lumen rectis corde: miséricors, et miserátor, et iustus Dóminus.",
+   "Apud Dóminum misericórdia, et copiósa apud eum redémptio.",
+   "De fructu ventris tui ponam super sedem tuam."
+  ],
+  "v3Ps": [
+   109,
+   110,
+   111,
+   129,
+   131
+  ]
+ },
+ "12-27": {
+  "lAnts": [
+   "Valde honorándus est beátus Ioánnes, qui supra pectus Dómini in cena recúbuit.",
+   "Hic est discípulus ille qui testimónium pérhibet de his: et scimus quia verum est testimónium eius.",
+   "Hic est discípulus meus: sic eum volo manére, donec véniam.",
+   "Sunt de hic stántibus, qui non gustábunt mortem, donec vídeant Fílium hóminis in regno suo.",
+   "Ecce puer meus, eléctus, quem elégi, pósui super eum Spíritum meum."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "v3Ants": [
+   "Tecum princípium in die virtútis tuæ, in splendóribus sanctórum, ex útero ante lucíferum génui te.",
+   "Redemptiónem misit Dóminus pópulo suo: mandávit in ætérnum testaméntum suum.",
+   "Exórtum est in ténebris lumen rectis corde: miséricors, et miserátor, et iustus Dóminus.",
+   "Apud Dóminum misericórdia, et copiósa apud eum redémptio.",
+   "De fructu ventris tui ponam super sedem tuam."
+  ],
+  "v3Ps": [
+   109,
+   110,
+   111,
+   129,
+   131
+  ]
+ },
+ "12-28": {
+  "lAnts": [
+   "Heródes irátus occídit multos púeros in Béthlehem Iudæ civitáte David.",
+   "A bimátu et infra occídit multos púeros Heródes propter Dóminum.",
+   "Angeli eórum semper vident fáciem Patris.",
+   "Vox in Rama audíta est, plorátus et ululátus, Rachel plorans fílios suos.",
+   "Sub throno Dei omnes Sancti clamant: Víndica sánguinem nostrum, Deus noster."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "v3Ants": [
+   "Tecum princípium in die virtútis tuæ, in splendóribus sanctórum, ex útero ante lucíferum génui te.",
+   "Redemptiónem misit Dóminus pópulo suo: mandávit in ætérnum testaméntum suum.",
+   "Exórtum est in ténebris lumen rectis corde: miséricors, et miserátor, et iustus Dóminus.",
+   "Apud Dóminum misericórdia, et copiósa apud eum redémptio.",
+   "De fructu ventris tui ponam super sedem tuam."
+  ],
+  "v3Ps": [
+   109,
+   110,
+   111,
+   129,
+   131
+  ]
+ },
+ "01-21": {
+  "lAnts": [
+   "Ingréssa Agnes turpitúdinis locum, Angelum Dómini præparátum invénit.",
+   "Mecum enim hábeo custódem córporis mei, Angelum Dómini.",
+   "Anulo suo subarrhávit me Dóminus meus Iesus Christus, et tamquam sponsam decorávit me coróna.",
+   "Benedíco te, Pater Dómini mei Iesu Christi, quia per Fílium tuum ignis exstínctus est a látere meo.",
+   "Congaudéte mecum et congratulámini, quia cum his ómnibus lúcidas sedes accépi."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Ingréssa Agnes turpitúdinis locum, Angelum Dómini præparátum invénit.",
+   "Mecum enim hábeo custódem córporis mei, Angelum Dómini.",
+   "Anulo suo subarrhávit me Dóminus meus Iesus Christus, et tamquam sponsam decorávit me coróna.",
+   "Benedíco te, Pater Dómini mei Iesu Christi, quia per Fílium tuum ignis exstínctus est a látere meo.",
+   "Congaudéte mecum et congratulámini, quia cum his ómnibus lúcidas sedes accépi."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "02-05": {
+  "lAnts": [
+   "Quis es tu, qui venísti ad me curáre vúlnera mea? Ego sum Apóstolus Christi: nihil in me dúbites, fília.",
+   "Medicínam carnálem córpori meo nunquam exhíbui, sed hábeo Dóminum Iesum Christum, qui solo sermóne restáurat univérsa.",
+   "Grátias tibi ago, Dómine Iesu Christe, quia memor es mei, et misísti ad me Apóstolum tuum curáre vúlnera mea.",
+   "Benedíco te, Pater Dómini mei Iesu Christi, quia per Apóstolum tuum mamíllam meam meo péctori restituísti.",
+   "Qui me dignátus est ab omni plaga curáre, et mamíllam meam meo péctori restitúere, ipsum ínvoco Deum vivum."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Quis es tu, qui venísti ad me curáre vúlnera mea? Ego sum Apóstolus Christi: nihil in me dúbites, fília.",
+   "Medicínam carnálem córpori meo nunquam exhíbui, sed hábeo Dóminum Iesum Christum, qui solo sermóne restáurat univérsa.",
+   "Grátias tibi ago, Dómine Iesu Christe, quia memor es mei, et misísti ad me Apóstolum tuum curáre vúlnera mea.",
+   "Benedíco te, Pater Dómini mei Iesu Christi, quia per Apóstolum tuum mamíllam meam meo péctori restituísti.",
+   "Qui me dignátus est ab omni plaga curáre, et mamíllam meam meo péctori restitúere, ipsum ínvoco Deum vivum."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "03-24": {
+  "lAnts": [
+   "Ingrésso Zacharía templum Dómini, appáruit ei Gábriel Angelus, stans a dextris altáris incénsi.",
+   "Ait autem Angelus: Ne tímeas, Zacharía, quóniam exaudíta est deprecátio tua.",
+   "Ego sum Gábriel Angelus, qui asto ante Dóminum, et missus sum loqui te.",
+   "Gábriel Angelus locútus est Maríæ, dicens: Ecce concípies in útero, et páries fílium, et vocábis nomen eius Iesum.",
+   "Dixit autem María Angelum: Quómodo fiet istud, quóniam virum non cognósco? Et respóndens Gábriel Angelus, dixit ei: Spíritus Sanctus supervéniet in te et virtus altíssimi obumbrábit tibi."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Ingrésso Zacharía templum Dómini, appáruit ei Gábriel Angelus, stans a dextris altáris incénsi.",
+   "Ait autem Angelus: Ne tímeas, Zacharía, quiam exaudíta est deprecátio tua.",
+   "Ego sum Gábriel Angelus, qui asto ante Deum, et missus sum loqui ad te.",
+   "Gábriel Angelus locútus est Maríæ, dicens: Ecce concípies in útero, et páries fílium, et vocábis nomen eius Iesum.",
+   "Dixit autem María Angelum: Quómodo fiet istud, quóniam virum non cognósco? Et respóndens Gábriel Angelus, dixit ei: Spíritus Sanctus supervéniet in te et virtus altíssimi obumbrávit tibi."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "06-26": {
+  "lAnts": [
+   "Paulus et Ioánnes dixérunt Iuliáno: Nos unum Deum cólimus, qui fecit cælum et terram.",
+   "Paulus et Ioánnes dixérunt Terentiáno: Si tuus dóminus est Iuliánus, habéto pacem cum illo: nobis álius non est, nisi Dóminus Iesus Christus.",
+   "Ioánnes et Paulus, agnoscéntes tyránnidem Iuliáni, facultátes suas paupéribus erogáre cœpérunt.",
+   "Sancti spíritus et ánimæ iustórum, hymnum dícite Deo, allelúia.",
+   "Ioánnes et Paulus dixérunt ad Gallicánum: Fac votum Deo cæli, et eris victor mélius quam fuísti."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "v3Ants": [
+   "Paulus et Ioánnes dixérunt Iuliáno: Nos unum Deum cólimus, qui fecit cælum et terram.",
+   "Paulus et Ioánnes dixérunt Terentiáno: Si tuus dóminus est Iuliánus, habéto pacem cum illo: nobis álius non est, nisi Dóminus Iesus Christus.",
+   "Ioánnes et Paulus, agnoscéntes tyránnidem Iuliáni, facultátes suas paupéribus erogáre cœpérunt.",
+   "Sancti spíritus et ánimæ iustórum, hymnum dícite Deo, allelúia.",
+   "Ioánnes et Paulus dixérunt ad Gallicánum: Fac votum Deo cæli, et eris victor mélius quam fuísti."
+  ],
+  "v3Ps": [
+   109,
+   110,
+   111,
+   112,
+   116
+  ]
+ },
+ "06-30": {
+  "lAnts": [
+   "Ego plantávi, Apóllo rigávit, Deus autem increméntum dedit, allelúia.",
+   "Libénter gloriábor in infirmitátibus meis, ut inhábitet in me virtus Christi.",
+   "Grátia Dei in me vácua non fuit, sed grátia eius semper in me manet.",
+   "Damásci, præpósitus gentis Arétæ regis vóluit me comprehéndere: a frátribus per murum demíssus sum in sporta, et sic evási manus eius in nómine Dómini.",
+   "Ter virgis cæsus sum, semel lapidátus sum, ter naufrágium pértuli pro Christi nómine."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Ego plantávi, Apóllo rigávit, Deus autem increméntum dedit, allelúia.",
+   "Libénter gloriábor in infirmitátibus meis, ut inhábitet in me virtus Christi.",
+   "Grátia Dei in me vácua non fuit, sed grátia eius semper in me manet.",
+   "Damásci, præpósitus gentis Arétæ regis vóluit me comprehéndere: a frátribus per murum demíssus sum in sporta, et sic evási manus eius in nómine Dómini.",
+   "Ter virgis cæsus sum, semel lapidátus sum, ter naufrágium pértuli pro Christi nómine."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "08-29": {
+  "lAnts": [
+   "Heródes enim ténuit et ligávit Ioánnem et pósuit in cárcerem propter Herodíadem.",
+   "Dómine mi rex, da mihi in disco caput Ioánnis Baptístæ.",
+   "Puéllæ saltánti imperávit mater: Nihil áliud petas, nisi caput Ioánnis.",
+   "Arguébat Heródem Ioánnes propter Herodíadem, quam túlerat fratri suo Philíppo uxórem.",
+   "Da mihi in disco caput Ioánnis Baptístæ. Et contristátus est rex propter iusiurándum."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Heródes enim ténuit et ligávit Ioánnem et pósuit in cárcerem propter Herodíadem.",
+   "Dómine mi rex, da mihi in disco caput Ioánnis Baptístæ.",
+   "Puéllæ saltánti imperávit mater: Nihil áliud petas, nisi caput Ioánnis.",
+   "Arguébat Heródem Ioánnes propter Herodíadem, quam túlerat fratri suo Philíppo uxórem.",
+   "Da mihi in disco caput Ioánnis Baptístæ. Et contristátus est rex propter iusiurándum."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "10-02": {
+  "lAnts": [
+   "Angelis suis Deus mandávit de te, ut custódiant te in ómnibus viis tuis.",
+   "Laudémus Dóminum, quem laudant Angeli, quem Chérubim et Séraphim, sanctus, sanctus, sanctus proclámant.",
+   "Angeli eórum semper vident fáciem Patris mei, qui est in cælis.",
+   "Benedíctus Deus, qui misit Angelum suum, et éruit servos suos qui credidérunt in eum.",
+   "Laudáte Deum, omnes Angeli eius: laudáte eum, omnes Virtútes eius."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Angelis suis Deus mandávit de te, ut custódiant te in ómnibus viis tuis.",
+   "Laudémus Dóminum, quem laudant Angeli, quem Chérubim et Séraphim, sanctus, sanctus, sanctus proclámant.",
+   "Angeli eórum semper vident fáciem Patris mei, qui est in cælis.",
+   "Benedíctus Deus, qui misit Angelum suum, et éruit servos suos qui credidérunt in eum.",
+   "Laudáte Deum, omnes Angeli eius: laudáte eum, omnes Virtútes eius."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ],
+  "v3Ants": [
+   "Angelis suis Deus mandávit de te, ut custódiant te in ómnibus viis tuis.",
+   "Laudémus Dóminum, quem laudant Angeli, quem Chérubim et Séraphim, sanctus, sanctus, sanctus proclámant.",
+   "Angeli eórum semper vident fáciem Patris mei, qui est in cælis.",
+   "Benedíctus Deus, qui misit Angelum suum, et éruit servos suos qui credidérunt in eum.",
+   "Laudáte Deum, omnes Angeli eius: laudáte eum, omnes Virtútes eius."
+  ],
+  "v3Ps": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "10-24": {
+  "lAnts": [
+   "Missus est Angelus Ráphaël ad Tobíam et Saram, ut curáret eos.",
+   "Ingréssus Angelus ad Tobíam, salutávit eum, et dixit: Gáudium sit tibi semper.",
+   "Forti ánimo esto, Tobía: in próximo enim est ut a Deo curéris.",
+   "Benedícite Deum cæli, et coram ómnibus vivéntibus confitémini illi, quia fecit vobíscum misericórdiam suam.",
+   "Pax vobis, nolíte timére: Deum benedícite, et cantáte illi."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Missus est Angelus Ráphaël ad Tobíam et Saram, ut curáret eos.",
+   "Ingréssus Angelus ad Tobíam, salutávit eum, et dixit: Gáudium sit tibi semper.",
+   "Forti ánimo esto, Tobía: in próximo enim est ut a Deo curéris.",
+   "Benedícite Deum cæli, et coram ómnibus vivéntibus confitémini illi, quia fecit vobíscum misericórdiam suam.",
+   "Pax vobis, nolíte timére: Deum benedícite, et cantáte illi."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "11-11": {
+  "lAnts": [
+   "Dixérunt discípuli ad beátum Martínum: Cur nos, pater, déseris, aut cui nos desolátos relínquis? Invádent enim gregem tuum lupi rapáces.",
+   "Dómine, si adhuc pópulo tuo sum necessárius, non recúso labórem: fiat volúntas tua.",
+   "O virum ineffábilem, nec labóre victum, nec morte vincéndum, qui nec mori tímuit, nec vívere recusávit!",
+   "Oculis ac mánibus in cælum semper inténtus, invíctum ab oratióne spíritum non relaxábat, allelúia.",
+   "Martínus Ábrahæ sinu lætus excípitur: Martínus, hic pauper et módicus, cælum dives ingréditur, hymnis cæléstibus honorátur."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "v3Ants": [
+   "Dixérunt discípuli ad beátum Martínum: Cur nos, pater, déseris, aut cui nos desolátos relínquis? Invádent enim gregem tuum lupi rapáces.",
+   "Dómine, si adhuc pópulo tuo sum necessárius, non recúso labórem: fiat volúntas tua.",
+   "O virum ineffábilem, nec labóre victum, nec morte vincéndum, qui nec mori tímuit, nec vívere recusávit!",
+   "Oculis ac mánibus in cælum semper inténtus, invíctum ab oratióne spíritum non relaxábat, allelúia.",
+   "Martínus Ábrahæ sinu lætus excípitur: Martínus, hic pauper et módicus, cælum dives ingréditur, hymnis cæléstibus honorátur."
+  ],
+  "v3Ps": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "11-22": {
+  "lAnts": [
+   "Cantántibus órganis, Cæcília Dómino decantábat, dicens: Fiat cor meum immaculátum, ut non confúndar.",
+   "Valeriánus in cubículo Cæcíliam cum Angelo orántem invénit.",
+   "Cæcília fámula tua, Dómine, quasi apis tibi argumentósa desérvit.",
+   "Benedíco te, Pater Dómini mei Iesu Christi, quia per Fílium tuum ignis exstínctus est a látere meo.",
+   "Triduánas a Dómino popósci indúcias, ut domum meam ecclésiam consecrárem."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Cantántibus órganis, Cæcília Dómino decantábat, dicens: Fiat cor meum immaculátum, ut non confúndar.",
+   "Valeriánus in cubículo Cæcíliam cum Angelo orántem invénit.",
+   "Cæcília fámula tua, Dómine, quasi apis tibi argumentósa desérvit.",
+   "Benedíco te, Pater Dómini mei Iesu Christi, quia per Fílium tuum ignis exstínctus est a látere meo.",
+   "Triduánas a Dómino popósci indúcias, ut domum meam ecclésiam consecrárem."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ],
+  "v3Ants": [
+   "Cantántibus órganis, Cæcília Dómino decantábat, dicens: Fiat cor meum immaculátum, ut non confúndar.",
+   "Valeriánus in cubículo Cæcíliam cum Angelo orántem invénit.",
+   "Cæcília fámula tua, Dómine, quasi apis tibi argumentósa desérvit.",
+   "Benedíco te, Pater Dómini mei Iesu Christi, quia per Fílium tuum ignis exstínctus est a látere meo.",
+   "Triduánas a Dómino popósci indúcias, ut domum meam ecclésiam consecrárem."
+  ],
+  "v3Ps": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "11-23": {
+  "lAnts": [
+   "Oránte sancto Cleménte, appáruit ei Agnus Dei.",
+   "Non meis méritis ad vos me misit Dóminus, vestris corónis partícipem fíeri.",
+   "Vidi supra montem Agnum stantem, de sub cuius pede fons vivus emánat.",
+   "De sub cuius pede fons vivus emánat: flúminis ímpetus lætíficat civitátem Dei.",
+   "Omnes gentes per gyrum credidérunt Christo Dómino."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Oránte sancto Cleménte, appáruit ei Agnus Dei.",
+   "Non meis méritis ad vos me misit Dóminus, vestris corónis partícipem fíeri.",
+   "Vidi supra montem Agnum stantem, de sub cuius pede fons vivus emánat.",
+   "De sub cuius pede fons vivus emánat: flúminis ímpetus lætíficat civitátem Dei.",
+   "Omnes gentes per gyrum credidérunt Christo Dómino."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   116
+  ],
+  "v3Ants": [
+   "Oránte sancto Cleménte, appáruit ei Agnus Dei.",
+   "Non meis méritis ad vos me misit Dóminus, vestris corónis partícipem fíeri.",
+   "Vidi supra montem Agnum stantem, de sub cuius pede fons vivus emánat.",
+   "De sub cuius pede fons vivus emánat: flúminis ímpetus lætíficat civitátem Dei.",
+   "Omnes gentes per gyrum credidérunt Christo Dómino."
+  ],
+  "v3Ps": [
+   109,
+   110,
+   111,
+   112,
+   115
+  ]
+ },
+ "12-13": {
+  "lAnts": [
+   "Oránte sancta Lúcia, appáruit ei beáta Agatha, et consolabátur ancíllam Christi.",
+   "Lúcia virgo, quid a me petis quod ipsa póteris præstáre contínuo matri tuæ?",
+   "Per te, Lúcia virgo, cívitas Syracusána decorábitur a Dómino Iesu Christo.",
+   "Benedíco te, Pater Dómini mei Iesu Christi, quia per Fílium tuum ignis exstínctus est a látere meo.",
+   "Soror mea, Lúcia, virgo Deo devóta, quid a me petis, quod ipsa póteris præstáre contínuo matri tuæ?"
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Oránte sancta Lúcia, appáruit ei beáta Agatha, et consolabátur ancíllam Christi.",
+   "Lúcia virgo, quid a me petis quod ipsa póteris præstáre contínuo matri tuæ?",
+   "Per te, Lúcia virgo, cívitas Syracusána decorábitur a Dómino Iesu Christo.",
+   "Benedíco te, Pater Dómini mei Iesu Christi, quia per Fílium tuum ignis exstínctus est a látere meo.",
+   "Soror mea, Lúcia, virgo Deo devóta, quid a me petis, quod ipsa póteris præstáre contínuo matri tuæ?"
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "12-29": {
+  "vAnts": [
+   "Tecum princípium in die virtútis tuæ, in splendóribus sanctórum, ex útero ante lucíferum génui te.",
+   "Redemptiónem misit Dóminus pópulo suo: mandávit in ætérnum testaméntum suum.",
+   "Exórtum est in ténebris lumen rectis corde: miséricors, et miserátor, et iustus Dóminus.",
+   "Apud Dóminum misericórdia, et copiósa apud eum redémptio.",
+   "De fructu ventris tui ponam super sedem tuam."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   129,
+   131
+  ],
+  "v3Ants": [
+   "Tecum princípium in die virtútis tuæ, in splendóribus sanctórum, ex útero ante lucíferum génui te.",
+   "Redemptiónem misit Dóminus pópulo suo: mandávit in ætérnum testaméntum suum.",
+   "Exórtum est in ténebris lumen rectis corde: miséricors, et miserátor, et iustus Dóminus.",
+   "Apud Dóminum misericórdia, et copiósa apud eum redémptio.",
+   "De fructu ventris tui ponam super sedem tuam."
+  ],
+  "v3Ps": [
+   109,
+   110,
+   111,
+   129,
+   131
+  ]
+ },
+ "12-31": {
+  "vAnts": [
+   "Tecum princípium in die virtútis tuæ, in splendóribus sanctórum, ex útero ante lucíferum génui te.",
+   "Redemptiónem misit Dóminus pópulo suo: mandávit in ætérnum testaméntum suum.",
+   "Exórtum est in ténebris lumen rectis corde: miséricors, et miserátor, et iustus Dóminus.",
+   "Apud Dóminum misericórdia, et copiósa apud eum redémptio.",
+   "De fructu ventris tui ponam super sedem tuam."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   129,
+   131
+  ]
+ },
+ "02-11": {
+  "lAnts": [
+   "Candor est lucis ætérnæ, et spéculum sine mácula.",
+   "Múlier amícta sole, et luna sub pédibus eius, et in cápite eius coróna stellárum duódecim.",
+   "Tu glória Ierúsalem, tu lætítia Israël, tu honorificéntia pópuli nostri.",
+   "Benedícta es tu, Virgo María, a Dómino Deo excélso præ ómnibus muliéribus super terram.",
+   "Hódie nomen tuum ita magnificávit Dóminus, ut non recédat laus tua de ore hóminum."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Candor est lucis ætérnæ, et spéculum sine mácula.",
+   "Múlier amícta sole, et luna sub pédibus eius, et in cápite eius coróna stellárum duódecim.",
+   "Tu glória Ierúsalem, tu lætítia Israël, tu honorificéntia pópuli nostri.",
+   "Benedícta es tu, Virgo María, a Dómino Deo excélso præ ómnibus muliéribus super terram.",
+   "Hódie nomen tuum ita magnificávit Dóminus, ut non recédat laus tua de ore hóminum."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "06-24": {
+  "lAnts": [
+   "Elísabeth Zacharíæ magnum virum génuit, Ioánnem Baptístam, præcursórem Dómini.",
+   "Innuébant patri eius quem vellet vocári eum: et scripsit dicens: Ioánnes est nomen eius.",
+   "Ioánnes vocábitur nomen eius: et in nativitáte eius multi gaudébunt.",
+   "Inter natos mulíerum non surréxit maior Ioánne Baptísta.",
+   "Tu, puer, Prophéta Altíssimi vocáberis; præíbis ante Dóminum paráre vias eius."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Ipse præíbit ante illum in spíritu et virtúte Elíæ paráre Dómino plebem perféctam.",
+   "Ioánnes est nomen eius: vinum et síceram non bibet, et multi in nativitáte eius gaudébunt.",
+   "Ex útero senectútis et stérili Ioánnes natus est, præcúrsor Dómini.",
+   "Iste puer magnus coram Dómino: nam et manus eius cum ipso est.",
+   "Nazarǽus vocábitur puer iste: vinum et síceram non bibet, et omne immúndum non manducábit ex útero matris suæ."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ],
+  "v3Ants": [
+   "Elísabeth Zacharíæ magnum virum génuit, Ioánnem Baptístam, præcursórem Dómini.",
+   "Innuébant patri eius quem vellet vocári eum: et scripsit dicens: Ioánnes est nomen eius.",
+   "Ioánnes vocábitur nomen eius: et in nativitáte eius multi gaudébunt.",
+   "Inter natos mulíerum non surréxit maior Ioánne Baptísta.",
+   "Tu, puer, Prophéta Altíssimi vocáberis; præíbis ante Dóminum paráre vias eius."
+  ],
+  "v3Ps": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ]
+ },
+ "06-29": {
+  "lAnts": [
+   "Petrus et Ioánnes ascendébant in templum ad horam oratiónis nonam.",
+   "Argéntum et aurum non est mihi: quod autem hábeo, hoc tibi do.",
+   "Dixit Angelus ad Petrum: Circúmda tibi vestiméntum tuum, et séquere me.",
+   "Misit Dóminus Angelum suum, et liberávit me de manu Heródis, allelúia.",
+   "Tu es Petrus, et super hanc petram ædificábo Ecclésiam meam."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Petrus et Ioánnes ascendébant in templum ad horam oratiónis nonam.",
+   "Argéntum et aurum non est mihi: quod autem hábeo, hoc tibi do.",
+   "Dixit Angelus ad Petrum: Circúmda tibi vestiméntum tuum, et séquere me.",
+   "Misit Dóminus Angelum suum, et liberávit me de manu Heródis, allelúia.",
+   "Tu es Petrus, et super hanc petram ædificábo Ecclésiam meam."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   113
+  ],
+  "v3Ants": [
+   "Iurávit Dóminus, et non pœnitébit eum: Tu es sacérdos in ætérnum.",
+   "Cóllocet eum Dóminus cum princípibus pópuli sui.",
+   "Dirupísti, Dómine, víncula mea: tibi sacrificábo hóstiam laudis.",
+   "Eúntes ibant et flebant, mitténtes sémina sua.",
+   "Confortátus est principátus eórum, et honoráti sunt amíci tui, Deus."
+  ],
+  "v3Ps": [
+   109,
+   112,
+   115,
+   125,
+   138
+  ]
+ },
+ "09-15": {
+  "lAnts": [
+   "Quo ábiit diléctus tuus, o pulchérrima mulíerum? quo declinávit diléctus tuus, et quærémus eum tecum?",
+   "Recédite a me, amáre flebo, nolíte incúmbere, ut consolémini me.",
+   "Non est ei spécies neque decor, et vídimus eum, et non erat aspéctus.",
+   "A planta pedis usque ad vérticem cápitis non est in eo sánitas.",
+   "Fulcíte me flóribus, stipáte me malis, quia amóre lángueo."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Quo ábiit diléctus tuus, o pulchérrima mulíerum? quo declinávit diléctus tuus, et quærémus eum tecum?",
+   "Recédite a me, amáre flebo, nolíte incúmbere, ut consolémini me.",
+   "Non est ei spécies neque decor, et vídimus eum, et non erat aspéctus.",
+   "A planta pedis usque ad vérticem cápitis non est in eo sánitas.",
+   "Fulcíte me flóribus, stipáte me malis, quia amóre lángueo."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "10-11": {
+  "lAnts": [
+   "Beáta es, Virgo María, quæ ómnium portásti Creatórem.",
+   "Genuísti, qui te fecit, et in ætérnum pérmanes Virgo.",
+   "Cum essem párvula, plácui Altíssimo et de meis viscéribus génui Deum et hóminem.",
+   "Benedícta fília tu a Dómino, quia per te fructum vitæ communicávimus.",
+   "Vidérunt eam fíliæ Sion, et beátam dixérunt, et regínæ laudavérunt eam."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Beáta es, Virgo María, quæ ómnium portásti Creatórem.",
+   "Genuísti, qui te fecit, et in ætérnum pérmanes Virgo.",
+   "Cum essem párvula, plácui Altíssimo et de meis viscéribus génui Deum et hóminem.",
+   "Benedícta fília tu a Dómino, quia per te fructum vitæ communicávimus.",
+   "Vidérunt eam fíliæ Sion, et beátam dixérunt, et regínæ laudavérunt eam."
+  ],
+  "vPs": [
+   109,
+   112,
+   121,
+   126,
+   147
+  ]
+ },
+ "12-24": {
+  "lAnts": [
+   "Iudǽa et Ierúsalem, nolíte timére: cras egrediémini, et Dóminus erit vobíscum, allelúia.",
+   "Hódie sciétis quia véniet Dóminus: et mane vidébitis glóriam eius.",
+   "Crástina die delébitur iníquitas terræ: et regnábit super nos Salvátor mundi.",
+   "Dóminus véniet, occúrrite illi, dicéntes: Magnum princípium, et regni eius non erit finis: Deus, Fortis, Dominátor, Princeps pacis, allelúia.",
+   "Crástina erit vobis salus, dicit Dóminus Deus exercítuum."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ]
+ },
+ "_note": " Proper festal psalmody per MM-DD (lAnts/lPs, vAnts/vPs = First Vespers or both, v3Ants/v3Ps = Second Vespers) added from each feast's own Divinum Officium file (1960 Kalendarium).",
+ "apostles_p": {
+  "lAnts": [
+   "Sancti tui, Dómine, florébunt sicut lílium, allelúia: et sicut odor bálsami erunt ante te, allelúia.",
+   "In cæléstibus regnis Sanctórum habitátio est, allelúia: et in ætérnum réquies eórum, allelúia.",
+   "In velaménto clamábant Sancti tui, Dómine, allelúia, allelúia, allelúia.",
+   "Spíritus et ánimæ iustórum hymnum dícite Deo nostro, allelúia, allelúia.",
+   "Fulgébunt iusti sicut sol in conspéctu Dei, allelúia."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Sancti tui, Dómine, florébunt sicut lílium, allelúia: et sicut odor bálsami erunt ante te, allelúia.",
+   "In cæléstibus regnis Sanctórum habitátio est, allelúia: et in ætérnum réquies eórum, allelúia.",
+   "In velaménto clamábant Sancti tui, Dómine, allelúia, allelúia, allelúia.",
+   "Spíritus et ánimæ iustórum hymnum dícite Deo nostro, allelúia, allelúia.",
+   "Fulgébunt iusti sicut sol in conspéctu Dei, allelúia."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   116
+  ],
+  "v3Ants": [
+   "Sancti tui, Dómine, florébunt sicut lílium, allelúia: et sicut odor bálsami erunt ante te, allelúia.",
+   "In cæléstibus regnis Sanctórum habitátio est, allelúia: et in ætérnum réquies eórum, allelúia.",
+   "In velaménto clamábant Sancti tui, Dómine, allelúia, allelúia, allelúia.",
+   "Spíritus et ánimæ iustórum hymnum dícite Deo nostro, allelúia, allelúia.",
+   "Fulgébunt iusti sicut sol in conspéctu Dei, allelúia."
+  ],
+  "v3Ps": [
+   109,
+   112,
+   115,
+   125,
+   138
+  ]
+ },
+ "martyr_p": {
+  "lAnts": [
+   "Sancti tui, Dómine, florébunt sicut lílium, allelúia: et sicut odor bálsami erunt ante te, allelúia.",
+   "In cæléstibus regnis Sanctórum habitátio est, allelúia: et in ætérnum réquies eórum, allelúia.",
+   "In velaménto clamábant Sancti tui, Dómine, allelúia, allelúia, allelúia.",
+   "Spíritus et ánimæ iustórum hymnum dícite Deo nostro, allelúia, allelúia.",
+   "Fulgébunt iusti sicut sol in conspéctu Dei, allelúia."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Sancti tui, Dómine, florébunt sicut lílium, allelúia: et sicut odor bálsami erunt ante te, allelúia.",
+   "In cæléstibus regnis Sanctórum habitátio est, allelúia: et in ætérnum réquies eórum, allelúia.",
+   "In velaménto clamábant Sancti tui, Dómine, allelúia, allelúia, allelúia.",
+   "Spíritus et ánimæ iustórum hymnum dícite Deo nostro, allelúia, allelúia.",
+   "Fulgébunt iusti sicut sol in conspéctu Dei, allelúia."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   116
+  ],
+  "v3Ants": [
+   "Sancti tui, Dómine, florébunt sicut lílium, allelúia: et sicut odor bálsami erunt ante te, allelúia.",
+   "In cæléstibus regnis Sanctórum habitátio est, allelúia: et in ætérnum réquies eórum, allelúia.",
+   "In velaménto clamábant Sancti tui, Dómine, allelúia, allelúia, allelúia.",
+   "Spíritus et ánimæ iustórum hymnum dícite Deo nostro, allelúia, allelúia.",
+   "Fulgébunt iusti sicut sol in conspéctu Dei, allelúia."
+  ],
+  "v3Ps": [
+   109,
+   112,
+   115,
+   125,
+   138
+  ]
+ },
+ "martyrs_p": {
+  "lAnts": [
+   "Sancti tui, Dómine, florébunt sicut lílium, allelúia: et sicut odor bálsami erunt ante te, allelúia.",
+   "In cæléstibus regnis Sanctórum habitátio est, allelúia: et in ætérnum réquies eórum, allelúia.",
+   "In velaménto clamábant Sancti tui, Dómine, allelúia, allelúia, allelúia.",
+   "Spíritus et ánimæ iustórum hymnum dícite Deo nostro, allelúia, allelúia.",
+   "Fulgébunt iusti sicut sol in conspéctu Dei, allelúia."
+  ],
+  "lPs": [
+   92,
+   99,
+   62,
+   "cant",
+   148
+  ],
+  "vAnts": [
+   "Sancti tui, Dómine, florébunt sicut lílium, allelúia: et sicut odor bálsami erunt ante te, allelúia.",
+   "In cæléstibus regnis Sanctórum habitátio est, allelúia: et in ætérnum réquies eórum, allelúia.",
+   "In velaménto clamábant Sancti tui, Dómine, allelúia, allelúia, allelúia.",
+   "Spíritus et ánimæ iustórum hymnum dícite Deo nostro, allelúia, allelúia.",
+   "Fulgébunt iusti sicut sol in conspéctu Dei, allelúia."
+  ],
+  "vPs": [
+   109,
+   110,
+   111,
+   112,
+   116
+  ],
+  "v3Ants": [
+   "Sancti tui, Dómine, florébunt sicut lílium, allelúia: et sicut odor bálsami erunt ante te, allelúia.",
+   "In cæléstibus regnis Sanctórum habitátio est, allelúia: et in ætérnum réquies eórum, allelúia.",
+   "In velaménto clamábant Sancti tui, Dómine, allelúia, allelúia, allelúia.",
+   "Spíritus et ánimæ iustórum hymnum dícite Deo nostro, allelúia, allelúia.",
+   "Fulgébunt iusti sicut sol in conspéctu Dei, allelúia."
+  ],
+  "v3Ps": [
+   109,
+   112,
+   115,
+   125,
+   138
+  ]
+ }
 }

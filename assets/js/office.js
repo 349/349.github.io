@@ -16,6 +16,10 @@
 
   // Catch-all: surface any uncaught error on the page so it's diagnosable.
   window.onerror = function (msg, src, line) {
+    // Exsurge's own deferred layout pass can throw on an odd neume after we have already
+    // laid the score out synchronously; that is harmless and must not blank the Hour.
+    // (Loaded cross-origin from the CDN, its errors reach us only as "Script error.")
+    if ((src && /exsurge/i.test(src)) || /^Script error/i.test(String(msg))) return true;
     var a = document.getElementById("office-view") || document.getElementById("office-app");
     if (a) a.innerHTML = '<p class="office-todo">Office JS error: ' + msg + ' (line ' + line + ')</p>';
     return false;
@@ -44,7 +48,7 @@
   // The Office data (psalter text, pointing, ordinary, ferial scheme) is fetched
   // as separate JSON files rather than inlined. Inlining ~420 KB of JSON into the
   // page was fragile; fetch + JSON.parse handles the large payloads cleanly.
-  var PSALTER = [], PT = {}, LABELS = {}, ORD = {}, SCHEME = {}, PS = {}, VESP = {}, LAUD = {}, CANT = {}, LITTLE = {}, SANCT = {}, TEMPORAL = {}, HYMNS = {}, SUNDAY_G = {}, SANCT_O = {}, SANCT_G = {}, COMMONS = {}, CHANT_IDX = {}, FESTAL = {}, LITTLEHR = {}, PRECES = {}, FIRSTVESP = {}, COMM = {}, MARIANC = {}, HYMNC = {}, RESPC = {}, MOVPROP = {}, I18N = {}, MATINS = {}, MFEAST = {};
+  var PSALTER = [], PT = {}, LABELS = {}, ORD = {}, SCHEME = {}, PS = {}, VESP = {}, LAUD = {}, CANT = {}, LITTLE = {}, SANCT = {}, TEMPORAL = {}, HYMNS = {}, SUNDAY_G = {}, SANCT_O = {}, SANCT_G = {}, COMMONS = {}, CHANT_IDX = {}, FESTAL = {}, LITTLEHR = {}, PRECES = {}, FIRSTVESP = {}, COMM = {}, MARIANC = {}, HYMNC = {}, RESPC = {}, MOVPROP = {}, I18N = {}, MATINS = {}, MFEAST = {}, TANT = {}, MINORP = {}, LVP = {}, CMEM = {};
   // Ferial psalm-antiphon data per Hour (each: weekday → [{n|cant, d?, a}]).
   var FERIAL = {};
   function buildData(d) {
@@ -78,6 +82,10 @@
     I18N = dearray(d.I18N != null ? d.I18N : window.I18N) || {};
     MATINS = dearray(d.MATINS != null ? d.MATINS : window.MATINS) || {};
     MFEAST = dearray(d.MFEAST) || {};
+    TANT = dearray(d.TANT) || {};
+    MINORP = dearray(d.MINORP) || {};
+    LVP = dearray(d.LVP) || {};
+    CMEM = dearray(d.CMEM) || {};
     FERIAL = { vesperae: VESP, laudes: LAUD };
     PS = {};
     PSALTER.forEach(function (p) { if (p && p.n != null) PS[p.n] = p.verses; });
@@ -90,7 +98,7 @@
     // base can't trigger a mixed-content block on the https page.
     try { base = new URL(base, location.href).pathname; } catch (e) {}
     if (base.charAt(base.length - 1) !== "/") base += "/";
-    var names = { PSALTER: "psalter.json", POINTED: "psalter_pointed.json", LABELS: "psalter_labels.json", ORDINARY: "office_ordinary.json", SCHEME: "ferial_psalter.json", VESPERS: "ferial_vespers.json", LAUDS: "ferial_lauds.json", CANTICLES: "canticles.json", HOURS: "ferial_hours.json", SANCTORAL: "sanctoral.json", TEMPORAL: "temporal.json", HYMNS: "ferial_hymns.json", SUNDAYGOSPEL: "sunday_gospel.json", SANCTCOLLECTS: "sanctoral_collects.json", SANCTGOSPEL: "sanctoral_gospel.json", COMMONS: "commons.json", CHANT: "chant.json", FESTAL: "festal_psalms.json", LITTLEHR: "little_hours.json", PRECES: "preces.json", FIRSTVESP: "first_vespers.json", COMM: "commemorations.json", MARIANC: "marian_chant.json", HYMNC: "hymn_chant.json", RESPC: "resp_chant.json", MOVPROP: "movable_propers.json", I18N: "i18n.json", MATINS: "matins_ferial.json", MFEAST: "matins_feasts.json" };
+    var names = { PSALTER: "psalter.json", POINTED: "psalter_pointed.json", LABELS: "psalter_labels.json", ORDINARY: "office_ordinary.json", SCHEME: "ferial_psalter.json", VESPERS: "ferial_vespers.json", LAUDS: "ferial_lauds.json", CANTICLES: "canticles.json", HOURS: "ferial_hours.json", SANCTORAL: "sanctoral.json", TEMPORAL: "temporal.json", HYMNS: "ferial_hymns.json", SUNDAYGOSPEL: "sunday_gospel.json", SANCTCOLLECTS: "sanctoral_collects.json", SANCTGOSPEL: "sanctoral_gospel.json", COMMONS: "commons.json", CHANT: "chant.json", FESTAL: "festal_psalms.json", LITTLEHR: "little_hours.json", PRECES: "preces.json", FIRSTVESP: "first_vespers.json", COMM: "commemorations.json", MARIANC: "marian_chant.json", HYMNC: "hymn_chant.json", RESPC: "resp_chant.json", MOVPROP: "movable_propers.json", I18N: "i18n.json", MATINS: "matins_ferial.json", MFEAST: "matins_feasts.json", TANT: "tempora_ants.json", MINORP: "minor_propers.json", LVP: "lv_propers.json", CMEM: "commem.json" };
     var keys = Object.keys(names), left = keys.length, out = {};
     if (!window.fetch) { DIAG.push("no window.fetch"); cb(out); return; }
     var ver = window.DATA_VER ? "?v=" + window.DATA_VER : "";
@@ -217,21 +225,59 @@
       [holyName, "Ss.mi Nóminis Iesu", "Holy Name of Jesus", "white", "holyname", 2],
       [holyFamily, "S. Famíliæ Iesu, Maríæ, Ioseph", "Holy Family", "white", "holyfamily", 2]
     ];
-    var feast = null, feastEn = null, feastRank = null;
+    var feast = null, feastEn = null, feastRank = null, tempFeast = false;
     // Fixed sanctoral (simplified precedence: I class always takes the day; II class
     // yields to a Sunday, on which it would be commemorated).
     var mmdd = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    // Transfer of impeded I-class feasts (Rubrics 1960): St Joseph (19 Mar) and the
+    // Annunciation (25 Mar) give way to Holy Week and the Easter octave, going to the first
+    // free days after Low Sunday (the Annunciation first), and to a Sunday of Lent or
+    // Passiontide, going to the Monday.
+    var tr = (function () {
+      var out = {}, blocked = {}, next = addDays(E, 8);
+      [["03-25", 25], ["03-19", 19]].forEach(function (f) {
+        var fd = new Date(yy, 2, f[1]);
+        if (fd >= addDays(E, -7) && fd <= addDays(E, 7)) { blocked[f[0]] = 1; out[next.getTime()] = f[0]; next = addDays(next, 1); }
+        else if (fd.getDay() === 0 && fd >= ash && fd < E) { blocked[f[0]] = 1; out[addDays(fd, 1).getTime()] = f[0]; }
+      });
+      // All Souls (2 Nov) falling on a Sunday is kept on Monday 3 Nov.
+      var asd = new Date(yy, 10, 2);
+      if (asd.getDay() === 0) { blocked["11-02"] = 1; out[addDays(asd, 1).getTime()] = "11-02"; }
+      return { on: out, blocked: blocked };
+    })();
     var s = SANCT[mmdd];
+    if (tr.blocked[mmdd]) s = null;
+    if (tr.on[d.getTime()]) { mmdd = tr.on[d.getTime()]; s = SANCT[mmdd]; }
     var feastCollect = null;
     var feastKey = null;
     var feastCommon = null;
     // I class always takes the day; II and III class yield to a Sunday (on which they
     // would be commemorated) but take an ordinary weekday.
-    if (s && s.n && (s.r === 1 || ((s.r === 2 || s.r === 3) && dow !== 0))) { feast = s.n; feastRank = s.r; color = s.c || color; feastCollect = (SANCT_O && SANCT_O[mmdd]) || null; feastKey = mmdd; feastCommon = s.co || null; }
+    // Rubrics 1960 table of precedence (simplified): Holy Week and the Easter octave admit no
+    // feast (an I-class feast is transferred); the II-class privileged days — Ash Wednesday to
+    // Holy Saturday's ferias, 17–23 December, the Ember days — outrank III-class feasts, which
+    // are then only commemorated.
+    var holyWeekOct = (d >= addDays(E, -7) && d <= addDays(E, 7)) || (d >= addDays(E, 49) && d <= addDays(E, 55));  // + the Pentecost octave
+    var lentFeria = d >= ash && d < E;
+    var dec1723 = d.getMonth() === 11 && ((d.getDate() > 16 && d.getDate() < 24) || d.getDate() >= 29);  // + days within the Christmas octave
+    var emberD = (function () {
+      if (dow !== 3 && dow !== 5 && dow !== 6) return false;
+      var wk = function (base) { var x = addDays(base, 0); return d > x && d <= addDays(x, 7); };
+      var adv3 = addDays(advStart, 14), lent1 = addDays(ash, 4);
+      var sep1 = new Date(d.getFullYear(), 8, 1), s3 = addDays(sep1, ((7 - sep1.getDay()) % 7) + 14);
+      return wk(adv3) || wk(lent1) || wk(s3);
+    })();
+    var privileged = lentFeria || dec1723 || emberD;
+    if (s && s.n && !holyWeekOct && (s.r === 1 || (s.r === 2 && dow !== 0) || (s.r === 3 && dow !== 0 && !privileged))) { feast = s.n; feastRank = s.r; color = s.c || color; feastCollect = (SANCT_O && SANCT_O[mmdd]) || null; feastKey = mmdd; feastCommon = s.co || null; }
+    // Eastertide: Apostles and Martyrs take their Paschal Common (Commune C1p/C2p/C3p).
+    if (feastCommon && paschal && COMMONS[feastCommon + "_p"]) feastCommon += "_p";
     // Principal movable feasts override the fixed sanctoral.
     for (var fi = 0; fi < movable.length; fi++) {
       if (movable[fi][0].getTime() === d.getTime()) {
         feast = movable[fi][1]; feastEn = movable[fi][2]; color = movable[fi][3]; feastRank = movable[fi][5] || 1;
+        // The movable day replaces the date's sanctoral entirely (its collect, antiphons, Common).
+        feastKey = null; feastCollect = null; feastCommon = null;
+        if (fi <= 3) tempFeast = true;        // Palm Sunday and the Triduum: days of the Tempora
         var mvk = movable[fi][4];
         if (mvk && MOVPROP[mvk]) { feastKey = mvk; feastCollect = MOVPROP[mvk].o || null; }
         break;
@@ -267,7 +313,7 @@
     }
 
     return {
-      collectKey: collectKey, sundayKey: sundayKey, feastCollect: feastCollect, feastKey: feastKey, feastCommon: feastCommon,
+      collectKey: collectKey, sundayKey: sundayKey, feastCollect: feastCollect, feastKey: feastKey, feastCommon: feastCommon, tempFeast: tempFeast,
       feast: feast, feastEn: feastEn, feastRank: feastRank,
       date: d, iso: fmtISO(d),
       englishDate: WD_EN[dow] + ", " + MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear(),
@@ -290,9 +336,17 @@
   // Rubrication: set directions, citations, and the versicle/response markers in
   // red — the traditional way of distinguishing what is *done/indicated* from the
   // words actually said or sung. Input is trusted HTML from our own data files.
+  var PASCHAL_NOW = false;
+  // Rubrics: in Eastertide "allelúia" is added to an antiphon that lacks it (not to Hæc dies).
+  function paschalAnt(t) {
+    if (!PASCHAL_NOW || !t || /allel[uú][ij]a/i.test(t) || /^Hæc dies/.test(t)) return t;
+    return String(t).replace(/[.,;:!?]?\s*$/, ", allelúia.");
+  }
   function rubricate(html) {
     if (html == null) return "";
     var s = String(html);
+    // "(Allelúia.)" in the sources is said only in Eastertide.
+    s = s.replace(/\s*\((Allel[uú][ij]a[^)]*)\)/g, function (m, a) { return PASCHAL_NOW ? " " + a : ""; });
     // Sign-of-the-cross glyph.
     s = s.replace(/✠/g, '<span class="off-cross" aria-hidden="true">✠</span>');
     // Parenthetical directions/citations and rubric lead-words.
@@ -438,6 +492,9 @@
       // Some GregoBase scores carry the rubric "Ant." as a lyric word right after the clef;
       // drop it so it isn't sung as a drop-cap "A" + "nt." ahead of the real incipit.
       .replace(/(\([cf][0-9]\)\s*)Ant\.?\s*/i, "$1");
+    // Forced line breaks (z, Z, z0) and a custos after the final bar leave an empty
+    // trailing staff in Exsurge's own layout; let it break lines itself.
+    g = g.replace(/\(\s*[zZ][0-9+-]?\s*\)/g, "").replace(/\(::[a-m][+]?\)/g, "(::)").replace(/\(::\s+\)/g, "(::)");
     g = sanitizeNeumes(g);
     // Sanitising can empty a neume group; "()" is the one construct that freezes Exsurge
     // outright, so sweep again after.
@@ -461,13 +518,126 @@
       return "(" + inner + ")";
     });
   }
+  /* ---------- intonation player (Web Audio, no external service) ----------
+     Plays the opening of a chant from its GABC: a psalm tone's first hemistich, or an
+     antiphon / hymn / responsory incipit up to the asterisk or the first half/full bar.
+     Pitches come from the GABC letters relative to the clef; the whole phrase is then
+     moved by octaves into a comfortable middle range (chant pitch is relative). */
+  var AUDIO = null, PLAYING = null;
+  function gabcPhrase(gabc) {
+    var g = String(gabc), h = g.indexOf("%%"); if (h >= 0) g = g.slice(h + 2);
+    g = g.replace(/<[^>]*>/g, "").replace(/\{[^}]*\}/g, "").replace(/\[[^\]]*\]/g, "").replace(/\|[^)]*/g, "");
+    var doIdx = 9, out = [], re = /([^()]*)\(([^)]*)\)/g, m, flats = {};
+    var SC = [0, 2, 4, 5, 7, 9, 11];
+    while ((m = re.exec(g))) {
+      var txt = m[1], nn = m[2].trim();
+      var cl = nn.match(/^([cf])b?([1-4])$/);
+      if (cl) { var line = [3, 5, 7, 9][+cl[2] - 1]; doIdx = cl[1] === "c" ? line : line - 3; continue; }
+      if (out.length && /\*/.test(txt)) break;                       // antiphon incipit ends at *
+      if (!/[a-mA-M]/.test(nn)) {                                     // a bar or custos, no note
+        if (/[;:]/.test(nn)) { if (out.length >= 3) break; flats = {}; } // half/full bar ends it
+        continue;
+      }
+      var notes = [];
+      for (var i = 0; i < nn.length; i++) {
+        var c = nn[i], L = c.toLowerCase();
+        if (L < "a" || L > "m") continue;
+        var nx = nn[i + 1];
+        if (nx === "x") { flats[L] = true; i++; continue; }           // flat sign, not a note
+        if (nx === "y" || nx === "#") { delete flats[L]; i++; continue; }
+        var deg = L.charCodeAt(0) - 97 - doIdx, oct = Math.floor(deg / 7), k = ((deg % 7) + 7) % 7;
+        var midi = 60 + SC[k] + 12 * oct - (flats[L] ? 1 : 0), dur = 1;
+        for (var j = i + 1; j < nn.length && /[._'~vVwso<>0-9]/.test(nn[j]); j++) { if (nn[j] === ".") dur = 2; if (nn[j] === "_") dur = 1.5; }
+        notes.push({ m: midi, d: dur });
+      }
+      if (!notes.length) continue;
+      var each = notes.length > 1 ? 0.72 : 1;                        // notes of a neume move faster
+      notes.forEach(function (n) { out.push({ m: n.m, d: n.d * each }); });
+    }
+    if (!out.length) return out;
+    out[out.length - 1].d = Math.max(out[out.length - 1].d, 2);
+    var avg = out.reduce(function (a, n) { return a + n.m; }, 0) / out.length, sh = 0;
+    while (avg + sh > 66) sh -= 12;
+    while (avg + sh < 54) sh += 12;
+    out.forEach(function (n) { n.m += sh; });
+    return out;
+  }
+  function stopChantAudio() {
+    if (!PLAYING) return;
+    try { PLAYING.gain.gain.cancelScheduledValues(0); PLAYING.gain.gain.setTargetAtTime(0, AUDIO.currentTime, 0.03); } catch (e) {}
+    var p = PLAYING; PLAYING = null;
+    setTimeout(function () { try { p.gain.disconnect(); } catch (e) {} }, 200);
+    if (p.btn) { p.btn.classList.remove("is-playing"); p.btn.innerHTML = PLAY_ICON; p.btn.setAttribute("aria-pressed", "false"); }
+    clearTimeout(p.timer);
+  }
+  function playGabc(gabc, btn) {
+    var notes = gabcPhrase(gabc);
+    if (!notes.length) return 0;
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return 0;
+    if (!AUDIO) AUDIO = new AC();
+    if (AUDIO.state === "suspended" && AUDIO.resume) AUDIO.resume();
+    stopChantAudio();
+    var beat = 0.42, t = AUDIO.currentTime + 0.06;
+    var master = AUDIO.createGain(); master.gain.value = 0.22;
+    var lp = AUDIO.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1800;
+    lp.connect(master); master.connect(AUDIO.destination);
+    notes.forEach(function (n) {
+      var f = 440 * Math.pow(2, (n.m - 69) / 12), d = n.d * beat;
+      [["triangle", 1], ["sine", 0.5], ["sine", 0.12]].forEach(function (v, vi) {
+        var o = AUDIO.createOscillator(), g = AUDIO.createGain();
+        o.type = v[0]; o.frequency.value = f * (vi === 2 ? 2 : 1);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(v[1], t + 0.04);
+        g.gain.setValueAtTime(v[1], t + Math.max(0.05, d - 0.06));
+        g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.02);
+        o.connect(g); g.connect(lp); o.start(t); o.stop(t + d + 0.05);
+      });
+      t += d;
+    });
+    PLAYING = { gain: master, btn: btn };
+    if (btn) { btn.classList.add("is-playing"); btn.innerHTML = STOP_ICON; btn.setAttribute("aria-pressed", "true"); }
+    var mine = PLAYING;
+    mine.timer = setTimeout(function () { if (PLAYING === mine) stopChantAudio(); }, (t - AUDIO.currentTime) * 1000 + 150);
+    return notes.length;
+  }
+  var PLAY_ICON = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
+  var STOP_ICON = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" fill="currentColor"/></svg>';
+  // A small ▶ button that plays the intonation of `getGabc()` (built only when pressed).
+  function playButton(getGabc, label) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "off-play";
+    b.innerHTML = PLAY_ICON;
+    var lab = T(label || "Play intonation");
+    b.title = lab; b.setAttribute("aria-label", lab); b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      if (PLAYING && PLAYING.btn === b) { stopChantAudio(); return; }
+      var g = null; try { g = getGabc(); } catch (e) {}
+      if (g) playGabc(g, b);
+    });
+    return b;
+  }
+  // GABC for a psalm/canticle intonation: verse 1's first hemistich in the given tone.
+  function toneIntonationGabc(verse, mode) {
+    var tone = tone2ForMode(mode);
+    return "(" + tone.clef + ") " + verseGABC2(verse, tone, true);
+  }
+  var NO_ALL = false;   // set per Hour: Septuagesima–Holy Saturday drop the Alleluia from antiphons
   function antLine(text) {
+    if (NO_ALL) text = dropAlleluia(text);
+    if (text) text = String(text).replace(/\s\*\s/g, " ");   // stray chant asterisks from the sources
+    if (text) text = String(text).replace(/\s*\((Allel[uú][ij]a[^)]*)\)/g, function (m, x) { return PASCHAL_NOW ? " " + x : ""; });
+    text = paschalAnt(text);
+    var c0 = CHANT_IDX ? chantFor(text) : null;
+    var pb = (c0 && c0.gabc) ? playButton(function () { return c0.gabc; }, "Play the antiphon's intonation") : null;
     // In sung mode, if we have the antiphon's own Gregorian melody (GregoBase), draw it.
     if (SUNG && CHANT_IDX) {
-      var c = chantFor(text);
+      var c = c0;
       if (c && c.gabc) {
         var wrap = el("div", "off-ant");
-        wrap.appendChild(el("span", "off-ant-label", "Ant."));
+        var lab = el("span", "off-ant-label", "Ant.");
+        if (pb) lab.appendChild(pb);
+        wrap.appendChild(lab);
         var cont = el("div", "off-exsurge off-ant-chant");
         cont.innerHTML = '<span class="muted">…</span>';
         wrap.appendChild(cont);
@@ -475,7 +645,9 @@
         return wrap;
       }
     }
-    return el("p", "off-ant", '<span class="off-ant-label">Ant.</span> ' + text);
+    var pa = el("p", "off-ant", '<span class="off-ant-label">Ant.</span> ' + text);
+    if (pb) pa.firstChild.appendChild(pb);
+    return pa;
   }
   // The psalm tone for a psalm/canticle governed by an antiphon = that antiphon's mode.
   function modeOf(antText) { var c = antText && chantFor(antText); return c ? c.mode : undefined; }
@@ -517,11 +689,14 @@
     return (m ? m.length : 0) + 1;
   }
   function hymnBlock(h) {
-    var c = SUNG ? hymnChant(h) : null;
+    var hc = hymnChant(h);
+    var hb = (hc && hc.g) ? playButton(function () { return hc.g; }, "Play the hymn's first line") : null;
+    var c = SUNG ? hc : null;
     if (c && c.g) {
       // GregoBase usually gives only the first stanza's melody; sing that, then show
       // the remaining stanzas as text (they are sung to the same melody).
       var wrap = el("div", "off-hymn-wrap");
+      if (hb) { var hr = el("div", "off-play-row"); hr.appendChild(hb); wrap.appendChild(hr); }
       var cont = el("div", "off-exsurge off-hymn-chant");
       cont.innerHTML = '<span class="muted">…</span>';
       wrap.appendChild(cont);
@@ -531,7 +706,9 @@
       if (rest.length) wrap.appendChild(block(null, '<div class="off-hymn off-hymn-rest">' + rest.join("<br><br>") + "</div>"));
       return wrap;
     }
-    return block(null, '<div class="off-hymn">' + dropCap(h) + "</div>");
+    var hblk = block(null, '<div class="off-hymn">' + dropCap(h) + "</div>");
+    if (hb) { var hr2 = el("div", "off-play-row"); hr2.appendChild(hb); hblk.insertBefore(hr2, hblk.firstChild); }
+    return hblk;
   }
   // Brief responsory: in sung mode render its GregoBase melody (chant) if we have it.
   function normIncipitResp(t) {
@@ -546,14 +723,21 @@
     return best ? RESPC[best] : null;
   }
   function respBlock(t) {
-    var c = SUNG ? respChant(t) : null;
+    var rc = respChant(t);
+    var rb = (rc && rc.g) ? playButton(function () { return rc.g; }, "Play the responsory's intonation") : null;
+    var c = SUNG ? rc : null;
     if (c && c.g) {
       var cont = el("div", "off-exsurge off-resp-chant");
       cont.innerHTML = '<span class="muted">…</span>';
       renderExsurge(cont, prepAntGabc(c.g), CHANT_W);
-      return cont;
+      if (!rb) return cont;
+      var rw = el("div", "off-resp-wrap"), rr = el("div", "off-play-row");
+      rr.appendChild(rb); rw.appendChild(rr); rw.appendChild(cont);
+      return rw;
     }
-    return block(null, rubricate(t));
+    var rblk = block(null, rubricate(t));
+    if (rb) { var rr2 = el("div", "off-play-row"); rr2.appendChild(rb); rblk.insertBefore(rr2, rblk.firstChild); }
+    return rblk;
   }
   // Ferial versicle tone (Tonus versiculorum, Liber Usualis p. 263): the line is sung on
   // the reciting note; the LAST accent drops a step, the closing syllable returns. This is
@@ -693,35 +877,49 @@
     "Glória Patri, et Fílio, * et Spirítui Sancto.",
     "Sicut erat in princípio, et nunc, et semper, * et in sæcula sæculórum. Amen."
   ];
+  // Office of the Dead: Requiem æternam takes the place of the Gloria Patri.
+  var GLORIA2_STD = GLORIA2.slice();
+  var REQUIEM2 = ["Réquiem ætérnam * dona eis, Dómine.", "Et lux perpétua * lúceat eis."];
+  var DEFUNCT = false;
+  function isDefunct(li) { return !!(li && li.feastKey === "11-02" && !li.firstVespers); }
 
   /* ---------- psalm-tone engine (said ⇄ sung) ---------- */
   // Sets a pointed verse to a Gregorian psalm tone as GABC, which Exsurge renders
   // to notation. The accents already in the text place the recitation; the tone's
   // cadence formulas fall on the closing syllables. Tones are provisional (a clean
   // Tone VIII shape) — accent-exact cadences and all eight tones come next.
-  var VOWELS = "aeiouyáéíóúýæœ";
-  function isVowelCh(c) { return VOWELS.indexOf(c.toLowerCase()) >= 0; }
-  function isAccentCh(c) { return "áéíóúýǽ".indexOf(c.toLowerCase()) >= 0; }
+  // Vowels include the accented ligature ǽ and the diaeresis ë (Israël, poëta): leaving ǽ
+  // out made "sǽculum" split as "sǽcu-lum" — the accented syllable swallowed the next one.
+  var VOWELS = "aeiouyáéíóúýæœǽëïü";
+  function isVowelCh(c) { return !!c && VOWELS.indexOf(c.toLowerCase()) >= 0; }
+  function isAccentCh(c) { return !!c && "áéíóúýǽ".indexOf(c.toLowerCase()) >= 0; }
+  // Monosyllables whose vowels look like two nuclei (diphthongs ui / eu).
+  var MONO_SYL = { cui: 1, huic: 1, hui: 1, seu: 1, neu: 1, heu: 1, ceu: 1, cuius: 0 };
   function syllabify(word) {
     var w = word;
     if (w.length < 2) return [w];
+    var bare = w.toLowerCase().replace(/[^a-záéíóúýæœǽëïü]/g, "");
+    if (MONO_SYL[bare] === 1) return [w];
     var nuclei = [];
     for (var i = 0; i < w.length; i++) {
       if (isVowelCh(w[i])) {
+        var lc = w[i].toLowerCase(), pl = i > 0 ? w[i - 1].toLowerCase() : "";
         // 'u' after 'q' belongs to the consonant (qu-) and is never its own syllable
-        // ("qui", "quam", "quæ") — otherwise it splits as "qu-i".
-        if ((w[i] === "u" || w[i] === "U") && i > 0 && (w[i - 1] === "q" || w[i - 1] === "Q")) continue;
+        // ("qui", "quam", "quæ") — otherwise it splits as "qu-i". Likewise the u of
+        // "ngu" before a vowel ("sanguis", "lingua", "unguéntum").
+        if (lc === "u" && pl === "q") continue;
+        if (lc === "u" && pl === "g" && i > 1 && w[i - 2].toLowerCase() === "n" && isVowelCh(w[i + 1])) continue;
         // Consonantal i/j (semivowel): word-initial before a vowel ("Iesus", "Ierúsalem")
         // or between two vowels ("eius", "maior", "allelúia") — carries no syllable of its
         // own, so it must not be counted as a nucleus (was splitting "e-i-us", "I-e-rú-sa-lem").
         if (/[ij]/i.test(w[i]) && !isAccentCh(w[i])) {
           var pv = i > 0 ? w[i - 1] : "", nx = i + 1 < w.length ? w[i + 1] : "";
-          // NB isVowelCh("") is true (indexOf("") === 0), so a missing neighbour must be
-          // excluded explicitly — else word-final i ("Dei", "fílii") is wrongly swallowed.
-          if ((i === 0 && nx && isVowelCh(nx)) || (pv && isVowelCh(pv) && nx && isVowelCh(nx))) continue;
+          if ((i === 0 && isVowelCh(nx)) || (isVowelCh(pv) && isVowelCh(nx))) continue;
         }
         var start = i, pair = w.substr(i, 2).toLowerCase();
-        if (["ae", "oe", "au"].indexOf(pair) >= 0 && !isAccentCh(w[i])) i++;
+        // Diphthongs: ae/oe (unaccented spelling) and au — including an accented first
+        // element, "láudate", "cláusit", "áures" (was "lá-u-da-te").
+        if (["ae", "oe", "au", "áu"].indexOf(pair) >= 0 && (pair === "áu" || !isAccentCh(w[i]))) i++;
         nuclei.push([start, i]);
       }
     }
@@ -730,7 +928,10 @@
     for (var n = 0; n < nuclei.length - 1; n++) {
       var endV = nuclei[n][1], nextV = nuclei[n + 1][0];
       var cons = w.substring(endV + 1, nextV), cut;
+      var cl = cons.toLowerCase();
       if (cons.length === 0) cut = nextV;
+      // qu / (n)gu before a vowel act as one consonant: "a-qua", "san-guis", "lin-gua".
+      else if (/[qg]u$/.test(cl)) cut = nextV - 2;
       else if (cons.length === 1) cut = nextV - 1;
       else {
         var l2 = cons.slice(-2).toLowerCase();
@@ -846,8 +1047,30 @@
     return out;
   }
   // One verse (two hemistichs) → GABC; mediant on the first, termination on the second.
+  // The flex (‡): recite on the tenor, then drop to the tone's flex note on the syllables
+  // after the last accent (on the final syllable itself for a monosyllable or oxytone).
+  // It used to be ignored — the flex part was simply recited into the mediant.
+  function flexGABC2(text, tone, useInton) {
+    var syls = toneSyls(text), n = syls.length;
+    if (!n) return "";
+    var note = [], i, iStart = 0;
+    for (i = 0; i < n; i++) note[i] = tone.tenor;
+    if (useInton) for (i = 0; i < tone.inton.length && i < n; i++) { note[i] = tone.inton[i]; iStart = i + 1; }
+    var last = -1; for (i = 0; i < n; i++) if (syls[i].acc) last = i;
+    var from = (last >= 0 && last < n - 1) ? last + 1 : n - 1;
+    for (i = Math.max(from, iStart); i < n; i++) note[i] = tone.flex || tone.tenor;
+    var out = "";
+    for (i = 0; i < n; i++) out += (i > 0 && syls[i].ws ? " " : "") + syls[i].t.replace(/[()]/g, "") + "(" + note[i] + ")";
+    return out;
+  }
   function verseGABC2(v, tone, useInton) {
     var h = String(v).split(/\s*\*\s*/);
+    var fx = String(h[0]).split(/\s*[‡†]\s*/);
+    if (fx.length > 1 && fx[0].trim() && fx.slice(1).join(" ").trim()) {
+      var fl = flexGABC2(fx[0], tone, useInton);
+      var med = hemiGABC2(fx.slice(1).join(" "), tone.med, tone, false);
+      return fl + " (,) " + med + " *(;) " + hemiGABC2(h.slice(1).join(" ") || "eúouae", tone.term, tone, false);
+    }
     var first = hemiGABC2(h[0], tone.med, tone, useInton);
     var second = hemiGABC2(h.slice(1).join(" ") || "eúouae", tone.term, tone, false);
     return first + " *(;) " + second;
@@ -924,9 +1147,23 @@
     if (window.exsurge && window.exsurge.Gabc) return cb();
     var n = 0, t = setInterval(function () { if (window.exsurge && window.exsurge.Gabc) { clearInterval(t); cb(); } else if (++n > 160) clearInterval(t); }, 60);
   }
+  // Exsurge drops the hyphen between two syllables of a word whenever their lyrics happen
+  // to touch at layout time; line justification then spreads the notes apart and leaves
+  // "con fir má-ta" with gaps but no hyphens — the word reads as several. Always draw the
+  // connector inside a word (Exsurge leaves room for it, so nothing overlaps).
+  function patchExsurgeHyphens() {
+    var L = window.exsurge && window.exsurge.Lyric;
+    if (!L || !L.prototype || L.prototype.__alwaysHyphen) return;
+    var orig = L.prototype.setNeedsConnector;
+    L.prototype.setNeedsConnector = function (needs) {
+      return orig.call(this, needs === true || (this.allowsConnector && this.allowsConnector()));
+    };
+    L.prototype.__alwaysHyphen = true;
+  }
   function renderExsurge(container, gabc, width, noDropCap) {
     whenExsurge(function () {
       try {
+        patchExsurgeHyphens();
         var ctxt = new exsurge.ChantContext();
         var score = exsurge.Gabc.loadChantScore(ctxt, gabc, !noDropCap);
         // NB: in this pinned Exsurge (0.0.0) build, performLayout / layoutChantLines do
@@ -1019,6 +1256,10 @@
       (sp.from ? ' <span class="off-pointed">' + sp.from + "–" + sp.to + '</span>' : '') +
       (isPointed ? ' <span class="off-pointed">' + T("pointed") + '</span>' : '') +
       ' <a class="off-psalm__link" href="' + (window.PSALTER_BASE || "/psalmi/") + num + '/">' + T("full") + ' &rsaquo;</a>'));
+    if (isPointed && verses.length) {
+      var v1 = verses[0];
+      wrap.firstChild.appendChild(playButton(function () { return toneIntonationGabc(v1, mode); }, "Play the psalm-tone intonation"));
+    }
     if (antiphonHtml) wrap.appendChild(antLine(antiphonHtml));
     if (!verses.length) { wrap.appendChild(el("p", "muted", T("(psalm text not loaded)"))); return wrap; }
 
@@ -1074,6 +1315,10 @@
     wrap.appendChild(el("p", "off-psalm__title", "Cánticum " + name + (ref ? " · " + ref : "")));
     var vv = A(verses);
     if (!vv.length) { wrap.appendChild(el("p", "muted", "(canticle text to be added)")); return wrap; }
+    if (/\*/.test(vv[0])) {
+      var cv1 = vv[0];
+      wrap.firstChild.appendChild(playButton(function () { return toneIntonationGabc(cv1, mode); }, "Play the psalm-tone intonation"));
+    }
     if (SUNG) {
       var cont = el("div", "off-exsurge");
       cont.innerHTML = '<p class="muted">' + T("Setting the tone…") + '</p>';
@@ -1108,7 +1353,151 @@
   }
   // Little chapter at Lauds/Vespers: per annum has a distinct Sunday/ferial Lauds
   // chapter and one Vespers chapter; the penitential and Paschal seasons each have one.
+  // Lauds/Vespers proper of a feast or great temporal day: {chap, hymn, vers} for this Hour
+  // (II Vespers, or I Vespers when li.firstVespers), from lv_propers.json, else null.
+  /* ---------- Saturday of Our Lady (Sancta Maria in Sabbato; DO Commune C10) ----------
+     A free Saturday per annum, of Septuagesima or of Eastertide: Lauds and the Little Hours
+     take the chapters, hymn, versicles and collect of Our Lady; psalms and antiphons stay of
+     the feria. Saturday Vespers remain First Vespers of Sunday. */
+  var BVMSAT = {
+    vers: "V. Benedícta tu in muliéribus.<br>R. Et benedíctus fructus ventris tui.",
+    bened: "Beáta Dei Génetrix, María, * Virgo perpétua, templum Dómini, sacrárium Spíritus Sancti, sola sine exémplo placuísti Dómino nostro Iesu Christo: ora pro pópulo, intérveni pro clero, intercéde pro devóto femíneo sexu.",
+    pasch: "Regína cæli, * lætáre, allelúia; quia quem meruísti portáre, allelúia; resurréxit, sicut dixit, allelúia: ora pro nobis Deum, allelúia.",
+    oratio: "Concéde nos fámulos tuos, quǽsumus, Dómine Deus, perpétua mentis et córporis sanitáte gaudére: et, gloriósa beátæ Maríæ semper Vírginis intercessióne, a præsénti liberári tristítia, et ætérna pérfrui lætítia."
+  };
+  function isBvmSat(li) {
+    if (!li || li.feast || li.weekdayIndex !== 6 || li.firstVespers) return false;
+    var tk = temporalLessonKeys(li.date);
+    return /^(Epi\d|Quadp[12]|Pasc[1-5]|Pent\d\d)/.test(tk.key) && tk.md !== "093-6";
+  }
+  // Eastertide form of a Little-Hours brief responsory and versicle.
+  function paschalizeMinor(e) {
+    if (!e || !e.resp || /Allelúia, allelúia/.test(e.resp)) return e;
+    var L = String(e.resp).split("<br>"), m = L[0].match(/^R\.br\.\s*(.*?)\s*\*\s*(.*)$/);
+    if (!m) return e;
+    var b2 = /^(Deus|Dómin|Christ|Iesu|Spírit|María|Virgo)/.test(m[2]) ? m[2] : m[2].charAt(0).toLowerCase() + m[2].slice(1);
+    var whole = (m[1] + " " + b2).replace(/[.,;:]\s*$/, ""), head = whole + ", * Allelúia, allelúia.";
+    var v = L.filter(function (x) { return /^V\./.test(x); })[0] || "";
+    var out = ["R.br. " + head, "R. " + head, v, "R. Allelúia, allelúia.", "R. " + head].join("<br>");
+    var vers = String(e.vers || "").split("<br>").map(function (x) { return /allelúia\.?$/.test(x) ? x : x.replace(/[.,;:]?\s*$/, ", allelúia."); }).join("<br>");
+    return { chap: e.chap, resp: out, vers: vers };
+  }
+  /* ---------- Prime: seasonal versicle of the brief responsory, and the short lesson ----------
+     (DO Psalterium/Special/Prima Special; 1960: the lesson is always of the season.) */
+  function primeSeason(li) {
+    var k = tKeyOf(li.date), m = li.date.getMonth(), d = li.date.getDate(), dow = li.weekdayIndex;
+    if (li.season === "Adventus") return "Adv";
+    if ((m === 11 && d >= 25) || (m === 0 && d <= 5)) return "Nat";
+    if (m === 0 && d >= 6 && d <= 13) return "Epi";
+    if (/^Pasc6/.test(k) || (/^Pasc5/.test(k) && dow > 3)) return "Asc";
+    if (/^Pasc[0-5]/.test(k)) return "Pasch";
+    if (/^Pasc7/.test(k)) return "Pent";
+    if (/^Quad[56]/.test(k)) return "Quad5";
+    if (/^Quad\d/.test(k) || /^Quadp3-[3-6]/.test(k)) return "Quad";
+    return "";
+  }
+  var PRIME_LB = {
+    pa: ["2 Thess. 3, 5", "Dóminus autem dírigat corda et córpora nostra in caritáte Dei et patiéntia Christi."],
+    Adv: ["Is. 33, 2", "Dómine, miserére nostri: te enim exspectávimus: esto brácchium nostrum in mane, et salus nostra in témpore tribulatiónis."],
+    Nat: ["Hebr. 1, 11-12", "Ipsi períbunt, tu autem permanébis; et omnes sicut vestiméntum veteráscent: et velut amíctum mutábis eos, et mutabúntur: tu autem idem ipse es, et anni tui non defícient."],
+    Epi: ["Is. 60, 6", "Omnes de Saba vénient, aurum et thus deferéntes, et laudem Dómino annuntiántes."],
+    Asc: ["Act. 1, 11", "Viri Galilǽi, quid statis aspiciéntes in cælum? Hic Iesus, qui assúmptus est a vobis in cælum, sic véniet, quemádmodum vidístis eum eúntem in cælum."],
+    Quad: ["Is. 55, 6", "Quǽrite Dóminum dum inveníri potest: invocáte eum, dum prope est."],
+    Quad5: ["Is. 50, 6-7", "Fáciem meam non avérti ab increpántibus, et conspuéntibus in me. Dóminus Deus auxiliátor meus, et ídeo non sum confúsus."],
+    Pasch: ["Col. 3, 1-2", "Si consurrexístis cum Christo, quæ sursum sunt quǽrite, ubi Christus est in déxtera Dei sedens: quæ sursum sunt sápite, non quæ super terram."],
+    Pent: ["Act. 2, 11", "Iudǽi quoque, et Prosélyti, Cretes, et Arabes: audívimus eos loquéntes nostris linguis magnália Dei."]
+  };
+  var PRIME_RV = { Adv: "Qui ventúrus es in mundum.", Nat: "Qui natus es de María Vírgine.", Epi: "Qui apparuísti hódie.",
+    Pasch: "Qui surrexísti a mórtuis.", Asc: "Qui scandis super sídera.", Pent: "Qui sedes ad déxteram Patris." };
+  var PRIME_DOX = {"01-06":"Epi","01-07":"Epi","01-08":"Epi","01-09":"Epi","01-10":"Epi","01-11":"Epi","01-12":"Epi","01-13":"Epi","02-02":"Nat","02-11":"Nat","03-25":"Nat","05-31":"Nat","07-02":"Nat","07-16":"Nat","08-05":"Nat","08-06":"Epi","08-15":"Nat","08-22":"Nat","09-08":"Nat","09-12":"Nat","09-24":"Nat","10-07":"Nat","10-11":"Nat","11-21":"Nat","12-08":"Nat","12-25":"Nat"};
+  function primeResp(li, hy) {
+    var resp = hy.responsory || "", vers = hy.versicle || "";
+    var key = primeSeason(li);
+    var dx = li.feast && li.feastKey ? PRIME_DOX[li.feastKey] : null;           // the feast's Doxology= rule
+    if (dx) key = dx;
+    else if (/^bvm/.test(li.feastCommon || "") || isBvmSat(li)) key = "Nat";     // Common / Saturday of Our Lady
+    var mo = li.date.getMonth(), da = li.date.getDate();
+    if (mo === 11 && da > 8 && da < 16 && da !== 12) key = "Adv";
+    if (key === "Nat" && li.isSunday && li.color === "green") key = "";
+    var v = PRIME_RV[key];
+    if (v) resp = resp.replace(/V\. Qui sedes ad déxteram Patris\./, "V. " + v);
+    if (li.season === "Tempus Passionis") resp = resp.split("<br>").filter(function (x) { return !/Glória Patri/.test(x); }).join("<br>");
+    if (li.paschal) {
+      var pz = paschalizeMinor({ resp: resp.split("<br>").filter(function (x) { return !/Glória Patri/.test(x); }).join("<br>"), vers: vers });
+      return { resp: brGloria(pz.resp, li), vers: pz.vers };
+    }
+    return { resp: resp, vers: vers };
+  }
+  var SEVEN_SORROWS = { n: "Septem Dolórum B. Maríæ Vírginis",
+    a: "Cum vidísset Iesus * matrem stantem iuxta crucem, et discípulum quem diligébat, dicit matri suæ: Múlier, ecce fílius tuus. Deínde dicit discípulo: Ecce Mater tua.",
+    v: "V. Ora pro nobis, Virgo dolorosíssima.<br>R. Ut digni efficiámur promissiónibus Christi.",
+    o: "Deus, in cuius passióne, secúndum Simeónis prophetíam, dulcíssimam ánimam gloriósæ Vírginis et Matris Maríæ dolóris gládius pertransívit: concéde, propítius; ut qui transfixiónem eius et passiónem venerándo recólimus, gloriósis méritis et précibus ómnium Sanctórum cruci fidéliter astántium intercedéntibus, passiónis tuæ efféctum felícem consequámur:",
+    qv: true };
+  function impededCommem(li, hourKey) {
+    // A feast kept on a weekday of Advent, Lent or Passiontide, or on a September Ember day,
+    // commemorates the feria; an I-class feast on a Sunday of Advent or Lent, the Sunday.
+    if (li.feast && !li.firstVespers && !li.tempFeast) {
+      var fk = tKeyOf(li.date), fd = (TANT.days || {})[fk] || {}, md = temporalLessonKeys(li.date).md || "";
+      var lent = li.season === "Quadragesima" || li.season === "Tempus Passionis", adv = li.season === "Adventus";
+      var sepEmber = /^09\d-[356]$/.test(md);
+      if (/^Quad6/.test(fk)) return null;
+      if (li.isSunday ? (li.feastRank === 1 && (lent || adv)) : (lent || adv || sepEmber)) {
+        if (hourKey === "vesperae" && li.weekdayIndex === 6) return null;
+        var fli = Object.assign({}, li, { feast: null, feastKey: null, feastCommon: null, feastRank: null, feastEn: null, color: "violet" });
+        var fo = (!li.isSunday && fd.o2) || null;
+        if (!fo && li.collectKey && TEMPORAL.collects) {
+          var fck = li.collectKey.split("-"), fcg = TEMPORAL.collects[fck[0]];
+          if (fcg) fo = fcg[fck.slice(1).join("-")];
+        }
+        if (sepEmber && (TANT.days || {})[md] && TANT.days[md].o2) fo = TANT.days[md].o2;
+        if (!fo) return null;
+        return { n: T(li.isSunday ? "the Sunday" : sepEmber ? "the Ember day" : adv ? "the Advent feria" : li.season === "Tempus Passionis" ? "the feria of Passiontide" : "the Lenten feria"),
+          a: temporalGospelAnt(fli, hourKey === "laudes" ? "Benedictus" : "Magnificat"), v: versicleFor(fli, hourKey), o: fo };
+      }
+      return null;
+    }
+    if (li.feast || li.firstVespers || isTriduum(li) || easterOct(li)) return null;
+    if (hourKey === "vesperae" && sundayFirstVespers(li)) return null;   // Saturday evening: of the Sunday
+    var k = tKeyOf(li.date);
+    if (k === "Quad5-5") return SEVEN_SORROWS;
+    if (/^Quad6/.test(k) || /^Pasc7/.test(k)) return null;               // Holy Week, Pentecost octave
+    var mmdd = li.iso.slice(5), s = SANCT[mmdd], c = CMEM[mmdd], o = SANCT_O && SANCT_O[mmdd];
+    if (!s || !s.n || !o || !c) return null;
+    if (!((s.r === 3 && !li.isSunday) || (s.r === 2 && li.isSunday))) return null;
+    var L = hourKey === "laudes";
+    return { n: s.n, a: L ? c.a2 : (c.a3 || c.a2), v: L ? c.v2 : (c.v3 || c.v2), o: o };
+  }
+  function lvProper(li, hourKey) {
+    if (hourKey === "laudes" && isBvmSat(li) && LVP._bvm && LVP._bvm.laudes) {
+      return { chap: LVP._bvm.laudes.chap, hymn: LVP._bvm.laudes.hymn, vers: BVMSAT.vers };
+    }
+    if (hourKey !== "laudes" && hourKey !== "vesperae") return null;
+    var k = tKeyOf(li.firstVespers ? addDays(li.date, 1) : li.date), m = li.date.getMonth(), dd = li.date.getDate();
+    var e = null, fk = li.feastKey;
+    var vig = /^In Vigilia/.test(li.feast || "");
+    if (li.feast && fk) e = vig ? LVP[fk] : ((/_p$/.test(li.feastCommon || "") && LVP[fk + "_p"]) || LVP[fk]);
+    if (!e && li.feast && /^Pasc5-4$/.test(k)) e = LVP["Pasc5-4"];
+    if (!e && /^Pasc7-\d$/.test(k) && (li.feast || !li.firstVespers)) e = LVP["Pasc7-0"];
+    if (!e && !li.feast) {
+      // Days of Christmastide without a feast take the Lauds/Vespers of Christmas (26–31 Dec),
+      // the Circumcision (2–5 Jan) or the Epiphany (7–12 Jan).
+      if (m === 11 && dd >= 26) e = LVP["12-25"];
+      else if (m === 0 && dd >= 2 && dd <= 5) e = LVP["01-01"];
+      else if (m === 0 && dd >= 7 && dd <= 12) e = LVP["01-06"];
+    }
+    if (!e && li.feast && li.feastCommon && !vig) e = LVP["_" + li.feastCommon];
+    if (!e) return null;
+    if (hourKey === "laudes") return e.laudes || null;
+    if (!li.firstVespers) return e.vesperae || null;
+    // I Vespers: what differs from II Vespers is stored in vesp1.
+    var v2 = e.vesperae || {}, v1 = e.vesp1 || {};
+    return { chap: v1.chap || v2.chap, hymn: v1.hymn || v2.hymn, vers: v1.vers || v2.vers };
+  }
   function chapterFor(li, hourKey) {
+    var lvp = lvProper(li, hourKey);
+    if (lvp && lvp.chap) return lvp.chap;
+    if (li.tempFeast && !isTriduum(li)) li = Object.assign({}, li, { feast: null });
+    if (/^In Vigilia/.test(li.feast || "")) li = Object.assign({}, li, { feast: null, color: /^Post /.test(li.season) ? "green" : li.color });   // a vigil: of the feria   // Palm Sunday: of the season
     // A feast uses its Common's chapter (or none, if it has no mapped Common).
     if (li.feast) {
       if (li.feastCommon && COMMONS[li.feastCommon] && COMMONS[li.feastCommon].chap) return COMMONS[li.feastCommon].chap;
@@ -1127,6 +1516,15 @@
   }
   // Brief versicle after the hymn at Lauds/Vespers (temporal; feasts use the Common, to come).
   function versicleFor(li, hourKey) {
+    var v = versicleFor0(li, hourKey);
+    if (!v || !li.paschal) return v;
+    return String(v).split("<br>").map(function (x) { return /allel[uú][ij]a\.?\)?\s*$/i.test(x) ? x : x.replace(/[.,;:!?]?\s*$/, ", allelúia."); }).join("<br>");
+  }
+  function versicleFor0(li, hourKey) {
+    var lvp = lvProper(li, hourKey);
+    if (lvp && lvp.vers) return lvp.vers;
+    if (li.tempFeast && !isTriduum(li)) li = Object.assign({}, li, { feast: null });
+    if (/^In Vigilia/.test(li.feast || "")) li = Object.assign({}, li, { feast: null, color: /^Post /.test(li.season) ? "green" : li.color });   // a vigil: of the feria
     var V = TEMPORAL.versicles; if (!V || li.feast) return null;
     var isL = hourKey === "laudes";
     if (li.color === "green" || li.season === "Septuagesima") {
@@ -1147,13 +1545,18 @@
   }
   // First Vespers: under Rubrics 1960 proper to I-class feasts (and I-class Sundays) only;
   // II-class feasts have Second Vespers alone. Celebrated on the eve when it outranks the day.
-  function hasFirstVespers(t) { return !!(t.feast && t.feastRank === 1); }
+  // Vigils have no First Vespers (Rubrics 1960).
+  function hasFirstVespers(t) { return !!(t.feast && t.feastRank === 1 && !/^In Vigilia/.test(t.feast) && t.feastKey !== "11-02"); }
   function firstVespersFor(li) {
     if (!li || !li.date) return null;
     var t = liturgical(addDays(li.date, 1));
+    // Palm Sunday's First Vespers are the Sunday's (temporal path); the Triduum has none.
+    if (t.tempFeast) return null;
     if (!hasFirstVespers(t)) return null;
     var priv = li.season === "Adventus" || li.season === "Quadragesima" || li.season === "Tempus Passionis";
     var dignity = li.feast ? li.feastRank : (li.weekdayIndex === 0 ? (priv ? 1 : 2) : 4);
+    // Vespers of the Vigil of Christmas are First Vespers of the Nativity.
+    if (li.date.getMonth() === 11 && li.date.getDate() === 24) dignity = 2;
     return (t.feastRank < dignity) ? t : null;
   }
   function fvLi(li, t) {
@@ -1167,7 +1570,14 @@
   function precesApply(li, hourKey) {
     if (hourKey !== "laudes" && hourKey !== "vesperae") return false;
     if (li.feast || li.weekdayIndex === 0) return false;
-    return li.season === "Adventus" || li.season === "Quadragesima" || li.season === "Tempus Passionis";
+    // Saturday evening is already First Vespers of the Sunday.
+    if (hourKey === "vesperae" && li.weekdayIndex === 6) return false;
+    // Rubrics 1960: only on Wednesdays and Fridays of Advent, Lent and Passiontide, and on
+    // the Ember days (Advent, Lent, September; not those of Pentecost week).
+    var k = tKeyOf(li.date);
+    var ember = /^(Adv3|Quad1)-[356]$/.test(k) || emberSept(li.date);
+    var pen = li.season === "Adventus" || li.season === "Quadragesima" || li.season === "Tempus Passionis";
+    return ember || (pen && (li.weekdayIndex === 3 || li.weekdayIndex === 5));
   }
   // "Alleluia" is said all year EXCEPT Septuagesima through Holy Saturday.
   function alleluiaTag(li) {
@@ -1442,6 +1852,9 @@
   function responsoryEl(n, lines, withGloria) {
     if (!lines || !lines.length) return null;
     var hasG = lines.indexOf("&Gloria") >= 0;
+    if (DEFUNCT && lines.length > 2 && lines[lines.length - 1] === lines[lines.length - 2]) {
+      lines = lines.slice(0, -1).concat(["V. Réquiem ætérnam dona eis, Dómine: et lux perpétua lúceat eis."], lines.slice(-1));
+    }
     var out = [];
     lines.forEach(function (ln, i) {
       if (ln === "&Gloria") { out.push(GLORIA_RESP); return; }
@@ -1495,7 +1908,7 @@
       if (plan.kind === "feast9" && S0) {
         // A feast without its own first-nocturn lessons (e.g. the Circumcision) reads them
         // from the day's temporal office.
-        for (var i = 1; i <= 9; i++) seq.push({ L: S0.l[i] || tem.l[i], R: i < 9 ? ((S0.r || {})[i] || tem.r[i]) : null, noct: Math.ceil(i / 3) });
+        for (var i = 1; i <= 9; i++) seq.push({ L: S0.l[i] || tem.l[i], R: i < 9 ? ((S0.r || {})[i] || tem.r[i]) : (plan.defunct ? LIBERA_ME : null), noct: Math.ceil(i / 3) });
       } else if (plan.kind === "sunday9" || (plan.kind === "auto" && plan.nine && tem.l[9])) {
         for (var j = 1; j <= 9; j++) seq.push({ L: tem.l[j], R: (j < 9 || plan.tri) ? tem.r[j] : null, noct: Math.ceil(j / 3) });
       } else if (plan.kind === "sunday3") {
@@ -1554,10 +1967,12 @@
   function matinsPlan(li) {
     var tk = temporalLessonKeys(li.date);
     var mmdd = String(li.date.getMonth() + 1).padStart(2, "0") + "-" + String(li.date.getDate()).padStart(2, "0");
-    var sanctFeast = li.feast && li.feastKey === mmdd;
+    var sanctFeast = li.feast && li.feastKey && /^\d\d-\d\d$/.test(li.feastKey);   // (a transferred feast keeps its own key)
+    if (sanctFeast) mmdd = li.feastKey;
     var mf = MFEAST[tk.key];
     var p;
     if (/^Quad6-[456]$/.test(tk.key)) p = { kind: "sunday9", nine: true, teDeum: false, tri: true };            // Triduum (Tenebrae)
+    else if (isDefunct(li)) p = { kind: "feast9", mmdd: "11-02", nine: true, teDeum: false, tri: true, defunct: true };   // Office of the Dead
     else if (sanctFeast && (li.feastRank === 1 || li.feastRank === 2)) p = { kind: "feast9", mmdd: mmdd, nine: true, teDeum: true };
     else if (sanctFeast && li.feastRank === 3) p = { kind: "feast3", mmdd: mmdd, teDeum: true };
     else if (/^Pasc[07]-\d$/.test(tk.key)) p = { kind: "feria", teDeum: true };                    // Easter & Pentecost octaves
@@ -1613,7 +2028,7 @@
     "Spíritus Sancti grátia illúminet sensus et corda nostra."
   ];
   // Antiphon text without the intonation asterisk (for the repeat after each psalm).
-  function antPlain(a) { return String(a).replace(/\s*\*\s*/, " ").trim(); }
+  function antPlain(a) { return paschalAnt(String(a).replace(/\s*\*\s*/, " ").replace(/\s*\((Allel[uú][ij]a[^)]*)\)/g, function (m, x) { return PASCHAL_NOW ? " " + x : ""; }).trim()); }
   // Render a nocturn psalm from its spec — a whole psalm ("29") or a portion ("17(2-16b)").
   // Render a nocturn psalm from its spec — a whole psalm ("29") or a portion ("17(2-16b)").
   // opts.open / opts.close (default true) say whether the antiphon is said before / after
@@ -1670,6 +2085,7 @@
     var sm = (mp && (mp.inv || mp.noinv)) ? {} : seasonalMatins(li);
     var inv = (mp && mp.inv) || sm.inv || md.inv;
     var hymn = (mp && mp.hymn) || (mp && mp.noinv ? null : (sm.hymn || md.hymn));
+    if (plan.defunct) hymn = null;
     var psalms = (mp && mp.ps) ? mp.ps : A(md.psalms);
     var properPs = !!(mp && mp.ps);
     // Psalter Matins of the season: Advent Sunday antiphons, the nocturn versicles, and in
@@ -1682,7 +2098,7 @@
     if (!properPs) {
       if (dow === 0 && sname === "Adv" && PSM.adv0) { psalms = PSM.adv0.ps; versList = A(PSM.adv0.vers); }
       else if (sname && PSM.vers && PSM.vers[sname] && dow === 0) versList = [1, 2, 3].map(function (i) { return PSM.vers[sname][i]; });
-      if (sname === "Pasch" && !(li.feast)) oneAnt = (dow === 0 && !/^Pasc6/.test(tkey) && PSM.pasch0) ? PSM.pasch0[0] : "Allelúia, * allelúia, allelúia.";
+      if (sname === "Pasch" && (!li.feast || plan.kind === "feast3")) oneAnt = (dow === 0 && !/^Pasc6/.test(tkey) && PSM.pasch0) ? PSM.pasch0[0] : "Allelúia, * allelúia, allelúia.";
     }
     // The versicle after a single nocturn: the season's for the weekday, else the psalter's third.
     var vn = dow === 0 ? 1 : (dow > 3 ? dow - 3 : dow);
@@ -1698,8 +2114,10 @@
 
     // — Incipit —
     view.appendChild(section("Incipit", "Opening"));
-    if (plan.tri) {
-      view.appendChild(direction(T("In the Sacred Triduum Matins begins in silence with the Pater noster, Ave Maria and Credo, without Domine labia mea or Deus in adiutorium; the Gloria Patri, the blessings and the Te Deum are omitted.")));
+    if (plan.defunct) {
+      view.appendChild(direction(T("Office of the Dead: Matins begins at once with the invitatory, without Domine labia mea or Deus in adiutorium. There is no hymn; each psalm ends with Requiem aeternam instead of Gloria Patri; the lessons have no absolution or blessings, and the Te Deum is omitted.")));
+    } else if (plan.tri) {
+      view.appendChild(direction(T("In the Sacred Triduum Matins begins at once with the first antiphon, without Domine labia mea or Deus in adiutorium; the Gloria Patri, the blessings and the Te Deum are omitted.")));
     } else {
       view.appendChild(versicleBlock("V. Dómine, lábia ✠ mea apéries.<br>R. Et os meum annuntiábit laudem tuam."));
       view.appendChild(versicleBlock("V. ✠ Deus, in adiutórium meum inténde.<br>R. Dómine, ad adiuvándum me festína."));
@@ -1757,7 +2175,7 @@
 
     // — Lessons —
     view.appendChild(section("Lectiónes", nocturns ? "Three nocturns — psalms and lessons" : "Lessons"));
-    view.appendChild(direction("The Pater noster is said silently; then the absolution and, before each lesson, a blessing."));
+    view.appendChild(direction(plan.tri ? "The Pater noster is said silently; the lessons follow without absolution or blessings." : "The Pater noster is said silently; then the absolution and, before each lesson, a blessing."));
     if (!plan.nine) {
       view.appendChild(secretoBlock(PATER_SECRETO));
       view.appendChild(versicleBlock("V. Et ne nos indúcas in tentatiónem.<br>R. Sed líbera nos a malo."));
@@ -1785,6 +2203,380 @@
   }
 
   /* ---------- generic Hour (from ferial scheme, lights up as data is filled) ---------- */
+  /* ---------- temporal antiphons (Tempora, Rubrics 1960; data from Divinum Officium) ----------
+     tempora_ants.json: per Tempora day the gospel-canticle antiphons (b/m, m1 = First
+     Vespers), proper psalm antiphons (Sundays of Advent, Septuagesima, Lent, Holy Week),
+     the Lauds II scheme of the penitential days, the 17–23 Dec Lauds antiphons, the seasonal
+     Little-Hours sets and the O antiphons. */
+  var LAUDES2_CANT = { "220": ["Benedictus es", "Dan. 3, 52-57"], "221": ["Isaiæ (12)", "Is. 12, 1-6"],
+    "222": ["Ezechiæ", "Is. 38, 10-20"], "223": ["Annæ", "1 Reg. 2, 1-10"], "224": ["Moysis", "Exod. 15, 1-19"],
+    "225": ["Habacuc", "Hab. 3, 2-19"], "226": ["Moysis (Deut.)", "Deut. 32, 1-18"] };
+  var NO_GLORIA_CANT = { "Trium Puerorum": 1, "Benedictus es": 1 };
+  // Proper Lauds/Vespers psalm antiphons apply on these temporal days (the other Tempora
+  // files that carry [Ant Laudes] are feasts, which have their own festal psalmody).
+  var PROPER_LAUDES = /^(Adv\d-0|Quadp\d-0|Quad\d-0|Quad6-[1-6])$/;
+  function tKeyOf(d) { return temporalLessonKeys(d).key; }
+  function tDay(d) { return (TANT.days || {})[tKeyOf(d)] || null; }
+  function isO(d) { return d.getMonth() === 11 && d.getDate() > 16 && d.getDate() < 24; }
+  function emberSept(d) { return /^093-[356]$/.test(String(doMonthday(d) || "")); }
+  // Lauds II (1960): Advent ferias, Septuagesima to Holy Saturday, Ember days outside Eastertide.
+  function isTemporalDay(li) { return !li.feast || !!li.tempFeast; }
+  function laudesScheme(li) {
+    if (!isTemporalDay(li)) return 1;
+    var k = tKeyOf(li.date);
+    return ((/^Adv/.test(k) && li.weekdayIndex !== 0) || /^Quad/.test(k) || emberSept(li.date)) ? 2 : 1;
+  }
+  function properLaudes(li) {
+    if (!isTemporalDay(li)) return null;
+    var k = tKeyOf(li.date), e = (TANT.days || {})[k];
+    return (e && e.laudes && PROPER_LAUDES.test(k)) ? e : null;
+  }
+  function psEntry(p, a) {
+    p = String(p || "");
+    var m = p.match(/^(\d+)/), n = m ? +m[1] : 0;
+    if (LAUDES2_CANT[n]) return { cant: LAUDES2_CANT[n][0], ref: LAUDES2_CANT[n][1], a: a };
+    return { n: n, a: a };
+  }
+  // The day's Lauds psalmody as [{n | cant, ref, a}] — scheme I/II plus proper antiphons.
+  function laudesPsalmody(li, fer) {
+    var pe = properLaudes(li), list;
+    if (laudesScheme(li) === 2 && TANT.laudes2 && TANT.laudes2[li.weekdayIndex]) {
+      list = A(TANT.laudes2[li.weekdayIndex]).map(function (x) { return psEntry(x.p, x.a); });
+    } else {
+      list = A(fer).map(function (x) { var o = {}; for (var k in x) o[k] = x[k]; return o; });
+    }
+    if (pe) {
+      list.forEach(function (x, i) { if (pe.laudes[i]) x.a = pe.laudes[i]; });
+      A(pe.lp).forEach(function (p, i) { if (p && list[i]) { var a = list[i].a, ne = psEntry(p, a); list[i] = ne; } });
+    } else if (isO(li.date) && li.weekdayIndex > 0 && isTemporalDay(li) && TANT.laudes3 && TANT.laudes3[li.weekdayIndex]) {
+      var l3 = TANT.laudes3[li.weekdayIndex];
+      list.forEach(function (x, i) { if (l3[i]) x.a = l3[i]; });
+    }
+    return list;
+  }
+  // Saturday evening is First Vespers of the Sunday (Rubrics 1960), unless a feast intervenes.
+  function sundayFirstVespers(li) {
+    if (li.weekdayIndex !== 6 || li.feast || li.firstVespers) return null;
+    var tm = addDays(li.date, 1), lt = liturgical(tm);
+    if (lt.feast && !lt.tempFeast) return null;
+    var k = tKeyOf(tm), e = (TANT.days || {})[k] || null, md = temporalLessonKeys(tm).md;
+    var em = md ? (TANT.days || {})[md] : null;
+    return { li: lt, key: k, e: e, m1: (em && em.m1) || (e && e.m1) || null };
+  }
+  // Proper psalm antiphons at Vespers (five), or null for the psalter's own.
+  function vesperAnts(li) {
+    if (li.feast) return null;
+    if (li.weekdayIndex === 0) {
+      var k = tKeyOf(li.date), e = (TANT.days || {})[k];
+      if (e && PROPER_LAUDES.test(k)) return e.vesp3 || e.vesp || null;
+      return null;
+    }
+    var sv = sundayFirstVespers(li);
+    return (sv && sv.e && PROPER_LAUDES.test(sv.key) && sv.e.vesp) ? sv.e.vesp : null;
+  }
+  // Easter Sunday and its octave, the Ascension, Pentecost and its octave: the Sunday psalms
+  // under the day's own antiphons (the octave days take the Sunday's). Vespers' fifth psalm
+  // is 116 for the Ascension and First Vespers of Pentecost, else 113.
+  function temporalFestal(li, hourKey) {
+    var k = tKeyOf(li.firstVespers ? addDays(li.date, 1) : li.date), base = null;
+    if (/^Pasc0-\d$/.test(k) && !li.firstVespers) base = "Pasc0-0";
+    else if (k === "Pasc5-4") base = k;
+    else if (/^Pasc7-\d$/.test(k) && (!li.firstVespers || k === "Pasc7-0")) base = "Pasc7-0";
+    var e = base ? (TANT.days || {})[base] : null;
+    if (!e) return null;
+    var v5 = (base === "Pasc5-4" || li.firstVespers) ? 116 : 113;
+    return { lAnts: e.laudes, lPs: [92, 99, 62, "cant", 148],
+             vAnts: li.firstVespers ? e.vesp : (e.vesp3 || e.vesp), vPs: [109, 110, 111, 112, v5] };
+  }
+  // Temporal gospel-canticle antiphon (Benedictus at Lauds / Magnificat at Vespers), or null.
+  function temporalGospelAnt(li, gospel) {
+    var greatTemporal = /^(Easter Sunday|Ascension|Pentecost)$/.test(li.feastEn || "");
+    if ((!isTemporalDay(li) && !greatTemporal) || li.firstVespers) return null;
+    var dd = li.date.getDate(), O = TANT.oant || {};
+    if (isO(li.date)) {
+      if (gospel === "Magnificat" && O[dd]) return O[dd];
+      if (gospel === "Benedictus" && (dd === 21 || dd === 23) && O[dd + "L"]) return O[dd + "L"];
+    }
+    if (gospel === "Magnificat") { var sv = sundayFirstVespers(li); if (sv && sv.m1) return sv.m1; }
+    var f = gospel === "Benedictus" ? "b" : "m", md = temporalLessonKeys(li.date).md;
+    var em = md ? (TANT.days || {})[md] : null;      // e.g. the September Ember days (093-3)
+    if (em && em[f] && !li.isSunday) return em[f];
+    var e = tDay(li.date);
+    if (e && e[f]) return e[f];
+    // Ferias of Advent, Lent and Eastertide without their own: the Sunday's.
+    if (!li.isSunday && /^(Adv|Quad\d|Pasc)/.test(tKeyOf(li.date))) {
+      var sk = tKeyOf(li.date).replace(/-\d$/, "-0"), se = (TANT.days || {})[sk];
+      if (se && se[f]) return se[f];
+    }
+    return null;
+  }
+  // Little Hours antiphon: the Sunday's Lauds antiphons ("Antiphonas horas"), else the
+  // seasonal set (Advent week / 17–23 Dec / Lent / Passiontide / Eastertide), else null.
+  var LH_IDX = { prima: 0, tertia: 1, sexta: 2, nona: 4 };
+  // Septuagesima to Holy Saturday the Alleluia is not said: drop it from psalter antiphons
+  // that carry it ("Allelúia, deduc me, Dómine … allelúia, allelúia" → "Deduc me, Dómine …").
+  // Saturday Vespers before Septuagesima still has it (as in Divinum Officium).
+  function noAlleluiaTime(li, hourKey) {
+    var w = doWeek(li.date);
+    if (!/^(Quadp|Quad\d)/.test(w)) return false;
+    if (/^Quad6/.test(w) && li.weekdayIndex === 6 && hourKey === "vesperae") return false;
+    return true;
+  }
+  function dropAlleluia(t) {
+    if (!t || !/allel[uú][ij]a/i.test(t)) return t;
+    var x = String(t).replace(/[,.;:]?\s*allel[uú][ij]a[,.;:!]?/gi, " ").replace(/\s+([,.;:])/g, "$1")
+      .replace(/^[\s,.;:]+/, "").replace(/[\s,;:]+$/, "").replace(/\s+/g, " ").trim();
+    if (!x) return t;
+    x = x.charAt(0).toUpperCase() + x.slice(1);
+    return /[.!?]$/.test(x) ? x : x + ".";
+  }
+  function littleHourAnt(li, hourKey) {
+    if (!isTemporalDay(li) || !(hourKey in LH_IDX)) return null;
+    var i = LH_IDX[hourKey], k = tKeyOf(li.date), e = (TANT.days || {})[k], M = TANT.minor || {};
+    if (e && e.ah && e.laudes && PROPER_LAUDES.test(k)) return e.laudes[i] || null;
+    var w = doWeek(li.date), set = null;
+    if (/^Adv\d/.test(w)) set = (isO(li.date) && li.weekdayIndex > 0) ? M["Adv4" + (li.weekdayIndex + 1)] : M[w];
+    else if (/^Quad[56]/.test(w)) set = M.Quad5;
+    else if (/^Quad\d/.test(w)) set = M.Quad;
+    else if (/^Pasc[0-7]/.test(w)) set = M.Pasch;
+    return (set && set[i]) || null;
+  }
+  // Easter Sunday and its octave: no hymn; "Hæc dies" stands in place of the chapter at every
+  // Hour but Compline, and the Little Hours have no antiphon (DO Pasc0-0 [Rule]).
+  function easterOct(li) { return /^Pasc0-\d$/.test(tKeyOf(li.date)); }
+  var HAEC_DIES = "Hæc dies, quam fecit Dóminus: exsultémus, et lætémur in ea.";
+  // I- and II-class feasts (not vigils), and the days within the octaves of Christmas and
+  // Pentecost: the Little Hours take the Sunday psalms (Prime with Ps 53 for 117) under the
+  // Lauds antiphons 1, 2, 3 and 5. Returns the Lauds antiphons, or null for the ferial scheme.
+  function festalMinorAnts(li) {
+    var oct = /^Pasc7-\d$/.test(tKeyOf(li.date)) || (!li.feast && li.date.getMonth() === 11 && li.date.getDate() >= 29);
+    if (!oct && !(li.feast && li.feastRank <= 2 && !/^In Vigilia/.test(li.feast))) return null;
+    if (li.date.getMonth() === 11 && li.date.getDate() >= 29 && !li.feast) return (FESTAL["12-25"] || {}).lAnts || null;
+    var o = (li.feastKey && FESTAL[li.feastKey]) || null;
+    if (o && o.lAnts) return o.lAnts;
+    var t = temporalFestal(li, "laudes");
+    if (t && t.lAnts) return t.lAnts;
+    o = (li.feastCommon && FESTAL[li.feastCommon]) || null;
+    return (o && o.lAnts) || null;
+  }
+
+  // Terce/Sext/None of a feast (or the Ascension, Pentecost and its octave, the Christmas
+  // octave): {chap:{ref,text}, resp, vers} from minor_propers.json, else null.
+  function brGloria(resp, li) {
+    if (!resp || /Glória Patri/.test(resp) || li.season === "Tempus Passionis") return resp;
+    var parts = String(resp).split("<br>");
+    if (parts.length < 4) return resp;
+    parts.splice(parts.length - 1, 0, GLORIA_RESP);
+    return parts.join("<br>");
+  }
+  function feastMinor(li, hourKey) {
+    if (!/^(tertia|sexta|nona)$/.test(hourKey)) return null;
+    var k = tKeyOf(li.date), e = null;
+    if (/^Pasc7-\d$/.test(k)) e = MINORP["Pasc7-0"];
+    else if (k === "Pasc5-4") e = MINORP["Pasc5-4"];
+    else if (!li.feast && li.date.getMonth() === 11 && li.date.getDate() >= 29) e = MINORP["12-25"];
+    else if (li.feast && !/^In Vigilia/.test(li.feast)) e = /_p$/.test(li.feastCommon || "")
+      ? ((li.feastKey && MINORP[li.feastKey + "_p"]) || MINORP["_" + li.feastCommon] || (li.feastKey && MINORP[li.feastKey]) || null)
+      : ((li.feastKey && MINORP[li.feastKey]) || (li.feastCommon && MINORP["_" + li.feastCommon]) || null);
+    else if (isBvmSat(li)) e = MINORP._bvm || null;
+    // Sundays after Epiphany and Pentecost, and of Septuagesima: the Sunday set.
+    else if (!li.feast && li.weekdayIndex === 0 && (li.color === "green" || li.season === "Septuagesima")) e = MINORP._dominica;
+    var r = (e && e[hourKey]) || null;
+    // A feast whose Little Hours are simply its Common's (e.g. SS. Soter and Caius, Common of
+    // Martyrs) takes that Common's Paschal set in Eastertide.
+    if (r && li.paschal && li.feast) {
+      ["apostles", "martyr", "martyrs"].some(function (c) {
+        var a = MINORP["_" + c], b = MINORP["_" + c + "_p"];
+        if (a && b && a[hourKey] && b[hourKey] && JSON.stringify(a[hourKey].resp) === JSON.stringify(r.resp)) { r = b[hourKey]; return true; }
+        return false;
+      });
+    }
+    // Eastertide: the brief responsory takes its Paschal form (Allelúia, allelúia) and the
+    // versicle an Alleluia, unless the proper text already has them.
+    return (r && li.paschal) ? paschalizeMinor(r) : r;
+  }
+
+  // ---- The Sacred Triduum (Holy Thursday – Holy Saturday), Hours other than Matins ----
+  // Rubrics 1955/1960: every Hour begins absolutely (no Pater/Ave, no Deus in adiutorium);
+  // no hymn, chapter, responsory or (except a versicle at Lauds/Vespers) versicle; the psalms
+  // end without Gloria Patri; the Little Hours and Compline have no antiphons. Each Hour
+  // closes, kneeling, with "Christus factus est", the Pater noster in silence, and the
+  // collect, whose conclusion is said silently. (Psalm 50 is no longer added.)
+  function isTriduum(li) { return /^Quad6-[456]$/.test(tKeyOf(li.date)); }
+  var TRIDUUM = {
+    christus: [
+      "Christus factus est pro nobis obédiens usque ad mortem.",
+      "Christus factus est pro nobis obédiens usque ad mortem, mortem autem crucis.",
+      "Christus factus est pro nobis obédiens usque ad mortem, mortem autem crucis: propter quod et Deus exaltávit illum, et dedit illi nomen, quod est super omne nomen."
+    ],
+    respice: "Réspice, quǽsumus, Dómine, super hanc famíliam tuam, pro qua Dóminus noster Iesus Christus non dubitávit mánibus tradi nocéntium, et crucis subíre torméntum:",
+    respiceEnd: "Qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+    concede: "Concéde, quǽsumus, omnípotens Deus: ut, qui Fílii tui resurrectiónem devóta exspectatióne prævenímus; eiúsdem resurrectiónis glóriam consequámur.",
+    concedeEnd: "Per eúndem Dóminum nostrum Iesum Christum Fílium tuum, qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+    visita: "Vísita, quǽsumus, Dómine, habitatiónem istam, et omnes insídias inimíci ab ea longe repélle: Angeli tui sancti hábitent in ea, qui nos in pace custódiant; et benedíctio tua sit super nos semper.",
+    visitaEnd: "Per Dóminum nostrum Iesum Christum Fílium tuum, qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. Amen.",
+    // Versicle before the Benedictus (Lauds) / Magnificat (Good Friday's Vespers).
+    vers: {
+      "Quad6-4": { laudes: "V. Homo pacis meæ, in quo sperávi.<br>R. Qui edébat panes meos, ampliávit advérsum me supplantatiónem." },
+      "Quad6-5": { laudes: "V. Collocávit me in obscúris.<br>R. Sicut mórtuos sǽculi.", vesperae: "V. Collocávit me in obscúris.<br>R. Sicut mórtuos sǽculi." },
+      "Quad6-6": { laudes: "V. Caro mea requiéscet in spe.<br>R. Et non dabis Sanctum tuum vidére corruptiónem." }
+    }
+  };
+  var PATER_TXT = "Pater noster, qui es in cælis, sanctificétur nomen tuum: advéniat regnum tuum: fiat volúntas tua, sicut in cælo, et in terra. Panem nostrum cotidiánum da nobis hódie: et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris: et ne nos indúcas in tentatiónem: sed líbera nos a malo. Amen.";
+  function buildTriduumHour(hourKey, li) {
+    var meta = HOURS[hourKey], k = tKeyOf(li.date), day = (TANT.days || {})[k] || {};
+    var di = Math.max(0, Math.min(2, li.weekdayIndex - 4));   // Thu 0, Fri 1, Sat 2
+    var view = el("div", "office-hour");
+    view.appendChild(el("h2", "office-hour__title", meta.lat + " <span class='muted'>· " + T(meta.en) + "</span>"));
+    view.appendChild(direction(T("The Sacred Triduum: the Hour begins at once with the psalms, and the psalms end without Gloria Patri.")));
+    var c = ORD.compline || {};
+    if (hourKey === "completorium") {
+      if (di === 2) view.appendChild(direction(T("Compline is said only by those who do not attend the Easter Vigil.")));
+      view.appendChild(section("Confíteor", "Confession"));
+      if (c.examen) {
+        var exRest = c.examen.split("<br>").slice(1).join("<br>");
+        if (exRest) view.appendChild(block(null, rubricate(exRest)));
+      }
+    }
+    view.appendChild(section("Psalmódia", hourKey === "laudes" || hourKey === "vesperae" ? "Psalms — proper" : "Psalms — of Sunday, without antiphon"));
+    var sec = el("div", "off-psalms");
+    if (hourKey === "laudes" || hourKey === "vesperae") {
+      var list;
+      if (hourKey === "laudes") list = laudesPsalmody(li, A((FERIAL.laudes || {})[li.weekdayKey]));
+      else list = [115, 119, 139, 140, 141].map(function (n, i) { return { n: n, a: (day.vesp || [])[i] }; });
+      list.forEach(function (e) {
+        var em = modeOf(e.a), ed = diffOf(e.a);
+        if (e.a) sec.appendChild(antLine(e.a));
+        if (e.cant) sec.appendChild(renderCanticle(e.cant, e.ref, CANT[e.cant], true, em, ed));
+        else sec.appendChild(renderPsalm(e.d ? e.n + "(" + e.d + ")" : e.n, null, false, em, ed));
+        if (e.a) sec.appendChild(antLine(e.a));
+      });
+    } else {
+      var ps = hourKey === "completorium" ? [4, 90, 133] : A((SCHEME[hourKey] || {}).sun);
+      if (hourKey === "prima") ps = ps.map(function (n) { return String(n) === "117" ? "53" : n; });
+      ps.forEach(function (n) { sec.appendChild(renderPsalm(n, null, false)); });
+    }
+    view.appendChild(sec);
+    if (hourKey === "completorium" && c.nunc_dimittis) {
+      var ndv = A(c.nunc_dimittis);
+      if (ndv.length && /^Gloria Patri/i.test(String(ndv[ndv.length - 1]))) ndv = ndv.slice(0, -1);
+      view.appendChild(section("Canticum Simeónis", "Nunc dimittis — Luc. 2"));
+      view.appendChild(renderCanticle("Simeónis", "Luc. 2, 29-32", ndv, true));
+    }
+    var gospel = hourKey === "laudes" ? "Benedictus" : hourKey === "vesperae" ? "Magnificat" : null;
+    if (gospel) {
+      var vv = (TRIDUUM.vers[k] || {})[hourKey];
+      if (vv) view.appendChild(versicleBlock(vv));
+      var gAnt = day[gospel === "Benedictus" ? "b" : "m"];
+      view.appendChild(section(gospel === "Benedictus" ? "Canticum Zacharíæ" : "Canticum B. Maríæ Vírginis",
+        gospel === "Benedictus" ? "Benedictus — Luc. 1" : "Magnificat — Luc. 1"));
+      if (gAnt) view.appendChild(antLine(gAnt));
+      view.appendChild(renderCanticle(gospel, gospel === "Benedictus" ? "Luc. 1, 68-79" : "Luc. 1, 46-55", A(CANT[gospel]).filter(function (v) { return !/^(Gloria Patri|Sicut erat)/i.test(String(v)); }), true, modeOf(gAnt), diffOf(gAnt)));
+      if (gAnt) view.appendChild(antLine(gAnt));
+    }
+    view.appendChild(section("Oratio", "Conclusion — kneeling"));
+    view.appendChild(direction(T("All kneel.")));
+    if (!(hourKey === "completorium" && di === 2)) view.appendChild(versicleBlock("V. " + TRIDUUM.christus[di]));
+    view.appendChild(secretoBlock(PATER_TXT));
+    var col = hourKey === "completorium" ? [TRIDUUM.visita, TRIDUUM.visitaEnd]
+      : di === 2 ? [TRIDUUM.concede, TRIDUUM.concedeEnd] : [TRIDUUM.respice, TRIDUUM.respiceEnd];
+    view.appendChild(direction(T("The collect is said without Oremus; its conclusion is said in silence.")));
+    view.appendChild(block(null, rubricate(col[0])));
+    view.appendChild(secretoBlock(col[1]));
+    view.appendChild(direction(T("The Hour ends in silence: no Benedicamus Domino, no antiphon of Our Lady.")));
+    return view;
+  }
+
+  /* ---------- Office of the Dead (All Souls, 2 Nov; Rubrics 1960; from DO Sancti/11-02 + Commune C9) ---------- */
+  var LIBERA_ME = ["R. Líbera me, Dómine, de morte ætérna in die illa treménda:", "* Quando cæli movéndi sunt et terra: * Dum véneris iudicáre sǽculum per ignem.",
+    "V. Tremens factus sum ego, et tímeo, dum discússio vénerit, atque ventúra ira.",
+    "R. Quando cæli movéndi sunt et terra.", "V. Dies illa, dies iræ, calamitátis et misériæ, dies magna et amára valde.",
+    "R. Dum véneris iudicáre sǽculum per ignem.", "V. Réquiem ætérnam dona eis, Dómine: et lux perpétua lúceat eis.",
+    "R. Líbera me, Dómine, de morte ætérna in die illa treménda: quando cæli movéndi sunt et terra: dum véneris iudicáre sǽculum per ignem."];
+  var DEF = {
+    laudes: [["Exsultábunt Dómino * ossa humiliáta.", 50], ["Exáudi, Dómine, * oratiónem meam: ad te omnis caro véniet.", 64],
+      ["Me suscépit * déxtera tua, Dómine.", 62], ["A porta ínferi * érue, Dómine, ánimam meam.", "222"], ["Omnis spíritus * laudet Dóminum.", 150]],
+    vesperae: [["Placébo Dómino * in regióne vivórum.", 114], ["Heu mihi, Dómine, * quia incolátus meus prolongátus est.", 119],
+      ["Dóminus custódit te ab omni malo: * custódiat ánimam tuam Dóminus.", 120], ["Si iniquitátes * observáveris, Dómine: Dómine, quis sustinébit?", 129],
+      ["Ópera * mánuum tuárum, Dómine, ne despícias.", 137]],
+    prima: [87, 27, 31], tertia: ["37(1-11)", "37(12-23)", 55], sexta: [69, 84, 85],
+    nona: ["101(1-13)", "101(14-23)", "101(24-29)"], completorium: [122, 141, 142],
+    vers: "V. Audívi vocem de cælo dicéntem mihi.<br>R. Beáti mórtui qui in Dómino moriúntur.",
+    bened: "Ego sum * resurréctio et vita: qui credit in me, étiam si mórtuus fúerit, vivet; et omnis qui vivit et credit in me, non moriétur in ætérnum.",
+    magn: "Omne * quod dat mihi Pater, ad me véniet: et eum qui venit ad me, non eíciam foras.",
+    fidelium: "Fidélium, Deus, ómnium Cónditor et Redémptor, animábus famulórum famularúmque tuárum remissiónem cunctórum tríbue peccatórum: ut indulgéntiam, quam semper optavérunt, piis supplicatiónibus consequántur: Qui vivis et regnas cum Deo Patre, in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. <span class='rub-vr'>℟</span>. Amen.",
+    supplices: "Súpplices, Dómine, pro animábus ómnium famulórum famularúmque tuárum preces effúndimus: ut, quidquid conversatióne contraxérunt humána, clemens indúlgeas, et pœnis eórum finem benígnus impónas. Per Dóminum nostrum Iesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. <span class='rub-vr'>℟</span>. Amen.",
+    veniae: "Deus, véniæ largítor et humánæ salútis amátor: quǽsumus cleméntiam tuam; ut ánimas ómnium fidélium qui ex hoc sǽculo transiérunt, beáta María semper Vírgine intercedénte cum ómnibus Sanctis tuis, ad perpétuæ beatitúdinis consórtium perveníre concédas. Per Christum Dóminum nostrum. <span class='rub-vr'>℟</span>. Amen.",
+    propitiare: "Propitiáre, quǽsumus, Dómine, animábus ómnium famulórum famularúmque tuárum, pro quibus maiestátem tuam supplíciter exorámus: ut, per hæc piæ deprecatiónis offícia, perveníre mereántur ad réquiem sempitérnam. Per Dóminum nostrum Iesum Christum, Fílium tuum: qui tecum vivit et regnat in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. <span class='rub-vr'>℟</span>. Amen."
+  };
+  function buildDefunctHour(hourKey, li) {
+    var meta = HOURS[hourKey];
+    var view = el("div", "office-hour");
+    view.appendChild(el("h2", "office-hour__title", meta.lat + " <span class='muted'>· " + T(meta.en) + "</span>"));
+    view.appendChild(direction(T("Office of the Dead: the Hour begins at once with the psalms, without Deus in adiutorium or hymn; each psalm ends with Requiem aeternam instead of Gloria Patri.")));
+    var c = ORD.compline || {};
+    if (hourKey === "completorium") {
+      view.appendChild(section("Confíteor", "Confession"));
+      view.appendChild(direction(T("Compline begins at once with the Confiteor; there is no blessing, short lesson or examination.")));
+      if (c.examen) {
+        var exRest = c.examen.split("<br>").slice(1).join("<br>");
+        if (exRest) view.appendChild(block(null, rubricate(exRest)));
+      }
+    }
+    var major = hourKey === "laudes" || hourKey === "vesperae";
+    view.appendChild(section("Psalmódia", major ? "Psalms — of the Office of the Dead" : "Psalms — of the Office of the Dead, without antiphon"));
+    var sec = el("div", "off-psalms");
+    if (major) {
+      DEF[hourKey].forEach(function (e) {
+        var a = e[0], n = e[1], am = modeOf(a), ad = diffOf(a);
+        sec.appendChild(antLine(a));
+        if (LAUDES2_CANT[String(n)] && String(n) === "222") sec.appendChild(renderCanticle(LAUDES2_CANT["222"][0], LAUDES2_CANT["222"][1], CANT[LAUDES2_CANT["222"][0]], false, am, ad));
+        else sec.appendChild(renderPsalm(n, null, true, am, ad));
+        sec.appendChild(antLine(a));
+      });
+    } else {
+      DEF[hourKey].forEach(function (n) { sec.appendChild(renderPsalm(n, null, true)); });
+    }
+    view.appendChild(sec);
+    if (hourKey === "completorium" && c.nunc_dimittis) {
+      var ndv = A(c.nunc_dimittis).filter(function (v) { return !/^(Gl[oó]ria Patri|Sicut erat)/i.test(String(v)); });
+      view.appendChild(section("Canticum Simeónis", "Nunc dimittis — Luc. 2"));
+      view.appendChild(renderCanticle("Simeónis", "Luc. 2, 29-32", ndv, false));
+    }
+    if (major) {
+      var gospel = hourKey === "laudes" ? "Benedictus" : "Magnificat", gAnt = hourKey === "laudes" ? DEF.bened : DEF.magn;
+      view.appendChild(versicleBlock(DEF.vers));
+      view.appendChild(section(gospel === "Benedictus" ? "Canticum Zacharíæ" : "Canticum B. Maríæ Vírginis",
+        gospel === "Benedictus" ? "Benedictus — Luc. 1" : "Magnificat — Luc. 1"));
+      view.appendChild(antLine(gAnt));
+      view.appendChild(renderCanticle(gospel, gospel === "Benedictus" ? "Luc. 1, 68-79" : "Luc. 1, 46-55",
+        A(CANT[gospel]).filter(function (v) { return !/^(Gl[oó]ria Patri|Sicut erat)/i.test(String(v)); }), false, modeOf(gAnt), diffOf(gAnt)));
+      view.appendChild(antLine(gAnt));
+    }
+    view.appendChild(section("Preces", "Prayers for the dead"));
+    view.appendChild(secretoBlock(PATER_SECRETO));
+    view.appendChild(versicleBlock("V. Et ne nos indúcas in tentatiónem.<br>R. Sed líbera nos a malo."));
+    view.appendChild(versicleBlock("V. A porta ínferi.<br>R. Erue, Dómine, ánimas eórum.<br>V. Requiéscant in pace.<br>R. Amen.<br>" +
+      "V. Dómine, exáudi oratiónem meam.<br>R. Et clamor meus ad te véniat." +
+      (ROLE === "priest" ? "<br>V. Dóminus vobíscum.<br>R. Et cum spíritu tuo." : "")));
+    view.appendChild(section("Oratio", "Collect"));
+    var orem = "<span class='rub-vr'>℣</span>. Orémus.<br>";
+    if (hourKey === "prima") {
+      view.appendChild(block(null, rubricate(orem + DEF.supplices)));
+      view.appendChild(direction(T("Where the Martyrology is read, it follows here.")));
+      view.appendChild(versicleBlock("V. In memória ætérna erunt iusti.<br>R. Ab auditióne mala non timébunt."));
+      view.appendChild(block(null, rubricate(orem + DEF.veniae)));
+    } else if (hourKey === "completorium") {
+      view.appendChild(block(null, rubricate(orem + DEF.propitiare)));
+    } else {
+      view.appendChild(block(null, rubricate(orem + DEF.fidelium)));
+    }
+    view.appendChild(section("Conclusio", "Conclusion"));
+    view.appendChild(versicleBlock("V. Réquiem ætérnam dona eis, Dómine.<br>R. Et lux perpétua lúceat eis.<br>V. Requiéscant in pace.<br>R. Amen."));
+    view.appendChild(direction(T(hourKey === "completorium" ? "Compline ends here: no blessing and no antiphon of Our Lady." : "The Hour ends here: no Benedicamus Domino and no Fidelium animæ.")));
+    return view;
+  }
+
   function buildGenericHour(hourKey, li) {
     // First Vespers of a feast falls on the preceding evening — swap in the feast's office.
     if (hourKey === "vesperae") { var _fv = firstVespersFor(li); if (_fv) li = fvLi(li, _fv); }
@@ -1804,18 +2596,35 @@
         "V. ✠ Deus, in adiutórium meum inténde.<br>R. Dómine, ad adiuvándum me festína."));
       view.appendChild(gloriaBlock(li));
       var hy = (ORD.hours || {})[hourKey];
-      if (hy && hy.hymn) {
+      if (hy && hy.hymn && !easterOct(li)) {
         view.appendChild(section("Hymnus", "Hymn — " + hy.hymnName));
         view.appendChild(hymnBlock(hy.hymn));
       }
       // On a feast, use the festal psalm scheme + the Common's psalm antiphons.
       // Festal psalmody: keyed by the feast's Common, or by the feast key itself for the
       // movable feasts of the Lord (Trinity, Corpus Christi, Sacred Heart, Christ the King).
-      var fp = (li.feast && (hourKey === "laudes" || hourKey === "vesperae")) ? (FESTAL[li.feastCommon] || FESTAL[li.feastKey]) : null;
-      var fpAnts = fp ? (hourKey === "laudes" ? fp.lAnts : fp.vAnts) : null;
-      var fpPs = fp ? (hourKey === "laudes" ? fp.lPs : fp.vPs) : null;
+      // The feast's own antiphons (by MM-DD) win over its Common's; Second Vespers take the
+      // feast's [Ant Vespera 3] where it has one.
+      // 29–31 Dec are days within the Christmas octave: Lauds and Vespers as on Christmas Day.
+      var octXmas = !li.feast && li.date.getMonth() === 11 && li.date.getDate() >= 29;
+      var fpP = ((li.feast || octXmas) && (hourKey === "laudes" || hourKey === "vesperae")) ? (FESTAL[octXmas ? "12-25" : li.feastKey] || null) : null;
+      if (!fpP && (hourKey === "laudes" || hourKey === "vesperae")) fpP = temporalFestal(li, hourKey);
+      var fpC = (li.feast && (hourKey === "laudes" || hourKey === "vesperae")) ? (FESTAL[li.feastCommon] || null) : null;
+      var fp = fpP || fpC;
+      var fpAnts = null, fpPs = null;
+      if (fp) {
+        var pick = function (o) {
+          if (!o) return null;
+          if (hourKey === "laudes") return o.lAnts ? [o.lAnts, o.lPs] : null;
+          if (!li.firstVespers && o.v3Ants) return [o.v3Ants, o.v3Ps];
+          return o.vAnts ? [o.vAnts, o.vPs] : null;
+        };
+        var gotP = pick(fpP), got = gotP || pick(fpC);
+        if (got) { fpAnts = got[0]; fpPs = got[1]; }
+        var pickedP = gotP ? gotP[0] : null;
+      }
       var useFestal = fpAnts && fpAnts.length && fpPs && fpPs.length;
-      view.appendChild(section("Psalmódia", useFestal ? ("Psalms — festal, " + (li.feastCommon ? "of the Common" : "proper")) : "Psalms — 1960 ferial cycle, " + li.weekdayLat));
+      view.appendChild(section("Psalmódia", useFestal ? ("Psalms — festal, " + (fpP && fpAnts === pickedP ? "proper" : (li.feastCommon ? "of the Common" : "proper"))) : "Psalms — 1960 ferial cycle, " + li.weekdayLat));
       var sec = el("div", "off-psalms");
       var fer = A((FERIAL[hourKey] || {})[li.weekdayKey]);
       if (useFestal) {
@@ -1829,14 +2638,22 @@
       } else if (fer.length) {
         // Ferial Lauds/Vespers: each psalm has its own proper antiphon (validated vs DO).
         var seen = {};
+        if (hourKey === "laudes") fer = laudesPsalmody(li, fer);
+        else if (hourKey === "vesperae") {
+          var va = vesperAnts(li);
+          if (va) fer = fer.map(function (x, i) { var o = {}; for (var k in x) o[k] = x[k]; if (va[i]) o.a = va[i]; return o; });
+        }
+        if (noAlleluiaTime(li, hourKey)) fer = fer.map(function (x) { var o = {}; for (var k in x) o[k] = x[k]; o.a = dropAlleluia(o.a); return o; });
         fer.forEach(function (e) {
           var em = modeOf(e.a), ed = diffOf(e.a);
-          sec.appendChild(antLine(e.a));
+          if (e.a) sec.appendChild(antLine(e.a));
           if (e.cant) {
-            sec.appendChild(renderCanticle(e.cant, e.ref, CANT[e.cant], e.cant === "Trium Puerorum", em, ed));
-          } else if (seen[e.n]) {
-            sec.appendChild(el("p", "off-psalm__title", "Psalmus " + e.n + (e.d ? " · vv. " + e.d : "") +
-              ' <a class="off-psalm__link" href="' + (window.PSALTER_BASE || "/psalmi/") + e.n + '/">full &rsaquo;</a>'));
+            sec.appendChild(renderCanticle(e.cant, e.ref, CANT[e.cant], !!NO_GLORIA_CANT[e.cant], em, ed));
+          } else if (e.d) {
+            // A divided psalm (Ps 135, 138, 143, 144): each division is prayed as its own
+            // portion under its own antiphon, with its own Gloria. (Previously the first
+            // division rendered the whole psalm and the later ones only a bare title.)
+            sec.appendChild(renderPsalm(e.n + "(" + e.d + ")", null, true, em, ed));
           } else {
             sec.appendChild(renderPsalm(e.n, null, true, em, ed));
             seen[e.n] = true;
@@ -1844,7 +2661,22 @@
         });
       } else {
         // Little Hours: a single ferial antiphon over the Hour's psalms.
-        var lAnt = (LITTLE[hourKey] || {})[li.weekdayKey];
+        var lAnt = littleHourAnt(li, hourKey) || (LITTLE[hourKey] || {})[li.weekdayKey] ||
+          (hourKey === "prima" && TANT.prima ? TANT.prima[li.weekdayKey] : null);
+        var fma = festalMinorAnts(li);
+        if (easterOct(li)) {
+          // Easter week: the Sunday psalms, without antiphon.
+          lAnt = null;
+          psalms = A((SCHEME[hourKey] || {}).sun);
+          if (hourKey === "prima") psalms = psalms.map(function (n) { return String(n) === "117" ? "53" : n; });
+        } else if (fma && fma[LH_IDX[hourKey]]) {
+          lAnt = fma[LH_IDX[hourKey]];
+          psalms = A((SCHEME[hourKey] || {}).sun);
+          if (hourKey === "prima") psalms = psalms.map(function (n) { return String(n) === "117" ? "53" : n; });
+        }
+        if (noAlleluiaTime(li, hourKey)) lAnt = dropAlleluia(lAnt);
+        // Sunday Prime on a Lauds-II Sunday (Septuagesima to Lent): Ps 117, now at Lauds, gives way to Ps 53.
+        if (hourKey === "prima" && li.weekdayIndex === 0 && laudesScheme(li) === 2) psalms = psalms.map(function (n) { return String(n) === "117" ? "53" : n; });
         var lm = modeOf(lAnt), ld = diffOf(lAnt);
         if (lAnt) sec.appendChild(antLine(lAnt));
         // Pass the raw spec: the Little Hours pray portions ("118(1-16)"), which renderPsalm parses.
@@ -1861,19 +2693,30 @@
       }
       view.appendChild(section("Capítulum · Responsórium breve", "Little chapter · responsory"));
       var lvChap = (hourKey === "laudes" || hourKey === "vesperae") ? chapterFor(li, hourKey) : null;
-      if (hourKey === "prima" && hy && hy.chapter) {
+      var haec = easterOct(li);
+      if (haec) {
+        view.appendChild(direction(T("In Easter week the antiphon Hæc dies is said in place of the chapter, and the hymn is omitted.")));
+        view.appendChild(antLine(HAEC_DIES));
+      } else if (hourKey === "prima" && hy && hy.chapter) {
         // Prime: fixed chapter (Regi sæculórum) + short responsory (Christe Fili Dei vivi) + versicle.
         view.appendChild(block(hy.chapterRef ? "Capitulum — " + hy.chapterRef : null, rubricate(hy.chapter + "<br>R. Deo grátias.")));
-        if (hy.responsory) view.appendChild(respBlock(hy.responsory));
-        if (hy.versicle) view.appendChild(versicleBlock(hy.versicle));
-      } else if (hy && hy.chapter && !li.feast) {
+        var pr = primeResp(li, hy);
+        if (pr.resp) view.appendChild(respBlock(pr.resp));
+        if (pr.vers) view.appendChild(versicleBlock(pr.vers));
+      } else if (hy && hy.chapter && feastMinor(li, hourKey)) {
+        // A feast's Little Hour: its own (or its Common's) chapter, brief responsory, versicle.
+        var fmn = feastMinor(li, hourKey);
+        view.appendChild(block(fmn.chap.ref ? "Capitulum — " + fmn.chap.ref : null, rubricate(fmn.chap.text + "<br>R. Deo grátias.")));
+        view.appendChild(respBlock(brGloria(fmn.resp, li)));
+        view.appendChild(versicleBlock(fmn.vers));
+      } else if (hy && hy.chapter && (!li.feast || /^In Vigilia/.test(li.feast) || (li.tempFeast && !isTriduum(li)))) {
         // Little Hour (Terce/Sext/None) on a non-feast day: chapter (seasonal when we have
         // it, else per annum), brief responsory, versicle.
         var lhr = LITTLEHR[hourKey] && LITTLEHR[hourKey][lhSeason(li)];
         var lhChap = lhr && lhr.chap;
         if (lhChap) view.appendChild(block(lhChap.ref ? "Capitulum — " + lhChap.ref : null, rubricate(lhChap.text + "<br>R. Deo grátias.")));
         else view.appendChild(block(hy.chapterRef ? "Capitulum — " + hy.chapterRef : null, rubricate(hy.chapter + "<br>R. Deo grátias.")));
-        if (lhr && lhr.resp) view.appendChild(respBlock(lhr.resp));
+        if (lhr && lhr.resp) view.appendChild(respBlock(brGloria(lhr.resp, li)));
         if (lhr && lhr.vers) view.appendChild(versicleBlock(lhr.vers));
         else if (hy.versicle) view.appendChild(versicleBlock(hy.versicle));
       } else if (lvChap && lvChap.text) {
@@ -1884,10 +2727,12 @@
       }
       // Ferial hymn (Lauds/Vespers, per annum): after the little chapter, before the
       // gospel canticle. Roman "alme" forms; on Sundays/feasts the hymn is proper (to come).
-      if (hourKey === "laudes" || hourKey === "vesperae") {
+      if ((hourKey === "laudes" || hourKey === "vesperae") && !haec) {
         var hk = hourKey === "laudes" ? "laudes" : "vespera";
-        var htext = null, satNote = false;
-        if (li.feast) {
+        var htext = null, satNote = false, lvh = lvProper(li, hourKey);
+        if (lvh && lvh.hymn) {
+          htext = lvh.hymn;
+        } else if (li.feast && !(li.tempFeast && !isTriduum(li))) {
           // A feast draws its hymn from its Common (Apostles, Martyr, BVM, …), or — for the
           // movable feasts of the Lord — from its proper hymn in movable_propers.
           if (li.feastCommon && COMMONS[li.feastCommon]) htext = COMMONS[li.feastCommon][hk === "laudes" ? "hymnL" : "hymnV"];
@@ -1912,7 +2757,7 @@
         }
       }
       // Brief versicle after the hymn (temporal Lauds/Vespers).
-      var lvVers = versicleFor(li, hourKey);
+      var lvVers = (haec || (hourKey !== "laudes" && hourKey !== "vesperae")) ? null : versicleFor(li, hourKey);
       if (lvVers) view.appendChild(versicleBlock(lvVers));
       // Gospel canticle: Benedictus at Lauds, Magnificat at Vespers.
       var gospel = hourKey === "laudes" ? "Benedictus" : hourKey === "vesperae" ? "Magnificat" : null;
@@ -1921,8 +2766,15 @@
           gospel === "Benedictus" ? "Benedictus — Luc. 1" : "Magnificat — Luc. 1"));
         // Ferial gospel-canticle antiphon (per annum weekdays). On Sundays and feasts
         // the antiphon is proper (from the day itself) and is supplied by the calendar layer.
-        var gAnt = null;
-        if (li.firstVespers && FIRSTVESP && FIRSTVESP[li.feastKey] && FIRSTVESP[li.feastKey].mag) {
+        var gAnt = (gospel === "Benedictus" && isBvmSat(li)) ? (li.paschal ? BVMSAT.pasch : BVMSAT.bened) : temporalGospelAnt(li, gospel);
+        if (gAnt) {
+          // Temporal proper (O antiphon, First Vespers of Sunday, or the day's own).
+        } else if (li.firstVespers && gospel === "Magnificat" && (function () {
+            var nd = (TANT.days || {})[tKeyOf(addDays(li.date, 1))];
+            return nd && nd.m1 && liturgical(addDays(li.date, 1)).feastKey === li.feastKey && !/^\d\d-\d\d$/.test(li.feastKey || "") ? (gAnt = nd.m1) : null;
+          })()) {
+          // First Vespers of a movable feast (Ascension, Pentecost, Trinity, Corpus Christi…).
+        } else if (li.firstVespers && FIRSTVESP && FIRSTVESP[li.feastKey] && FIRSTVESP[li.feastKey].mag) {
           // Proper First Vespers Magnificat antiphon.
           gAnt = FIRSTVESP[li.feastKey].mag;
         } else if (li.feast && li.feastKey && MOVPROP[li.feastKey]) {
@@ -1934,11 +2786,12 @@
         } else if (li.feast && li.feastCommon && COMMONS[li.feastCommon] && COMMONS[li.feastCommon].ben) {
           // Lesser feast: gospel antiphon from its Common.
           gAnt = COMMONS[li.feastCommon][gospel === "Benedictus" ? "ben" : "mag"];
-        } else if (!li.feast) {
+        } else if (!li.feast || /^In Vigilia/.test(li.feast)) {
+          // (A vigil without its own antiphon takes the feria's.)
           if (li.isSunday && li.sundayKey && SUNDAY_G.antiphons && SUNDAY_G.antiphons[li.sundayKey]) {
             // Proper Sunday antiphon, from the day's own Gospel.
             gAnt = SUNDAY_G.antiphons[li.sundayKey][gospel === "Benedictus" ? "b" : "mg"];
-          } else if ((li.color === "green" || li.season === "Septuagesima") && !li.isSunday && TEMPORAL.ferialGospel) {
+          } else if ((li.color === "green" || li.season === "Septuagesima" || /^In Vigilia/.test(li.feast || "")) && !li.isSunday && TEMPORAL.ferialGospel) {
             var gset = gospel === "Benedictus" ? TEMPORAL.ferialGospel.benedictus : TEMPORAL.ferialGospel.magnificat;
             if (gset) gAnt = gset[li.weekdayKey];
           }
@@ -1963,34 +2816,60 @@
       var col = null, primeColl = hourKey === "prima" && hy && hy.collect;
       if (primeColl) {
         col = hy.collect;                     // Prime's own fixed collect
+      } else if (isBvmSat(li) && hourKey !== "vesperae") {
+        col = BVMSAT.oratio;
+      } else if (!li.feast && !li.isSunday && (li.season === "Quadragesima" || li.season === "Tempus Passionis") &&
+                 ((TANT.days || {})[tKeyOf(li.date)] || {}).o2 && !(hourKey === "vesperae" && sundayFirstVespers(li))) {
+        // Lenten ferias: the collect of the day; at Vespers the "oratio super populum".
+        var ldo = TANT.days[tKeyOf(li.date)];
+        col = (hourKey === "vesperae" && ldo.o3) ? ldo.o3 : ldo.o2;
       } else if (li.feastCollect) {
         col = li.feastCollect;
       } else if (li.collectKey && TEMPORAL.collects) {
-        var ck = li.collectKey.split("-"), cg = TEMPORAL.collects[ck[0]];
+        var sfvC = hourKey === "vesperae" ? sundayFirstVespers(li) : null;
+        var ck = ((sfvC && sfvC.li.collectKey) || li.collectKey).split("-"), cg = TEMPORAL.collects[ck[0]];
         if (cg) col = cg[ck.slice(1).join("-")];
       }
       var conclusion = "V. Dominus vobiscum. R. Et cum spiritu tuo.<br>" +
-        "V. Benedicámus Dómino. R. Deo grátias.<br>" +
-        "V. Fidélium ánimæ per misericórdiam Dei requiéscant in pace. R. Amen.";
+        "V. Benedicámus Dómino. R. Deo grátias." +
+        (hourKey === "prima" ? "" : "<br>V. Fidélium ánimæ per misericórdiam Dei requiéscant in pace. R. Amen.");
       if (col) {
         if (!primeColl && li.feast) view.appendChild(direction("The proper collect of the feast."));
+        else if (!primeColl && isBvmSat(li) && hourKey !== "vesperae") view.appendChild(direction("Saturday of Our Lady: the collect of the Blessed Virgin."));
+        else if (!primeColl && sfvC && sfvC.li.collectKey) view.appendChild(direction("First Vespers of Sunday: the collect of tomorrow's Sunday."));
         else if (!primeColl && !li.isSunday) view.appendChild(direction(
           (li.season === "Quadragesima" || li.season === "Tempus Passionis")
-            ? "In Lent and Passiontide each weekday has its own proper collect."
+            ? (hourKey === "vesperae" ? "In Lent and Passiontide each weekday has its own proper collect; at Vespers it is the prayer over the people." : "In Lent and Passiontide each weekday has its own proper collect.")
             : "On a feria the collect is that of the preceding Sunday."));
         view.appendChild(block(null, rubricate(roleize(
           "V. Dominus vobiscum. R. Et cum spiritu tuo.<br>Orémus.<br>" + col + "<br>" +
           (TEMPORAL.conclusion || "Per Dóminum nostrum Iesum Christum. R. Amen.")))));
       }
+      // Commemoration of an impeded feast (Rubrics 1960): a III-class feast on a privileged
+      // feria (Lent, 17–23 Dec, Ember days) or a II-class feast on a Sunday, at Lauds and
+      // Vespers; and the Seven Sorrows of Our Lady on Friday of Passion week.
+      var cmm = (hourKey === "laudes" || hourKey === "vesperae") ? impededCommem(li, hourKey) : null;
+      if (cmm) {
+        view.appendChild(section("Commemoratio", "Commemoration"));
+        view.appendChild(direction(T("Commemoration of") + " " + cmm.n + "."));
+        var cb = "";
+        if (cmm.a) cb += "Ant. " + antPlain(cmm.a) + "<br>";
+        if (cmm.v) cb += (li.paschal ? String(cmm.v).split("<br>").map(function (x) { return /allel/i.test(x) ? x : x.replace(/[.,;:]?\s*$/, ", allelúia."); }).join("<br>") : cmm.v) + "<br>";
+        cb += "Orémus.<br>" + cmm.o + "<br>" + (cmm.qv ? "Qui vivis et regnas cum Deo Patre, in unitáte Spíritus Sancti, Deus, per ómnia sǽcula sæculórum. R. Amen." : (TEMPORAL.conclusion || "Per Dóminum nostrum Iesum Christum. R. Amen."));
+        view.appendChild(block(null, rubricate(roleize(cb))));
+      }
       // Commemoration of a IV-class feast (former Simplex) — at Lauds only, on a free feria.
-      if (hourKey === "laudes" && !li.feast && !li.isSunday && !li.paschal) {
+      if (hourKey === "laudes" && !li.feast && !li.isSunday && !easterOct(li) && !isTriduum(li) && !cmm) {
         var cm = COMM[li.iso.slice(5)];
         if (cm && cm.o) {
           view.appendChild(section("Commemoratio", "Commemoration — at Lauds only"));
           view.appendChild(direction(T("Commemoration of") + " " + cm.n + " — " + T("a IV-class feast, kept as a commemoration; its antiphon and versicle from the Common, then its collect.")));
           var cset = cm.c && COMM._ant && COMM._ant[cm.c];
           var cbody = "";
-          if (cset) cbody += "Ant. " + cset.a + "<br>V. " + cset.v + "<br>R. " + cset.r + "<br>";
+          if (cset) {
+            var cva = li.paschal ? function (x) { return /allel/i.test(x) ? x : String(x).replace(/[.,;:]?\s*$/, ", allelúia."); } : function (x) { return x; };
+            cbody += "Ant. " + antPlain(li.paschal ? paschalAnt(cset.a) : cset.a) + "<br>V. " + cva(cset.v) + "<br>R. " + cva(cset.r) + "<br>";
+          }
           cbody += "Orémus.<br>" + cm.o + "<br>" + (TEMPORAL.conclusion || "Per Dóminum nostrum Iesum Christum. R. Amen.");
           view.appendChild(block(null, rubricate(roleize(cbody))));
         }
@@ -1998,9 +2877,24 @@
       view.appendChild(block(null, rubricate(roleize(conclusion))));
       if (primeColl && hy.pretiosa) {
         // The little chapter-office (Pretiosa) that follows Prime in choir.
-        view.appendChild(section("Pretiósa", "Martyrology & blessing"));
+        view.appendChild(section("Pretiósa", "Martyrology & chapter office"));
         view.appendChild(direction("In choir the Martyrology of the day is read here, then:"));
-        view.appendChild(block(null, rubricate(hy.pretiosa)));
+        view.appendChild(versicleBlock("V. Pretiósa in conspéctu Dómini.<br>R. Mors Sanctórum eius."));
+        view.appendChild(block(null, rubricate("Sancta María et omnes Sancti intercédant pro nobis ad Dóminum, ut nos mereámur ab eo adiuvári et salvári, qui vivit et regnat in sǽcula sæculórum. <span class='rub-vr'>℟</span>. Amen.")));
+        view.appendChild(versicleBlock("V. Deus, in adiutórium meum inténde.<br>R. Dómine, ad adiuvándum me festína."));
+        view.appendChild(direction("Said three times; then:"));
+        view.appendChild(block(null, rubricate(GLORIA2_STD.map(function (g) { return g.replace(" * ", " "); }).join(" ") + "<br>Kýrie, eléison. Christe, eléison. Kýrie, eléison.")));
+        view.appendChild(secretoBlock(PATER_SECRETO));
+        view.appendChild(versicleBlock("V. Et ne nos indúcas in tentatiónem.<br>R. Sed líbera nos a malo."));
+        view.appendChild(versicleBlock("V. Réspice in servos tuos, Dómine, et in ópera tua, et dírige fílios eórum.<br>R. Et sit splendor Dómini Dei nostri super nos, et ópera mánuum nostrárum dírige super nos, et opus mánuum nostrárum dírige."));
+        view.appendChild(block(null, rubricate(GLORIA2_STD.map(function (g) { return g.replace(" * ", " "); }).join(" ") + "<br>Orémus.<br>Dirígere et sanctificáre, régere et gubernáre dignáre, Dómine Deus, Rex cæli et terræ, hódie corda et córpora nostra, sensus, sermónes et actus nostros in lege tua, et in opéribus mandatórum tuórum: ut hic et in ætérnum, te auxiliánte, salvi et líberi esse mereámur, Salvátor mundi: Qui vivis et regnas in sǽcula sæculórum. <span class='rub-vr'>℟</span>. Amen.")));
+        view.appendChild(section("Lectio brevis", "Short lesson"));
+        view.appendChild(versicleBlock("V. Iube, domne, benedícere."));
+        view.appendChild(block("Benedictio", rubricate("Dies et actus nostros in sua pace dispónat Dóminus omnípotens. <span class='rub-vr'>℟</span>. Amen.")));
+        var lb = PRIME_LB[primeSeason(li) || "pa"] || PRIME_LB.pa;
+        view.appendChild(block("Lectio brevis — " + lb[0], rubricate(lb[1] + "<br>V. Tu autem, Dómine, miserére nobis. <span class='rub-vr'>℟</span>. Deo grátias.")));
+        view.appendChild(versicleBlock("V. Adiutórium nostrum ✠ in nómine Dómini.<br>R. Qui fecit cælum et terram.<br>V. Benedícite.<br>R. Deus."));
+        view.appendChild(block("Benedictio", rubricate("Dóminus nos benedícat, ✠ et ab omni malo deféndat, et ad vitam perdúcat ætérnam. Et fidélium ánimæ per misericórdiam Dei requiéscant in pace. <span class='rub-vr'>℟</span>. Amen.")));
       }
     } else {
       view.appendChild(el("p", "office-todo",
@@ -2152,7 +3046,13 @@
       if (li.feast) viewEl.appendChild(el("p", "office-todo",
         T("Today's feast:") + " <strong>" + li.feast + "</strong>."));
       try {
-        viewEl.appendChild(activeHour === "completorium" ? buildCompline(li)
+        NO_ALL = noAlleluiaTime(li, activeHour);
+        PASCHAL_NOW = !!li.paschal;
+        DEFUNCT = isDefunct(li);
+        GLORIA2 = DEFUNCT ? REQUIEM2 : GLORIA2_STD;
+        viewEl.appendChild((activeHour !== "matutinum" && isTriduum(li)) ? buildTriduumHour(activeHour, li)
+          : (activeHour !== "matutinum" && DEFUNCT) ? buildDefunctHour(activeHour, li)
+          : activeHour === "completorium" ? buildCompline(li)
           : activeHour === "matutinum" ? buildMatins(li)
           : buildGenericHour(activeHour, li));
       } catch (err) {
@@ -2195,6 +3095,7 @@
     hymnBlock: hymnBlock, respBlock: respBlock, versicleBlock: versicleBlock,
     renderPsalm: renderPsalm, renderCanticle: renderCanticle, pointedHtml: pointedHtml,
     gloriaBlock: gloriaBlock, chantFor: chantFor, renderExsurge: renderExsurge,
+    playButton: playButton, playGabc: playGabc, stopChantAudio: stopChantAudio, toneIntonationGabc: toneIntonationGabc,
     liturgical: liturgical, loadData: loadData, buildData: buildData,
     getState: function () { return { ROLE: ROLE, OFFICE_MODE: OFFICE_MODE, SUNG: SUNG, LANG: LANG }; },
     setRole: function (r) { ROLE = r === "priest" ? "priest" : "lay"; try { localStorage.setItem("officeRole", ROLE); } catch (e) {} },

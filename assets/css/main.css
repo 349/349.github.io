@@ -582,3 +582,17 @@ a.psalm-chip:hover { border-color: var(--accent-dim); color: var(--accent-hi); b
 .off-lesson .off-versicle-line { margin-top: 0.3rem; }
 .off-responsory .off-text { margin-left: 0.75rem; }
 .off-nocturn { margin-top: 1.4rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Intonation player: a small ▶ beside a psalm title, antiphon, hymn or responsory. */
+.off-play {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.55rem; height: 1.55rem; margin-left: 0.5em; padding: 0;
+  border: 1px solid var(--accent-dim); border-radius: 50%;
+  background: transparent; color: var(--accent); cursor: pointer;
+  vertical-align: middle; line-height: 1; font-style: normal;
+}
+.off-play:hover, .off-play:focus-visible { color: var(--accent-hi); border-color: var(--accent); outline: none; }
+.off-play.is-playing { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.off-play svg { display: block; }
+.off-play-row { margin: 0 0 0.3rem; }
+.off-play-row .off-play { margin-left: 0; }

@@ -1,5 +1,5 @@
 {
- "_note": "Fixed sanctoral of the 1962 General Roman Calendar — I and II class feasts (the ranks that displace the Sunday/feria). r = class (1|2), c = colour. III/IV class feasts and commemorations are to be added. Movable feasts are computed in office.js. Precedence here is simplified: I class always takes the day; II class yields to a Sunday.",
+ "_note": "Fixed sanctoral of the 1962 General Roman Calendar, checked against Divinum Officium's 1960 Kalendarium (Tabulae/Kalendaria cascade 1570→1960): r = class (1|2|3), c = colour, co = Common. Days the 1960 reform suppressed or reduced to a commemoration are left out. Movable feasts are computed in office.js.",
  "01-01": {
   "n": "In Circumcisióne Dómini",
   "r": 1,
@@ -200,11 +200,6 @@
   "c": "red",
   "co": "martyrs"
  },
- "01-05": {
-  "n": "In Vigilia Epiphaniæ",
-  "r": 3,
-  "c": "white"
- },
  "01-14": {
   "n": "S. Hilarii Episcopi Confessoris Ecclesiæ Doctoris",
   "r": 3,
@@ -228,12 +223,6 @@
   "r": 3,
   "c": "white",
   "co": "conf"
- },
- "01-18": {
-  "n": "Cathedræ S. Petri Romæ",
-  "r": 3,
-  "c": "white",
-  "co": "confBishop"
  },
  "01-20": {
   "n": "Ss. Fabiani et Sebastiani Martyrum",
@@ -413,12 +402,6 @@
   "c": "white",
   "co": "confBishop"
  },
- "03-18": {
-  "n": "S. Cyrilli Episcopi Hierosolymitani Confessoris et Ecclesiæ Doctoris",
-  "r": 3,
-  "c": "white",
-  "co": "confBishop"
- },
  "03-21": {
   "n": "S. Benedicti Abbatis",
   "r": 3,
@@ -485,7 +468,7 @@
   "co": "confBishop"
  },
  "04-22": {
-  "n": "(rubrica 196)",
+  "n": "SS. Soteris et Caii Summorum Pontificum et Martyrum",
   "r": 3,
   "c": "white"
  },
@@ -541,22 +524,11 @@
   "c": "white",
   "co": "confBishop"
  },
- "05-06": {
-  "n": "S. Ioannis Apostoli ante Portam Latinam",
-  "r": 3,
-  "c": "white",
-  "co": "apostles"
- },
  "05-07": {
   "n": "S. Stanislai Episcopi et Martyris",
   "r": 3,
   "c": "red",
   "co": "martyr"
- },
- "05-08": {
-  "n": "In Apparitione S. Michaëlis Archangeli",
-  "r": 3,
-  "c": "white"
  },
  "05-09": {
   "n": "S. Gregorii Nazianzeni Episcopi Confessoris et Ecclesiæ Doctoris",
@@ -614,12 +586,6 @@
  },
  "05-20": {
   "n": "S. Bernardini Senensis Confessoris",
-  "r": 3,
-  "c": "white",
-  "co": "conf"
- },
- "05-23": {
-  "n": "S. Ioannis Baptistæ de Rossi Confessoris",
   "r": 3,
   "c": "white",
   "co": "conf"
@@ -742,10 +708,9 @@
   "co": "martyrs"
  },
  "06-28": {
-  "n": "S. Irenæi Episcopi et Martyris",
-  "r": 3,
-  "c": "red",
-  "co": "martyr"
+  "n": "In Vigilia Ss. Petri et Pauli Apostolorum",
+  "r": 2,
+  "c": "violet"
  },
  "06-30": {
   "n": "In Commemoratione S. Pauli Apostoli",
@@ -754,22 +719,16 @@
   "co": "apostles"
  },
  "07-03": {
-  "n": "S. Leonis Papæ et Confessoris",
+  "n": "S. Irenǽi Epíscopi et Mártyris",
   "r": 3,
-  "c": "white",
-  "co": "confBishop"
+  "c": "red",
+  "co": "martyr"
  },
  "07-05": {
   "n": "S. Antonii Mariæ Zaccaria Confessoris",
   "r": 3,
   "c": "white",
   "co": "conf"
- },
- "07-06": {
-  "n": "In Octava Ss. Apostolorum Petri et Pauli",
-  "r": 3,
-  "c": "white",
-  "co": "apostles"
  },
  "07-07": {
   "n": "Ss. Cyrilli et Methodii Pont. et Conf.",
@@ -795,12 +754,6 @@
   "c": "white",
   "co": "conf"
  },
- "07-13": {
-  "n": "S. Anacleti Papæ et Martyris",
-  "r": 3,
-  "c": "red",
-  "co": "martyr"
- },
  "07-14": {
   "n": "S. Bonaventuræ Episcopi Confessoris et Ecclesiæ Doctoris",
   "r": 3,
@@ -809,12 +762,6 @@
  },
  "07-15": {
   "n": "S. Henrici Imperatoris Confessoris",
-  "r": 3,
-  "c": "white",
-  "co": "conf"
- },
- "07-17": {
-  "n": "S. Alexii Confessoris",
   "r": 3,
   "c": "white",
   "co": "conf"
@@ -866,22 +813,11 @@
   "c": "white",
   "co": "conf"
  },
- "08-01": {
-  "n": "S. Petri ad Vincula",
-  "r": 3,
-  "c": "white",
-  "co": "apostles"
- },
  "08-02": {
   "n": "S. Alfonsi Mariæ de Ligorio Episcopi Confessoris et Ecclesiæ Doctoris",
   "r": 3,
   "c": "white",
   "co": "confBishop"
- },
- "08-03": {
-  "n": "De Inventione S. Stephani Protomartyris",
-  "r": 3,
-  "c": "red"
  },
  "08-04": {
   "n": "S. Dominici Confessoris",
@@ -896,16 +832,15 @@
   "co": "conf"
  },
  "08-08": {
-  "n": "Ss. Cyriaci, Largi et Smaragdi Martyrum",
-  "r": 3,
-  "c": "red",
-  "co": "martyrs"
- },
- "08-09": {
   "n": "S. Ioannis Mariæ Vianney Confessoris",
   "r": 3,
   "c": "white",
   "co": "conf"
+ },
+ "08-09": {
+  "n": "In Vigilia S. Lauréntii Mártyris",
+  "r": 3,
+  "c": "violet"
  },
  "08-12": {
   "n": "S. Claræ Virginis",
@@ -1007,12 +942,6 @@
   "c": "red",
   "co": "martyrs"
  },
- "09-17": {
-  "n": "Impressionis Stigmatum S. Francisci",
-  "r": 3,
-  "c": "white",
-  "co": "conf"
- },
  "09-18": {
   "n": "S. Iosephi de Cupertino Confessoris",
   "r": 3,
@@ -1021,12 +950,6 @@
  },
  "09-19": {
   "n": "S. Ianuarii Episcopi et Sociorum Martyrum",
-  "r": 3,
-  "c": "red",
-  "co": "martyrs"
- },
- "09-20": {
-  "n": "Ss. Eustachii et Sociorum Martyrum",
   "r": 3,
   "c": "red",
   "co": "martyrs"
@@ -1152,11 +1075,6 @@
   "r": 3,
   "c": "white",
   "co": "confBishop"
- },
- "11-08": {
-  "n": "In Octava Omnium Sanctorum",
-  "r": 3,
-  "c": "white"
  },
  "11-10": {
   "n": "S. Andreæ Avellini Confessoris",
@@ -1311,5 +1229,108 @@
   "r": 3,
   "c": "white",
   "co": "confBishop"
+ },
+ "01-13": {
+  "n": "Commemoratio Baptismatis Domini Nostri Iesu Christi",
+  "r": 2,
+  "c": "white"
+ },
+ "02-11": {
+  "n": "In Apparitione Beatæ Mariæ Virginis Immaculatæ",
+  "r": 3,
+  "c": "white",
+  "co": "bvm"
+ },
+ "02-23": {
+  "n": "S. Petri Damiani Episcopi Confessoris et Ecclesiæ Doctoris",
+  "r": 3,
+  "c": "white",
+  "co": "confBishop"
+ },
+ "06-17": {
+  "n": "S. Gregorii Barbadici Episcopi et Confessoris",
+  "r": 3,
+  "c": "white",
+  "co": "confBishop"
+ },
+ "06-23": {
+  "n": "In Vigilia S. Ioannis Baptistæ",
+  "r": 2,
+  "c": "violet"
+ },
+ "06-24": {
+  "n": "In Nativitate S. Ioannis Baptistæ",
+  "r": 1,
+  "c": "white"
+ },
+ "06-29": {
+  "n": "SS. Apostolorum Petri et Pauli",
+  "r": 1,
+  "c": "red",
+  "co": "apostles"
+ },
+ "07-21": {
+  "n": "S. Laurentii a Brundusio Confessoris et Ecclesiæ Doctoris",
+  "r": 3,
+  "c": "white",
+  "co": "conf"
+ },
+ "07-26": {
+  "n": "S. Annæ Matris B.M.V.",
+  "r": 2,
+  "c": "white",
+  "co": "holyWoman"
+ },
+ "08-05": {
+  "n": "Sanctæ Mariæ Virginis ad Nives",
+  "r": 3,
+  "c": "white",
+  "co": "bvm"
+ },
+ "08-14": {
+  "n": "In Vigilia Assumptionis B.M.V.",
+  "r": 2,
+  "c": "violet"
+ },
+ "08-16": {
+  "n": "S. Ioachim Confessoris, Patris B. M. V.",
+  "r": 2,
+  "c": "white",
+  "co": "conf"
+ },
+ "09-12": {
+  "n": "S. Nominis Beatæ Mariæ Virginis",
+  "r": 3,
+  "c": "white",
+  "co": "bvm"
+ },
+ "09-15": {
+  "n": "Septem Dolorum Beatæ Mariæ Virginis",
+  "r": 2,
+  "c": "white",
+  "co": "bvm"
+ },
+ "10-11": {
+  "n": "Maternitatis Beatæ Mariæ Virginis",
+  "r": 2,
+  "c": "white",
+  "co": "bvm"
+ },
+ "10-23": {
+  "n": "S. Antonii Mariæ Claret Episcopi et Confessoris",
+  "r": 3,
+  "c": "white",
+  "co": "confBishop"
+ },
+ "11-21": {
+  "n": "In Præsentatione Beatæ Mariæ Virginis",
+  "r": 3,
+  "c": "white",
+  "co": "bvm"
+ },
+ "12-24": {
+  "n": "In Vigilia Nativitatis Domini",
+  "r": 1,
+  "c": "violet"
  }
 }
