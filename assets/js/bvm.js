@@ -28,6 +28,8 @@
     vesperae: { lat: "Ad Vesperas", en: "Vespers" },
     completorium: { lat: "Ad Completorium", en: "Compline" }
   };
+  // The season's colour tints the headings and drop caps (body.lit-<colour> in main.css).
+  var SEASON_COLOR = { per_annum: "green", adventus: "violet", nativitas: "white", septuagesima: "violet", paschale: "white" };
   var SEASONS = {
     per_annum: { lat: "Per annum", en: "Through the year" },
     adventus: { lat: "Tempore Adventus", en: "Advent" },
@@ -709,9 +711,11 @@
     }
     function renderBanner() {
       var c0 = hourCtx(current, "laudes");
+      var col = SEASON_COLOR[c0.season] || "white";
+      if (K.setLitColor) K.setLitColor(col);
       var noct = NOCTURN[current.getDay()];
       dateEl.innerHTML =
-        '<div class="office-date__pill office-color--white">' + T("white") + "</div>" +
+        '<div class="office-date__pill office-color--' + col + '">' + T(col) + "</div>" +
         '<div><div class="office-date__lat">Officium Parvum B.M.V. · ' + esc(seasonLat(c0.season)) +
         (li && li.title ? ' <span class="muted">· ' + esc(li.title) + "</span>" : "") + "</div>" +
         '<div class="office-date__en">' + localDate() + " &mdash; " + T(SEASONS[c0.season].en) +

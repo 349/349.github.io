@@ -2,7 +2,7 @@
 title: "The Elixir"
 date: 2026-07-03
 kicker: "George Herbert"
-summary: "“Nothing can be so mean / Which with this tincture — for Thy sake — / Will not grow bright and clean.”"
+summary: "Teach me, my God and King, / In all things Thee to see"
 tags: ["poetry", "george-herbert", "devotional", "public-domain"]
 ---
 
@@ -37,5 +37,3 @@ That turneth all to gold:
 For that which God doth touch and own
 Cannot for lesse be told.
 {{< /poem >}}
-
-A small argument for attention as a kind of devotion — that the plainest task, done with the right regard, is transformed. It belongs here for the same reason the whole site does.

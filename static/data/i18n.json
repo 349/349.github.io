@@ -627,5 +627,17 @@
 "the Lenten feria": {
 "de": "des Fastenwochentages",
 "fr": "de la férie de Carême"
+},
+"Intone": {
+"de": "Anstimmen",
+"fr": "Entonner"
+},
+"Stop": {
+"de": "Stopp",
+"fr": "Arrêter"
+},
+"Play the versicle": {
+"de": "Den Versikel abspielen",
+"fr": "Jouer le verset"
 }
 }

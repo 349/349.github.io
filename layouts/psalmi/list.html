@@ -5,41 +5,47 @@
     {{- with .Params.lede }}<p class="lede">{{ . }}</p>{{ end -}}
   </header>
 
-  {{- with .Content }}<div class="prose section-intro">{{ . }}</div>{{ end }}
+  <form class="psalm-jump" action="#" hidden>
+    <label for="psalm-jump-n">Go to psalm</label>
+    <input id="psalm-jump-n" type="number" min="1" max="150" inputmode="numeric" placeholder="1–150">
+  </form>
 
-  {{- /* Liturgical groupings defined in data/psalm_groups.yaml */ -}}
-  {{- with site.Data.psalm_groups }}
-  <section class="psalm-groups">
-    {{- range . }}
-    <div class="psalm-group">
-      <h2>{{ .name }}</h2>
-      {{- with .note }}<p class="muted">{{ . }}</p>{{ end }}
-      <ul class="psalm-chips">
-        {{- range .psalms }}
-        {{- with site.GetPage (printf "/psalmi/%d" .) }}
-        <li><a class="psalm-chip" href="{{ .RelPermalink }}">{{ .Params.number }}</a></li>
-        {{- else }}
-        <li><span class="psalm-chip is-missing" title="not yet added">{{ . }}</span></li>
-        {{- end }}
-        {{- end }}
-      </ul>
-    </div>
-    {{- end }}
+  {{- range $part := slice (slice 1 50) (slice 51 100) (slice 101 150) }}
+  {{- $a := index $part 0 }}{{ $b := index $part 1 }}
+  <section class="psalm-part" aria-labelledby="pp-{{ $a }}">
+    <h2 id="pp-{{ $a }}" class="psalm-part__head">{{ $a }}–{{ $b }}</h2>
+    <ol class="psalm-index" start="{{ $a }}">
+      {{- range seq $a $b }}
+      {{- $n := . }}
+      {{- with site.GetPage (printf "/psalmi/%d" $n) }}
+      {{- $use := partial "psalter/use.html" $n }}
+      <li id="ps-{{ $n }}">
+        <a href="{{ .RelPermalink }}">
+          <span class="psalm-index__n">{{ $n }}</span>
+          <span class="psalm-index__inc">{{ .Params.incipit }}</span>
+          {{- with $use }}<span class="psalm-index__use">{{ . }}</span>{{ end }}
+        </a>
+      </li>
+      {{- end }}
+      {{- end }}
+    </ol>
   </section>
   {{- end }}
 
-  <section class="psalm-all">
-    <h2>All 150 psalms</h2>
-    <p class="muted">Numbered by the Vulgate/Septuagint (as the Office uses them); each psalm also shows its Hebrew (Masoretic) number, which differs from Psalm 9 onward.</p>
-    <ul class="psalm-grid">
-      {{- range seq 1 150 }}
-      {{- with site.GetPage (printf "/psalmi/%d" .) }}
-      <li><a class="psalm-chip" href="{{ .RelPermalink }}">{{ .Params.number }}</a></li>
-      {{- else }}
-      <li><span class="psalm-chip is-missing">{{ . }}</span></li>
-      {{- end }}
-      {{- end }}
-    </ul>
-  </section>
+  <p class="muted psalm-note">Numbered as in the Vulgate and the Breviary, so the Twenty-third Psalm is here <a href="{{ "/psalmi/22/" | relURL }}">Psalmus 22</a>. Each psalm page also gives its Hebrew number, which from Psalm 10 onward is usually one higher.</p>
 </div>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+(function () {
+  var f = document.querySelector(".psalm-jump"); if (!f) return;
+  f.hidden = false;
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = parseInt(f.querySelector("input").value, 10);
+    if (n >= 1 && n <= 150) location.href = "{{ "/psalmi/" | relURL }}" + n + "/";
+  });
+})();
+</script>
 {{ end }}

@@ -1,0 +1,6 @@
+{{- /* Traditional groupings a psalm belongs to, as a short label (or ""). */ -}}
+{{- $n := int . -}}
+{{- $u := slice -}}
+{{- if in (slice 6 31 37 50 101 129 142) $n }}{{ $u = $u | append "Penitential" }}{{ end -}}
+{{- if and (ge $n 119) (le $n 133) }}{{ $u = $u | append "Gradual" }}{{ end -}}
+{{- return (delimit $u " · ") -}}

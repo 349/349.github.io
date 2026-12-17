@@ -30,12 +30,10 @@ self.addEventListener("install", function (event) {
         return unredirect(r).then(function (clean) { return cache.put(u, clean); });
       });
     }));
-    // Exsurge lives on a CDN. Cache it if we can; never let it block the install
-    // (said mode and all texts still work without it).
-    var chant = fetch(EXSURGE, { mode: "cors", cache: "reload" })
-      .then(function (r) { return r.ok ? r : fetch(EXSURGE, { mode: "no-cors" }); })
-      .catch(function () { return fetch(EXSURGE, { mode: "no-cors" }); })
-      .then(function (r) { return cache.put(EXSURGE, r); })
+    // Exsurge (bundled at /js/exsurge.js). Cache it, but never let it block the
+    // install: said mode and all texts still work without it.
+    var chant = fetch(EXSURGE, { cache: "reload" })
+      .then(function (r) { if (r.ok) return cache.put(EXSURGE, r); })
       .catch(function () {});
     return Promise.all([core, chant]);
   }).then(function () { return self.skipWaiting(); }));
@@ -85,7 +83,7 @@ self.addEventListener("fetch", function (event) {
     }
     return;
   }
-  if (url.href === EXSURGE) { event.respondWith(cacheFirst(req, EXSURGE, true)); return; }
+  if (url.origin === self.location.origin && url.pathname === EXSURGE) { event.respondWith(cacheFirst(req, EXSURGE, true)); return; }
   if (url.origin === self.location.origin &&
       (url.pathname.indexOf(DATA_BASE) === 0 || url.pathname.indexOf(SCOPE) === 0)) {
     event.respondWith(cacheFirst(req, null, true));

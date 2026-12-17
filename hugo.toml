@@ -74,10 +74,6 @@ summaryLength = 30
     url = "/psalmi/"
     weight = 4
   [[menu.main]]
-    name = "Vulgate"
-    url = "/vulgate/"
-    weight = 5
-  [[menu.main]]
     name = "Etymology"
     url = "/etymology/"
     weight = 6

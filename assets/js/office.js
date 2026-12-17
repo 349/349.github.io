@@ -567,7 +567,7 @@
     try { PLAYING.gain.gain.cancelScheduledValues(0); PLAYING.gain.gain.setTargetAtTime(0, AUDIO.currentTime, 0.03); } catch (e) {}
     var p = PLAYING; PLAYING = null;
     setTimeout(function () { try { p.gain.disconnect(); } catch (e) {} }, 200);
-    if (p.btn) { p.btn.classList.remove("is-playing"); p.btn.innerHTML = PLAY_ICON; p.btn.setAttribute("aria-pressed", "false"); }
+    if (p.btn) { p.btn.classList.remove("is-playing"); p.btn.innerHTML = playLabel(PLAY_ICON, p.btn); p.btn.setAttribute("aria-pressed", "false"); }
     clearTimeout(p.timer);
   }
   function playGabc(gabc, btn) {
@@ -595,7 +595,7 @@
       t += d;
     });
     PLAYING = { gain: master, btn: btn };
-    if (btn) { btn.classList.add("is-playing"); btn.innerHTML = STOP_ICON; btn.setAttribute("aria-pressed", "true"); }
+    if (btn) { btn.classList.add("is-playing"); btn.innerHTML = playLabel(STOP_ICON, btn); btn.setAttribute("aria-pressed", "true"); }
     var mine = PLAYING;
     mine.timer = setTimeout(function () { if (PLAYING === mine) stopChantAudio(); }, (t - AUDIO.currentTime) * 1000 + 150);
     return notes.length;
@@ -603,10 +603,22 @@
   var PLAY_ICON = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
   var STOP_ICON = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" fill="currentColor"/></svg>';
   // A small ▶ button that plays the intonation of `getGabc()` (built only when pressed).
+  // The day's liturgical colour tints the page's headings, drop caps and accents
+  // (CSS: body.lit-<colour>); the staves and rubrics stay red.
+  function setLitColor(c) {
+    var b = document.body; if (!b) return;
+    b.className = b.className.replace(/\blit-[a-z]+\b/g, "").trim();
+    if (c) b.classList.add("lit-" + c);
+  }
+  // ▶ plus a short visible word, so the button reads as "intone" and not as decoration.
+  function playLabel(icon, b) {
+    var on = b && b.classList.contains("is-playing");
+    return icon + '<span class="off-play__lab">' + T(on ? "Stop" : "Intone") + "</span>";
+  }
   function playButton(getGabc, label) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "off-play";
-    b.innerHTML = PLAY_ICON;
+    b.innerHTML = playLabel(PLAY_ICON, b);
     var lab = T(label || "Play intonation");
     b.title = lab; b.setAttribute("aria-label", lab); b.setAttribute("aria-pressed", "false");
     b.addEventListener("click", function (ev) {
@@ -757,10 +769,17 @@
   // A versicle/response block: in sung mode each line is set to the ferial versicle tone
   // (its ℣/℟ — and any ✠ — kept beside the staff); in said mode, the rubricated text.
   function versicleBlock(text) {
-    if (!SUNG) return block(null, rubricate(text));
+    var v1m = String(text).replace(/<br\s*\/?>/gi, "\n").match(/(?:^|\n|\s)V\.\s*([^\n]*?)(?=\s+R\.\s|\n|$)/);
+    var vb = v1m && v1m[1] ? playButton(function () { return versicleLineGABC(v1m[1]); }, "Play the versicle") : null;
+    if (!SUNG) {
+      var sb = block(null, rubricate(text));
+      if (vb) { var sr = el("div", "off-play-row"); sr.appendChild(vb); sb.insertBefore(sr, sb.firstChild); }
+      return sb;
+    }
     var lines = String(text).replace(/<br\s*\/?>/gi, "\n").replace(/\s+(?=[VR]\.\s)/g, "\n")
       .split(/\n/).map(function (x) { return x.trim(); }).filter(Boolean);
     var wrap = el("div", "off-versicle");
+    if (vb) { var vr = el("div", "off-play-row"); vr.appendChild(vb); wrap.appendChild(vr); }
     lines.forEach(function (ln) {
       var m = ln.match(/^([VR])\.\s*(.*)$/);
       var marker = m ? (m[1] === "V" ? "℣" : "℟") : null;
@@ -2936,6 +2955,7 @@
       catch (e) { return li.englishDate; }
     }
     function renderBanner() {
+      setLitColor(li.color);
       dateEl.innerHTML =
         '<div class="office-date__pill office-color--' + li.color + '">' + T(li.color) + '</div>' +
         '<div><div class="office-date__lat">' + li.title + "</div>" +
@@ -3095,7 +3115,7 @@
     hymnBlock: hymnBlock, respBlock: respBlock, versicleBlock: versicleBlock,
     renderPsalm: renderPsalm, renderCanticle: renderCanticle, pointedHtml: pointedHtml,
     gloriaBlock: gloriaBlock, chantFor: chantFor, renderExsurge: renderExsurge,
-    playButton: playButton, playGabc: playGabc, stopChantAudio: stopChantAudio, toneIntonationGabc: toneIntonationGabc,
+    playButton: playButton, setLitColor: setLitColor, playGabc: playGabc, stopChantAudio: stopChantAudio, toneIntonationGabc: toneIntonationGabc,
     liturgical: liturgical, loadData: loadData, buildData: buildData,
     getState: function () { return { ROLE: ROLE, OFFICE_MODE: OFFICE_MODE, SUNG: SUNG, LANG: LANG }; },
     setRole: function (r) { ROLE = r === "priest" ? "priest" : "lay"; try { localStorage.setItem("officeRole", ROLE); } catch (e) {} },

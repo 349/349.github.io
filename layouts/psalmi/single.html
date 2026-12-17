@@ -1,49 +1,69 @@
 {{ define "main" }}
-{{- $n := .Params.number -}}
-{{/* Hebrew (Masoretic) numbering for this Vulgate/Septuagint-numbered psalm. The two
-     systems diverge because the Hebrew text splits and merges psalms differently:
-     Vulg 9 = Hebr 9-10; Vulg 10-112 = Hebr +1; Vulg 113 = Hebr 114-115; Vulg 114-115 =
-     Hebr 116; Vulg 116-145 = Hebr +1; Vulg 146-147 = Hebr 147; the rest coincide. */}}
-{{- $heb := "" -}}
-{{- if le $n 8 -}}{{ $heb = string $n }}
-{{- else if eq $n 9 -}}{{ $heb = "9–10" }}
-{{- else if le $n 112 -}}{{ $heb = string (add $n 1) }}
-{{- else if eq $n 113 -}}{{ $heb = "114–115" }}
-{{- else if eq $n 114 -}}{{ $heb = "116 (1–9)" }}
-{{- else if eq $n 115 -}}{{ $heb = "116 (10–19)" }}
-{{- else if le $n 145 -}}{{ $heb = string (add $n 1) }}
-{{- else if eq $n 146 -}}{{ $heb = "147 (1–11)" }}
-{{- else if eq $n 147 -}}{{ $heb = "147 (12–20)" }}
-{{- else -}}{{ $heb = string $n }}
-{{- end -}}
-<article class="wrap">
-  <header class="page-head">
+{{- $n := int .Params.number -}}
+{{- $verses := index site.Data.psalter_pointed (string $n) -}}
+{{- $labels := index site.Data.psalter_labels (string $n) -}}
+{{- $heb := partial "psalter/hebrew.html" $n -}}
+{{- $use := partial "psalter/use.html" $n -}}
+{{- $letters := slice "Aleph" "Beth" "Ghimel" "Daleth" "He" "Vau" "Zain" "Heth" "Teth" "Iod" "Caph" "Lamed" "Mem" "Nun" "Samech" "Ain" "Phe" "Sade" "Coph" "Res" "Sin" "Tau" -}}
+<article class="wrap psalm" id="psalm">
+  <header class="page-head psalm-head">
     <p class="entry-meta">
       <span class="kicker">Psalmus {{ $n }}</span>
       <span class="dot"></span> <span title="Hebrew (Masoretic) numbering">Hebr. {{ $heb }}</span>
-      {{- with .Params.penitential }} <span class="dot"></span> <span>{{ . }}</span>{{ end -}}
+      {{- with .Params.penitential }} <span class="dot"></span> <span>{{ . }}</span>
+      {{- else }}{{ with $use }} <span class="dot"></span> <span>{{ . }} psalm</span>{{ end }}{{ end -}}
     </p>
-    <h1>{{ .Params.incipit | default .Title }}</h1>
+    <h1>{{ .Params.incipit }}</h1>
     {{- with .Params.argument }}<p class="lede">{{ . }}</p>{{ end -}}
-    <div class="entry-meta"><span>{{ .Params.source | default "Clementine Vulgate (Gallican)" }}</span></div>
+    <div class="psalm-tools" hidden>
+      <button type="button" class="psalm-toggle" data-psalm-plain aria-pressed="false">Hide accents &amp; pointing</button>
+    </div>
   </header>
 
   <div class="psalm-text">
-    {{- range $i, $v := .Params.verses }}
-    <p class="psalm-verse"><span class="v-num">{{ add $i 1 }}</span><span class="v-text">{{ $v }}</span></p>
+    {{- range $i, $v := $verses }}
+    {{- if and (eq $n 118) (eq (mod $i 8) 0) }}
+    <h2 class="psalm-letter">{{ index $letters (div $i 8) }}</h2>
     {{- end }}
+    {{- $parts := split $v "*" -}}
+    {{- $h1 := index $parts 0 | strings.TrimSpace | htmlEscape | replaceRE ` ?‡ ?` ` <span class="psalm-flex" aria-hidden="true">†</span> ` -}}
+    {{- $h2 := delimit (after 1 $parts) "*" | strings.TrimSpace | htmlEscape -}}
+    {{- $first := or (eq $i 0) (and (eq $n 118) (eq (mod $i 8) 0)) }}
+    <p class="psalm-verse{{ if $first }} psalm-verse--first{{ end }}"><span class="v-num">{{ index $labels $i }}</span><span class="v-text"><span class="hemi">{{ $h1 | safeHTML }}&nbsp;<span class="psalm-med" aria-hidden="true">*</span></span> <span class="hemi hemi--2">{{ $h2 | safeHTML }}</span></span></p>
+    {{- end }}
+    <p class="psalm-verse psalm-gloria"><span class="v-num"></span><span class="v-text"><span class="hemi">Glória Patri, et Fílio,&nbsp;<span class="psalm-med" aria-hidden="true">*</span></span> <span class="hemi hemi--2">et Spirítui Sancto.</span></span></p>
+    <p class="psalm-verse psalm-gloria"><span class="v-num"></span><span class="v-text"><span class="hemi">Sicut erat in princípio, et nunc, et semper,&nbsp;<span class="psalm-med" aria-hidden="true">*</span></span> <span class="hemi hemi--2">et in sǽcula sæculórum. Amen.</span></span></p>
   </div>
 
-  <nav class="psalm-nav" aria-label="Adjacent psalms">
-    {{- with site.GetPage (printf "/psalmi/%d" (sub $n 1)) }}<a href="{{ .RelPermalink }}">← Psalmus {{ .Params.number }}</a>{{ else }}<span></span>{{ end }}
-    <a href="{{ "/psalmi/" | relURL }}">All psalms</a>
-    {{- with site.GetPage (printf "/psalmi/%d" (add $n 1)) }}<a href="{{ .RelPermalink }}">Psalmus {{ .Params.number }} →</a>{{ else }}<span></span>{{ end }}
-  </nav>
+  <p class="psalm-source muted">Clementine Vulgate (Gallican psalter), divided into verses and pointed as in the Roman Breviary: <span class="psalm-med">*</span> marks the mediant, <span class="psalm-flex">†</span> the flex.</p>
 
-  {{- with .Params.tags }}
-  <footer style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--rule)">
-    {{ partial "tags.html" $ }}
-  </footer>
-  {{- end }}
+  <nav class="psalm-nav" aria-label="Adjacent psalms">
+    {{- with site.GetPage (printf "/psalmi/%d" (sub $n 1)) }}<a href="{{ .RelPermalink }}">← {{ .Params.number }}. {{ .Params.incipit }}</a>{{ else }}<span></span>{{ end }}
+    <a href="{{ "/psalmi/" | relURL }}">All psalms</a>
+    {{- with site.GetPage (printf "/psalmi/%d" (add $n 1)) }}<a href="{{ .RelPermalink }}">{{ .Params.number }}. {{ .Params.incipit }} →</a>{{ else }}<span></span>{{ end }}
+  </nav>
 </article>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+(function () {
+  var art = document.getElementById("psalm"), btn = art && art.querySelector("[data-psalm-plain]");
+  if (!btn) return;
+  btn.parentNode.hidden = false;
+  var nodes = [], walker = document.createTreeWalker(art.querySelector(".psalm-text"), NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) nodes.push([walker.currentNode, walker.currentNode.nodeValue]);
+  function set(plain) {
+    art.classList.toggle("psalm--plain", plain);
+    btn.setAttribute("aria-pressed", plain ? "true" : "false");
+    btn.textContent = plain ? "Show accents & pointing" : "Hide accents & pointing";
+    nodes.forEach(function (p) {
+      p[0].nodeValue = plain ? p[1].normalize("NFD").replace(/\u0301/g, "").normalize("NFC") : p[1];
+    });
+    try { localStorage.setItem("psalm-plain", plain ? "1" : "0"); } catch (e) {}
+  }
+  btn.addEventListener("click", function () { set(!art.classList.contains("psalm--plain")); });
+  try { if (localStorage.getItem("psalm-plain") === "1") set(true); } catch (e) {}
+})();
+</script>
 {{ end }}

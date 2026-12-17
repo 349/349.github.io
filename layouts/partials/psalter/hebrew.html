@@ -1,0 +1,17 @@
+{{- /* Hebrew (Masoretic) number for a Vulgate/Septuagint-numbered psalm. The systems
+       diverge because the Hebrew splits and merges psalms differently: Vulg 9 = Hebr 9–10;
+       10–112 = +1; 113 = 114–115; 114–115 = 116; 116–145 = +1; 146–147 = 147. */ -}}
+{{- $n := int . -}}
+{{- $h := "" -}}
+{{- if le $n 8 -}}{{ $h = string $n }}
+{{- else if eq $n 9 -}}{{ $h = "9–10" }}
+{{- else if le $n 112 -}}{{ $h = string (add $n 1) }}
+{{- else if eq $n 113 -}}{{ $h = "114–115" }}
+{{- else if eq $n 114 -}}{{ $h = "116:1–9" }}
+{{- else if eq $n 115 -}}{{ $h = "116:10–19" }}
+{{- else if le $n 145 -}}{{ $h = string (add $n 1) }}
+{{- else if eq $n 146 -}}{{ $h = "147:1–11" }}
+{{- else if eq $n 147 -}}{{ $h = "147:12–20" }}
+{{- else -}}{{ $h = string $n }}
+{{- end -}}
+{{- return $h -}}

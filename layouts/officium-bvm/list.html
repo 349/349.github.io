@@ -26,7 +26,7 @@
   window.PSALTER_BASE = "/psalmi/";
   window.DATA_VER = "{{ now.Unix }}";
 </script>
-<script src="https://cdn.jsdelivr.net/npm/exsurge@0.0.0/dist/exsurge.js" defer></script>
+<script src="/js/exsurge.js" defer></script>
 {{- /* office.js first: on this page it only exposes window.OfficeKit (shared renderers). */}}
 <script>{{ (resources.Get "js/office.js").Content | safeJS }}</script>
 <script>{{ (resources.Get "js/bvm.js").Content | safeJS }}</script>

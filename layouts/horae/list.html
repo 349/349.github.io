@@ -8,7 +8,7 @@
   produces a new cache version.
 */ -}}
 {{- $ver := now.Unix | string -}}
-{{- $exsurge := "https://cdn.jsdelivr.net/npm/exsurge@0.0.0/dist/exsurge.js" -}}
+{{- $exsurge := "/js/exsurge.js" -}}   {{- /* bundled with the site: no outside requests */ -}}
 {{- $scope := "/horae/" -}}
 {{- $dataFiles := slice -}}
 {{- range os.ReadDir "static/data" }}{{ if and (not .IsDir) (strings.HasSuffix .Name ".json") }}{{ $dataFiles = $dataFiles | append .Name }}{{ end }}{{ end -}}
@@ -16,8 +16,6 @@
 {{- $sw := resources.Get "horae/sw.js" | resources.ExecuteAsTemplate "horae/sw.js" $ctx -}}
 {{- $manifest := resources.Get "horae/manifest.webmanifest" | resources.ExecuteAsTemplate "horae/manifest.webmanifest" $ctx -}}
 {{- $css := slice (resources.Get "css/main.css") (resources.Get "horae/horae.css") | resources.Concat "horae/app.css" | minify -}}
-{{- $disclaimer := "" -}}
-{{- with site.GetPage "/officium" }}{{ range first 1 (findRE `(?s)<blockquote>.*?</blockquote>` .Content) }}{{ $disclaimer = . }}{{ end }}{{ end -}}
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
@@ -104,7 +102,6 @@
     <h3>Recitation</h3>
     <div id="horae-controls"></div>
     <h3>About</h3>
-    {{ with $disclaimer }}{{ . | safeHTML }}{{ else }}<blockquote><p>This is a <strong>study and reference aid</strong>, not an approved liturgical book. It should <strong>not</strong> be relied on to fulfil the obligation of the Office — for that, use approved books and the current Ordo.</p></blockquote>{{ end }}
     {{ .Content }}
     <p class="horae-small" id="horae-install-hint" hidden>To install: in Safari tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</p>
     <p class="horae-small" id="horae-cache-state"></p>

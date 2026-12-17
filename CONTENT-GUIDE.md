@@ -18,7 +18,6 @@ Everything you need to add to the site without re-deriving the conventions. Two 
 |---|---|---|
 | Essay / blog | `content/essays/` | `/essays/<slug>/` |
 | Favorite poem | `content/poems/` | `/poems/<slug>/` |
-| Vulgate text + audio | `content/vulgate/` | `/vulgate/<slug>/` |
 | Etymology note | `content/etymology/` | `/etymology/<slug>/` |
 | Photo collection | `content/photography/<name>/index.md` + images | `/photography/<name>/` |
 | Standalone page (e.g. About) | `content/<name>.md` | `/<name>/` |
@@ -53,11 +52,11 @@ draft: true             # keeps it out of the built site until removed
 - Lowercase, hyphenated: `anglican-music`, `public-domain`, `george-herbert`.
 - Tags are the connective tissue of the garden. Reuse existing tags before inventing new ones.
 - Every tag automatically gets a page at `/tags/<tag>/` and is clickable in the home filter bar.
-- Good tag families so far: *poetry, etymology, vulgate, latin, greek, devotional, public-domain, church.*
+- Good tag families so far: *poetry, etymology, latin, greek, devotional, public-domain, church.*
 
 ---
 
-## The three specialized formats
+## The specialized formats
 
 ### Poems — `content/poems/`
 
@@ -71,24 +70,6 @@ In all things Thee to see,
 ```
 
 **Copyright:** prefer public-domain works (author died 70+ years ago). For in-copyright poems, quote an excerpt only, attribute clearly, and link to a full source — never the whole poem.
-
-### Vulgate text + audio — `content/vulgate/`
-
-1. Drop the recording in `static/audio/` (e.g. `static/audio/psalmus-22.mp3`).
-2. Reference it with the `audio` shortcode; wrap the Latin in the text block:
-
-```markdown
-{{< audio src="/audio/psalmus-22.mp3" title="Read aloud" >}}
-
-<div class="textaudio__latin">
-
-Dominus regit me, et nihil mihi deerit:
-in loco pascuae ibi me collocavit.
-
-</div>
-```
-
-Keep a blank line between stanzas. The Clementine Vulgate text is public domain; note where each recording came from.
 
 ### Photo collections — `content/photography/<name>/`
 
