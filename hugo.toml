@@ -66,6 +66,10 @@ summaryLength = 30
     url = "/officium/"
     weight = 3.5
   [[menu.main]]
+    name = "Little Office"
+    url = "/officium-bvm/"
+    weight = 3.6
+  [[menu.main]]
     name = "Psalter"
     url = "/psalmi/"
     weight = 4

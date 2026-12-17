@@ -1,0 +1,170 @@
+/* =============================================================================
+   Horae — the Office as a home-screen app.
+   Layered on top of main.css (same tokens, same office styles); this file only
+   re-lays the page for one hand on a phone: pinned Hours strip, large reading
+   size, a text-size control and a light option. No liturgical styling changes.
+   ============================================================================ */
+
+:root {
+  --h-size: 17px;                 /* root size; the Latin reads at 1.15× this ≈ 19.5px */
+  --h-gutter: 16px;
+  --h-bar: 3.1rem;                /* Hours strip height (without the safe-area inset) */
+  --h-status: #16171b;            /* iOS status-bar band — dark in both themes */
+  color-scheme: dark;
+}
+html { font-size: var(--h-size); }
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg:          #f5f0e6;         /* parchment */
+  --bg-elev:     #ece5d6;
+  --ink:         #2a2621;
+  --ink-strong:  #17150f;
+  --ink-muted:   #625c52;
+  --ink-faint:   #8c8577;
+  --rule:        #d8ceba;
+  --rule-soft:   #e4dccb;
+  --accent:      #7d5f17;         /* gold, darkened to read on parchment */
+  --accent-hi:   #5e470f;
+  --accent-dim:  #a88a45;
+  --rubric:      #a3301c;         /* true rubric red */
+  --selection:   #eadcb5;
+}
+
+body.horae-body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0 0 calc(env(safe-area-inset-bottom) + 3rem);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* ---------- pinned bar: status band + Hours strip + two small buttons ---------- */
+.horae-bar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  padding-top: env(safe-area-inset-top);
+  box-shadow: inset 0 env(safe-area-inset-top) 0 0 var(--h-status);
+}
+.horae-bar__row {
+  display: flex; align-items: center; gap: 0.25rem;
+  height: var(--h-bar);
+  padding: 0 calc(env(safe-area-inset-right) + 6px) 0 calc(env(safe-area-inset-left) + 6px);
+}
+.horae-bar .office-hours {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; flex-wrap: nowrap; gap: 0.3rem; margin: 0;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; scrollbar-width: none;
+  padding: 0 0.2rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 0.35rem, #000 calc(100% - 0.35rem), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 0.35rem, #000 calc(100% - 0.35rem), transparent 100%);
+}
+.horae-bar .office-hours::-webkit-scrollbar { display: none; }
+.horae-bar .office-hour-btn {
+  flex: 0 0 auto; scroll-snap-align: center;
+  font-size: 0.86rem; padding: 0.42rem 0.72rem; min-height: 2.2rem;
+  touch-action: manipulation;
+}
+.horae-icon-btn {
+  flex: 0 0 auto;
+  width: 2.5rem; height: 2.5rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--ink-muted);
+  border: 1px solid transparent; border-radius: 999px;
+  font: 600 0.95rem/1 var(--font-serif); cursor: pointer;
+  touch-action: manipulation;
+}
+.horae-icon-btn:hover, .horae-icon-btn:focus-visible { color: var(--accent-hi); border-color: var(--rule); outline: none; }
+.horae-icon-btn svg { width: 1.2rem; height: 1.2rem; }
+
+.horae-offline {
+  display: none;
+  margin: 0; padding: 0.2rem calc(env(safe-area-inset-right) + var(--h-gutter)) 0.3rem calc(env(safe-area-inset-left) + var(--h-gutter));
+  font: 0.72rem/1.3 var(--font-sans); color: var(--ink-muted); letter-spacing: 0.01em;
+}
+.is-offline .horae-offline { display: block; }
+
+/* ---------- reading column ---------- */
+.horae-main {
+  padding: 0 calc(env(safe-area-inset-right) + var(--h-gutter)) 0 calc(env(safe-area-inset-left) + var(--h-gutter));
+  max-width: calc(var(--measure) + 2 * var(--h-gutter));
+  margin: 0 auto;
+}
+.horae .office { margin-top: 0; }
+.horae .office-date {
+  display: flex; align-items: center; gap: 0.6rem;
+  background: none; border: 0; padding: 0; margin: 0.8rem 0 0.3rem;
+}
+.horae .office-date__pill { font-size: 0.56rem; padding: 0.25em 0.6em; }
+.horae .office-date__lat { font-size: 1rem; line-height: 1.3; }
+.horae .office-date__en { font-size: 0.72rem; line-height: 1.35; }
+.horae .office-view { scroll-margin-top: calc(env(safe-area-inset-top) + var(--h-bar) + 0.5rem); }
+.horae .office-hour__title { font-size: 1.5rem; margin: 1rem 0 0.9rem; padding-bottom: 0.45rem; }
+.horae .off-text, .horae .off-pverse, .horae .off-hymn { line-height: 1.7; }
+.horae .off-section { margin-top: 2rem; }
+.horae .office-todo {
+  background: none; border: 0; border-left: 2px solid var(--rule); border-radius: 0;
+  padding: 0.05rem 0 0.05rem 0.7rem; margin: 0.5rem 0; font-size: 0.74rem; line-height: 1.45;
+}
+
+/* chant stays sharp in both themes */
+html[data-theme="light"] .off-exsurge svg path,
+html[data-theme="light"] .off-exsurge svg use,
+html[data-theme="light"] .off-exsurge svg rect { fill: #1f1c17; }
+html[data-theme="light"] .off-exsurge svg line:not(.StaffLine) { stroke: #1f1c17; }
+html[data-theme="light"] .off-exsurge svg text,
+html[data-theme="light"] .off-exsurge svg tspan { fill: #2a2621; }
+html[data-theme="light"] .off-exsurge svg .StaffLine { stroke: #b8452f; }
+html[data-theme="light"] .off-exsurge svg .DropCap text,
+html[data-theme="light"] .off-exsurge svg .DropCap tspan { fill: #a3301c; }
+html[data-theme="light"] .office-hour-btn.is-active,
+html[data-theme="light"] .office-role-btn.is-active { color: #fffaf0; }
+
+/* ---------- sheets (settings + about) ---------- */
+.horae-sheet {
+  border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 40rem;
+  max-height: 88dvh;
+  background: var(--bg-elev); color: var(--ink);
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -12px 40px rgba(0,0,0,.35);
+}
+.horae-sheet::backdrop { background: rgba(8, 8, 10, 0.55); }
+.horae-sheet__inner {
+  padding: 1rem calc(env(safe-area-inset-right) + 1.1rem) calc(env(safe-area-inset-bottom) + 1.4rem) calc(env(safe-area-inset-left) + 1.1rem);
+  overflow-y: auto; max-height: 88dvh;
+}
+.horae-sheet__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
+.horae-sheet h2 { margin: 0; font: 600 1.25rem/1.2 var(--font-serif); color: var(--ink-strong); }
+.horae-sheet h3 {
+  margin: 1.3rem 0 0.5rem; font: 600 0.7rem/1 var(--font-sans); letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+.horae-sheet p { margin: 0.4rem 0; font-size: 0.95rem; line-height: 1.55; }
+.horae-sheet blockquote {
+  margin: 0.6rem 0; padding: 0.1rem 0 0.1rem 0.9rem;
+  border-left: 2px solid var(--accent-dim); color: var(--ink);
+}
+.horae-sheet blockquote p { font-size: 0.92rem; }
+.horae-sheet .office-roles { margin: 0.5rem 0 0.2rem; }
+.horae-sheet .office-datepick { margin: 0.2rem 0 0.2rem; }
+.horae-small { font: 0.75rem/1.45 var(--font-sans); color: var(--ink-muted); }
+
+.horae-seg { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.horae-seg button {
+  font: 0.86rem/1 var(--font-sans); padding: 0.55rem 0.9rem; min-height: 2.5rem;
+  border: 1px solid var(--rule); border-radius: 999px;
+  background: transparent; color: var(--ink); cursor: pointer; touch-action: manipulation;
+}
+.horae-seg button[aria-pressed="true"] { background: var(--accent-dim); border-color: var(--accent-dim); color: #16171b; }
+html[data-theme="light"] .horae-seg button[aria-pressed="true"] { color: #fffaf0; }
+.horae-seg .horae-size-a { font-family: var(--font-serif); min-width: 3rem; }
+.horae-seg .horae-size-a--big { font-size: 1.15rem; }
+.horae-size-val { font: 0.8rem/1 var(--font-sans); color: var(--ink-muted); min-width: 3.2rem; text-align: center; }
+.horae-sample { margin: 0.7rem 0 0; font-family: var(--font-serif); font-size: 1.15rem; color: var(--ink); }
+.horae-sample .rub { color: var(--rubric); }
+.horae-sheet .office-roles { gap: 0.45rem; margin: 0.2rem 0 0.9rem; }
+.horae-sheet .office-roles__label { flex: 0 0 100%; margin: 0; }
+.horae-sheet .office-role-btn { min-height: 2.4rem; touch-action: manipulation; }
+html[data-theme="light"] .office-role-btn.is-active,
+html[data-theme="light"] .horae-seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }

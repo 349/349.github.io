@@ -1,0 +1,147 @@
+{
+ "_note": "UI translations for the Little Office (assets/js/bvm.js) and the English rubric directions in bvm_office.json, merged on top of data/i18n.json at runtime. Keys are the exact English strings; the Latin text is never translated.",
+ "said silently": {
+  "de": "still gebetet",
+  "fr": "dit en silence"
+ },
+ "Invitatory": {
+  "de": "Invitatorium",
+  "fr": "Invitatoire"
+ },
+ "Nocturn": {
+  "de": "Nokturn",
+  "fr": "Nocturne"
+ },
+ "Lessons": {
+  "de": "Lesungen",
+  "fr": "Leçons"
+ },
+ "Lesson": {
+  "de": "Lesung",
+  "fr": "Leçon"
+ },
+ "Versicle": {
+  "de": "Versikel",
+  "fr": "Verset"
+ },
+ "Absolution": {
+  "de": "Absolution",
+  "fr": "Absolution"
+ },
+ "Final Antiphon of Our Lady": {
+  "de": "Marianische Schlussantiphon",
+  "fr": "Antienne finale à la Sainte Vierge"
+ },
+ "Benedictus": {
+  "de": "Benedictus",
+  "fr": "Benedictus"
+ },
+ "Magnificat": {
+  "de": "Magnificat",
+  "fr": "Magnificat"
+ },
+ "Nunc dimittis": {
+  "de": "Nunc dimittis",
+  "fr": "Nunc dimittis"
+ },
+ "Te Deum": {
+  "de": "Te Deum",
+  "fr": "Te Deum"
+ },
+ "Confiteor": {
+  "de": "Confíteor",
+  "fr": "Confíteor"
+ },
+ "Through the year": {
+  "de": "Im Jahreskreis",
+  "fr": "Au cours de l'année"
+ },
+ "Christmas to the Purification": {
+  "de": "Von Weihnachten bis Mariä Lichtmess",
+  "fr": "De Noël à la Purification"
+ },
+ "Septuagesima to Easter": {
+  "de": "Von Septuagesima bis Ostern",
+  "fr": "De la Septuagésime à Pâques"
+ },
+ "without Alleluia": {
+  "de": "ohne Alleluja",
+  "fr": "sans Alléluia"
+ },
+ "Sunday, Monday, Thursday": {
+  "de": "Sonntag, Montag, Donnerstag",
+  "fr": "dimanche, lundi, jeudi"
+ },
+ "Tuesday, Friday": {
+  "de": "Dienstag, Freitag",
+  "fr": "mardi, vendredi"
+ },
+ "Wednesday, Saturday": {
+  "de": "Mittwoch, Samstag",
+  "fr": "mercredi, samedi"
+ },
+ "This Hour already belongs to the following day: its season begins at First Vespers.": {
+  "de": "Diese Hore gehört bereits zum folgenden Tag: Seine Zeit beginnt mit der Ersten Vesper.",
+  "fr": "Cette Heure appartient déjà au jour suivant : son temps commence aux premières Vêpres."
+ },
+ "This Hour is not yet in the data.": {
+  "de": "Diese Hore ist in den Daten noch nicht enthalten.",
+  "fr": "Cette Heure ne figure pas encore dans les données."
+ },
+ "This part failed to render:": {
+  "de": "Dieser Teil konnte nicht dargestellt werden:",
+  "fr": "Cette partie n'a pas pu s'afficher :"
+ },
+ "(notation unavailable; showing pointed text)": {
+  "de": "(Notation nicht verfügbar; punktierter Text wird gezeigt)",
+  "fr": "(notation indisponible ; texte pointé affiché)"
+ },
+ "all kneel": {
+  "de": "alle knien",
+  "fr": "tous s'agenouillent"
+ },
+ "(canticle text to be added)": {
+  "de": "(Text des Canticums folgt)",
+  "fr": "(texte du cantique à venir)"
+ },
+ "All kneel for the verse Te ergo quǽsumus.": {
+  "de": "Beim Vers Te ergo quǽsumus knien alle.",
+  "fr": "Tous s'agenouillent au verset Te ergo quǽsumus."
+ },
+ "If Lauds follows at once, Matins ends here; otherwise the collect and conclusion below are said.": {
+  "de": "Folgen die Laudes unmittelbar, so endet die Matutin hier; andernfalls werden die folgende Oration und der Schluss gebetet.",
+  "fr": "Si les Laudes suivent aussitôt, les Matines s'achèvent ici ; sinon, on dit l'oraison et la conclusion ci-dessous."
+ },
+ "One nocturn is said; its psalms change with the day of the week.": {
+  "de": "Es wird eine Nokturn gebetet; ihre Psalmen wechseln mit dem Wochentag.",
+  "fr": "On dit un seul nocturne ; ses psaumes changent selon le jour de la semaine."
+ },
+ "Said by all, each signing himself with the sign of the cross.": {
+  "de": "Von allen gesprochen; jeder bezeichnet sich mit dem Kreuzzeichen.",
+  "fr": "Dit par tous, chacun se signant du signe de la croix."
+ },
+ "The Pater noster is said silently; then the absolution and, before each lesson, a blessing.": {
+  "de": "Das Pater noster wird still gebetet; dann folgen die Absolution und vor jeder Lesung ein Segen.",
+  "fr": "Le Pater noster se dit en silence ; puis l'absolution et, avant chaque leçon, une bénédiction."
+ },
+ "The Te Deum is omitted in Advent and from Septuagesima to Easter; the third responsory is said instead.": {
+  "de": "Im Advent und von Septuagesima bis Ostern entfällt das Te Deum; statt dessen wird das dritte Responsorium gebetet.",
+  "fr": "Le Te Deum est omis pendant l'Avent et de la Septuagésime à Pâques ; on dit à sa place le troisième répons."
+ },
+ "The first stanza is said kneeling.": {
+  "de": "Die erste Strophe wird kniend gebetet.",
+  "fr": "La première strophe se dit à genoux."
+ },
+ "The invitatory antiphon is intoned and repeated after each strophe of the Venite.": {
+  "de": "Die Invitatoriumsantiphon wird angestimmt und nach jeder Strophe des Venite wiederholt.",
+  "fr": "L'antienne invitatoire est entonnée et reprise après chaque strophe du Venite."
+ },
+ "The priest gives the blessing, making the sign of the cross over those present.": {
+  "de": "Der Priester erteilt den Segen und macht das Kreuzzeichen über die Anwesenden.",
+  "fr": "Le prêtre donne la bénédiction en traçant le signe de croix sur les assistants."
+ },
+ "The psalms are said without an antiphon.": {
+  "de": "Die Psalmen werden ohne Antiphon gebetet.",
+  "fr": "Les psaumes se disent sans antienne."
+ }
+}

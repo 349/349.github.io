@@ -44,7 +44,7 @@
   // The Office data (psalter text, pointing, ordinary, ferial scheme) is fetched
   // as separate JSON files rather than inlined. Inlining ~420 KB of JSON into the
   // page was fragile; fetch + JSON.parse handles the large payloads cleanly.
-  var PSALTER = [], PT = {}, LABELS = {}, ORD = {}, SCHEME = {}, PS = {}, VESP = {}, LAUD = {}, CANT = {}, LITTLE = {}, SANCT = {}, TEMPORAL = {}, HYMNS = {}, SUNDAY_G = {}, SANCT_O = {}, SANCT_G = {}, COMMONS = {}, CHANT_IDX = {}, FESTAL = {}, LITTLEHR = {}, PRECES = {}, FIRSTVESP = {}, COMM = {}, MARIANC = {}, HYMNC = {}, RESPC = {}, MOVPROP = {}, I18N = {}, MATINS = {};
+  var PSALTER = [], PT = {}, LABELS = {}, ORD = {}, SCHEME = {}, PS = {}, VESP = {}, LAUD = {}, CANT = {}, LITTLE = {}, SANCT = {}, TEMPORAL = {}, HYMNS = {}, SUNDAY_G = {}, SANCT_O = {}, SANCT_G = {}, COMMONS = {}, CHANT_IDX = {}, FESTAL = {}, LITTLEHR = {}, PRECES = {}, FIRSTVESP = {}, COMM = {}, MARIANC = {}, HYMNC = {}, RESPC = {}, MOVPROP = {}, I18N = {}, MATINS = {}, MFEAST = {};
   // Ferial psalm-antiphon data per Hour (each: weekday → [{n|cant, d?, a}]).
   var FERIAL = {};
   function buildData(d) {
@@ -77,6 +77,7 @@
     MOVPROP = dearray(d.MOVPROP != null ? d.MOVPROP : window.MOVPROP) || {};
     I18N = dearray(d.I18N != null ? d.I18N : window.I18N) || {};
     MATINS = dearray(d.MATINS != null ? d.MATINS : window.MATINS) || {};
+    MFEAST = dearray(d.MFEAST) || {};
     FERIAL = { vesperae: VESP, laudes: LAUD };
     PS = {};
     PSALTER.forEach(function (p) { if (p && p.n != null) PS[p.n] = p.verses; });
@@ -89,7 +90,7 @@
     // base can't trigger a mixed-content block on the https page.
     try { base = new URL(base, location.href).pathname; } catch (e) {}
     if (base.charAt(base.length - 1) !== "/") base += "/";
-    var names = { PSALTER: "psalter.json", POINTED: "psalter_pointed.json", LABELS: "psalter_labels.json", ORDINARY: "office_ordinary.json", SCHEME: "ferial_psalter.json", VESPERS: "ferial_vespers.json", LAUDS: "ferial_lauds.json", CANTICLES: "canticles.json", HOURS: "ferial_hours.json", SANCTORAL: "sanctoral.json", TEMPORAL: "temporal.json", HYMNS: "ferial_hymns.json", SUNDAYGOSPEL: "sunday_gospel.json", SANCTCOLLECTS: "sanctoral_collects.json", SANCTGOSPEL: "sanctoral_gospel.json", COMMONS: "commons.json", CHANT: "chant.json", FESTAL: "festal_psalms.json", LITTLEHR: "little_hours.json", PRECES: "preces.json", FIRSTVESP: "first_vespers.json", COMM: "commemorations.json", MARIANC: "marian_chant.json", HYMNC: "hymn_chant.json", RESPC: "resp_chant.json", MOVPROP: "movable_propers.json", I18N: "i18n.json", MATINS: "matins_ferial.json" };
+    var names = { PSALTER: "psalter.json", POINTED: "psalter_pointed.json", LABELS: "psalter_labels.json", ORDINARY: "office_ordinary.json", SCHEME: "ferial_psalter.json", VESPERS: "ferial_vespers.json", LAUDS: "ferial_lauds.json", CANTICLES: "canticles.json", HOURS: "ferial_hours.json", SANCTORAL: "sanctoral.json", TEMPORAL: "temporal.json", HYMNS: "ferial_hymns.json", SUNDAYGOSPEL: "sunday_gospel.json", SANCTCOLLECTS: "sanctoral_collects.json", SANCTGOSPEL: "sanctoral_gospel.json", COMMONS: "commons.json", CHANT: "chant.json", FESTAL: "festal_psalms.json", LITTLEHR: "little_hours.json", PRECES: "preces.json", FIRSTVESP: "first_vespers.json", COMM: "commemorations.json", MARIANC: "marian_chant.json", HYMNC: "hymn_chant.json", RESPC: "resp_chant.json", MOVPROP: "movable_propers.json", I18N: "i18n.json", MATINS: "matins_ferial.json", MFEAST: "matins_feasts.json" };
     var keys = Object.keys(names), left = keys.length, out = {};
     if (!window.fetch) { DIAG.push("no window.fetch"); cb(out); return; }
     var ver = window.DATA_VER ? "?v=" + window.DATA_VER : "";
@@ -329,12 +330,25 @@
   // Priest vs. non-priest recitation. When a priest (or deacon) presides,
   // "Dominus vobiscum / Et cum spiritu tuo" is used; laypeople and private
   // recitation substitute "Domine, exaudi orationem meam / Et clamor meus...".
-  var ROLE = "lay";   // default: no ordained minister presiding
-  var SUNG = true;    // default: sung (chant notation) vs said (pointed text)
-  // How much of a sung psalm is set to notation. Default "incipit": the tone is set over
-  // the first verse and the rest follow as pointed text, the way a printed psalter does it.
-  // "full" sets every verse. Either way no verse is ever hidden. Remembered per reader.
-  var NOTATION = (function () { try { return localStorage.getItem("officeNotation") === "full" ? "full" : "incipit"; } catch (e) { return "full"; } })();
+  // Remembered per reader, and shared with the Little Office page (assets/js/bvm.js).
+  var ROLE = (function () { try { return localStorage.getItem("officeRole") === "priest" ? "priest" : "lay"; } catch (e) { return "lay"; } })();
+  // One three-way reading mode, remembered per reader:
+  //   said     — pointed text throughout, no notation
+  //   sung     — the tone set over the first verse, the rest as pointed text (default,
+  //              the way a printed psalter prints it)
+  //   sungfull — every verse set to the tone
+  // No verse is ever hidden in any of the three. SUNG and NOTATION are derived from it so
+  // the render paths below stay simple.
+  var OFFICE_MODE = (function () {
+    try {
+      var m = localStorage.getItem("officeMode");
+      if (m === "said" || m === "sung" || m === "sungfull") return m;
+      if (localStorage.getItem("officeNotation") === "full") return "sungfull";   // migrate the old pair
+    } catch (e) {}
+    return "sung";
+  })();
+  var SUNG = OFFICE_MODE !== "said";
+  var NOTATION = OFFICE_MODE === "sungfull" ? "full" : "incipit";
   // UI language for the English scaffolding (rubric directions, section labels, banners).
   // The Latin liturgical text is never translated. en | de | fr.
   var LANG = (function () { try { return localStorage.getItem("officeLang") || "en"; } catch (e) { return "en"; } })();
@@ -1286,6 +1300,280 @@
     return view;
   }
 
+  /* ---------- Matins lessons (Scripture occurring, homilies, legends) ----------
+     Data: /data/lect_<group>.json, keyed by the Divinum Officium Tempora file name
+     ("Pent05-3", "Adv1-0", "Nat07", month files "081-2") and lect_sancti.json keyed
+     MM-DD. Each entry: {l:{n:{t?,ref?,x:[para…]}}, r:{n:[line…]}}. Loaded lazily the
+     first time Matins is opened, from the same ?v= URL the Horae app precaches. */
+  var LECT = {}, LECT_PENDING = {};
+  function lectLoad(group, cb) {
+    if (LECT[group] !== undefined) { cb(LECT[group]); return; }
+    if (LECT_PENDING[group]) { LECT_PENDING[group].push(cb); return; }
+    LECT_PENDING[group] = [cb];
+    var base = String(window.DATA_BASE || "/data/").replace(/["'\s]/g, "") || "/data/";
+    try { base = new URL(base, location.href).pathname; } catch (e) {}
+    if (base.charAt(base.length - 1) !== "/") base += "/";
+    var url = base + "lect_" + group + ".json" + (window.DATA_VER ? "?v=" + window.DATA_VER : "");
+    var done = function (j) {
+      LECT[group] = j || null;
+      var q = LECT_PENDING[group]; delete LECT_PENDING[group];
+      q.forEach(function (f) { try { f(LECT[group]); } catch (e) { if (window.console) console.error(e); } });
+    };
+    if (!window.fetch) { done(null); return; }
+    fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(done, function () { done(null); });
+  }
+  // Port of Divinum Officium's getweek(): the Tempora week name for a date.
+  function doYday(d) { return 1 + Math.round((dateOnly(d) - new Date(d.getFullYear(), 0, 1)) / 864e5); }   // 1-based, as in DO
+  function doWeek(d) {
+    d = dateOnly(d);
+    var Y = d.getFullYear(), t = doYday(d), day = d.getDate(), month = d.getMonth() + 1;
+    var adv1 = doYday(adventSunday(Y)), xmas = doYday(new Date(Y, 11, 25));
+    if (t >= adv1) {
+      if (t < xmas) return "Adv" + (1 + Math.floor((t - adv1) / 7));
+      return "Nat" + day;
+    }
+    var jan6 = new Date(Y, 0, 6), ordtime = 6 + 7 - jan6.getDay();
+    if (month === 1 && t < ordtime) return "Nat" + String(day).padStart(2, "0");
+    var E = doYday(easter(Y));
+    if (t < E - 63) return "Epi" + (Math.floor((t - ordtime) / 7) + 1);
+    if (t < E - 56) return "Quadp1";
+    if (t < E - 49) return "Quadp2";
+    if (t < E - 42) return "Quadp3";
+    if (t < E) return "Quad" + (1 + Math.floor((t - (E - 42)) / 7));
+    if (t < E + 56) return "Pasc" + Math.floor((t - E) / 7);
+    var n = Math.floor((t - (E + 49)) / 7);
+    if (n < 23) return "Pent" + String(n).padStart(2, "0");
+    var wdist = Math.floor((adv1 - t + 6) / 7);
+    if (wdist < 2) return "Pent24";
+    if (n === 23) return "Pent23";
+    return "Epi" + (8 - wdist);
+  }
+  // Port of monthday() with the 1960 ("modern") rule: from August to Advent the
+  // Scripture follows the month — "081-2" = 1st week of August, Tuesday.
+  function doMonthday(d) {
+    d = dateOnly(d);
+    var Y = d.getFullYear(), month = d.getMonth() + 1;
+    if (month < 7) return "";
+    var t = doYday(d), lit = 0, firsts = [];
+    for (var m = 8; m <= 12; m++) {
+      var f1 = new Date(Y, m - 1, 1), fo = doYday(f1), dw = f1.getDay();
+      var fs = fo - dw; if (dw) fs += 7;           // 1960: first Sunday on or after the 1st
+      firsts.push(fs);
+      if (t >= fs) lit = m; else break;
+    }
+    if (!lit) return "";
+    var adv = doYday(adventSunday(Y));
+    if (lit > 10 && t >= adv) return "";
+    var week = Math.floor((t - firsts[lit - 8]) / 7);
+    if (lit === 10 && week >= 2 && new Date(Y, 9, 1 + ((7 - new Date(Y, 9, 1).getDay()) % 7)).getDate() >= 4) week++;
+    if (lit === 11) { week = 4 - Math.floor((adv - t - 1) / 7); if (week === 1) week = 0; }
+    return String(lit).padStart(2, "0") + (week + 1) + "-" + d.getDay();
+  }
+  function lectGroup(key) {
+    var m = /^(Adv|Nat|Epi|Quadp|Quad|Pasc|Pent)/.exec(key);
+    return m ? m[1].toLowerCase() : "mens";
+  }
+  // The day's temporal Matins lessons: the Tempora file, overlaid in Aug–Nov by the
+  // month's Scripture (only for the Pentecost weeks from VI on and the resumed
+  // Epiphany weeks, as Divinum Officium does).
+  function temporalLessonKeys(d) {
+    var w = doWeek(d), key = /^Nat/.test(w) ? w : w + "-" + d.getDay();
+    // The Sunday within the Christmas octave has its own office (Nat1-0).
+    if (d.getMonth() === 11 && d.getDate() >= 26 && d.getDay() === 0) key = "Nat1-0";
+    var md = "";
+    if (/^(Pent|Epi)/.test(w) && !/^Pent0[1-5]/.test(w)) md = doMonthday(d);
+    return { key: key, md: md };
+  }
+  function mergeLect(a, b) {   // b's lessons/responsories override a's, number by number
+    var o = { l: {}, r: {} };
+    [a, b].forEach(function (s) {
+      if (!s) return;
+      Object.keys(s.l || {}).forEach(function (k) { o.l[k] = s.l[k]; });
+      Object.keys(s.r || {}).forEach(function (k) { o.r[k] = s.r[k]; });
+    });
+    return o;
+  }
+  function joinLessons(a, b) {
+    if (!a) return b; if (!b) return a;
+    var ref = a.ref || b.ref;
+    if (a.ref && b.ref) {
+      var ma = /^(.*?)\s*(\d+):(\d+)-(\d+)$/.exec(a.ref), mb = /^(.*?)\s*(\d+):(\d+)-(\d+)$/.exec(b.ref);
+      if (ma && mb && ma[1] === mb[1] && ma[2] === mb[2] && +mb[3] === +ma[4] + 1) ref = ma[1] + " " + ma[2] + ":" + ma[3] + "-" + mb[4];
+      else ref = a.ref + "; " + b.ref;
+    }
+    return { t: a.t, ref: ref, x: A(a.x).concat(A(b.x)) };
+  }
+  // I-class Sundays keep three nocturns and nine lessons under the 1960 rubrics;
+  // the other Sundays have one nocturn of three (Scripture, Scripture, homily).
+  function isNineLessonSunday(key) {
+    return /^(Adv\d|Quad\d|Pent01)-0$/.test(key);
+  }
+  // Absolution and the three blessings for a three-lesson Matins, by weekday
+  // (Mon/Thu the first nocturn's set, Tue/Fri the second, Wed/Sat the third).
+  var ABSOLUTIONES = [
+    "Exáudi, Dómine Iesu Christe, preces servórum tuórum, et miserére nobis: Qui cum Patre et Spíritu Sancto vivis et regnas in sǽcula sæculórum.",
+    "Ipsíus píetas et misericórdia nos ádiuvet, qui cum Patre et Spíritu Sancto vivit et regnat in sǽcula sæculórum.",
+    "A vínculis peccatórum nostrórum absólvat nos omnípotens et miséricors Dóminus."
+  ];
+  var BENEDICTIONES = [
+    ["Benedictióne perpétua benedícat nos Pater ætérnus.", "Unigénitus Dei Fílius nos benedícere et adiuváre dignétur.", "Spíritus Sancti grátia illúminet sensus et corda nostra."],
+    ["Deus Pater omnípotens sit nobis propítius et clemens.", "Christus perpétuæ det nobis gáudia vitæ.", "Ignem sui amóris accéndat Deus in córdibus nostris."],
+    ["Ille nos benedícat, qui sine fine vivit et regnat.", "Divínum auxílium máneat semper nobíscum.", "Ad societátem cívium supernórum perdúcat nos Rex Angelórum."]
+  ];
+  var PATER_SECRETO = "Pater noster, qui es in cælis, sanctificétur nomen tuum: advéniat regnum tuum: fiat volúntas tua, sicut in cælo, et in terra. Panem nostrum cotidiánum da nobis hódie: et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris:";
+  var BEN_EVANG = "Evangélica léctio sit nobis salus et protéctio.";
+  var BEN_EVANG9 = "Per evangélica dicta, deleántur nostra delícta.";
+  var BEN_FEAST = "Cuius festum cólimus, ipse intercédat pro nobis ad Dóminum.";
+  var GLORIA_RESP = "V. Glória Patri, et Fílio, * et Spirítui Sancto.";
+
+  function lessonEl(n, L, noTuAutem) {
+    var b = el("div", "off-block off-lesson");
+    b.appendChild(el("p", "off-label", "Léctio " + n));
+    if (L.t) b.appendChild(el("p", "off-lesson__title", esc(L.t)));
+    if (L.ref) b.appendChild(el("p", "off-lesson__ref rub", esc(L.ref)));
+    A(L.x).forEach(function (p) {
+      if (p.charAt(0) === "!") b.appendChild(el("p", "off-lesson__ref rub", esc(p.slice(1))));
+      else if (/^(Homilía|Sermo|Ex |Léctio sancti Evangélii)/.test(p) && p.length < 140) b.appendChild(el("p", "off-lesson__title", esc(p)));
+      else b.appendChild(el("p", "off-lesson__text", esc(p)));
+    });
+    if (!noTuAutem) b.appendChild(el("p", "off-versicle-line", '<span class="rub-vr">℣</span>. Tu autem, Dómine, miserére nobis. <span class="rub-vr">℟</span>. Deo grátias.'));
+    return b;
+  }
+  function responsoryEl(n, lines, withGloria) {
+    if (!lines || !lines.length) return null;
+    var hasG = lines.indexOf("&Gloria") >= 0;
+    var out = [];
+    lines.forEach(function (ln, i) {
+      if (ln === "&Gloria") { out.push(GLORIA_RESP); return; }
+      out.push(ln);
+    });
+    if (withGloria && !hasG) {
+      // Gloria before the final repetendum (the part after the asterisk).
+      var star = lines.filter(function (l) { return /^\*/.test(l); })[0];
+      if (star) { out.push(GLORIA_RESP); out.push("R. " + star.replace(/^\*\s*/, "")); }
+    }
+    // The repetendum (after the asterisk) continues the opening respond on the same line.
+    var joined = [];
+    out.forEach(function (l) {
+      if (/^\*/.test(l) && joined.length) joined[joined.length - 1] += " " + l;
+      else joined.push(l);
+    });
+    var html = joined.join("<br>");
+    var wrap = el("div", "off-block off-responsory");
+    wrap.appendChild(el("p", "off-label", "Responsórium " + n));
+    wrap.appendChild(el("div", "off-text", rubricate(html)));
+    return wrap;
+  }
+  // Fill the lessons section of Matins. Returns the container; content arrives async.
+  function matinsLessons(li, plan, psalmsFn) {
+    var box = el("div", "off-lessons");
+    box.appendChild(el("p", "muted", T("Loading the lessons…")));
+    var tk = temporalLessonKeys(li.date);
+    var needS = plan.kind === "feast9" || plan.kind === "feast3" || plan.kind === "bvmsat";
+    // Sunday in the Christmas octave: its first-nocturn Scripture comes from Christmas
+    // (26-28 Dec) or from the day's own Christmastide file (29-31 Dec).
+    var natFrom = tk.key === "Nat1-0" ? (li.date.getDate() <= 28 ? "sancti:12-25" : "nat:Nat" + li.date.getDate()) : "";
+    var groups = [lectGroup(tk.key)];
+    if (natFrom) groups.push(natFrom.split(":")[0]);
+    if (tk.md) groups.push("mens");
+    if (needS) groups.push("sancti");
+    var got = 0;
+    groups.forEach(function (g) { lectLoad(g, function () { if (++got === groups.length) fill(); }); });
+    function fill() {
+      box.innerHTML = "";
+      var T0 = (LECT[lectGroup(tk.key)] || {})[tk.key];
+      var M0 = tk.md ? (LECT.mens || {})[tk.md] : null;
+      var tem = mergeLect(T0, M0);
+      if (natFrom) {
+        var nf = (LECT[natFrom.split(":")[0]] || {})[natFrom.split(":")[1]];
+        if (nf) [1, 2, 3].forEach(function (i) { if (!tem.l[i] && nf.l && nf.l[i]) tem.l[i] = nf.l[i]; });
+      }
+      var S0 = needS ? (LECT.sancti || {})[plan.mmdd] : null;
+      var wd = li.weekdayIndex || 0, set = (wd + 2) % 3;   // Mon→0 … Sun→? (Sunday uses set 0)
+      if (wd === 0) set = 0;
+      var seq = [];   // [{n, L, R, ben, gloria}]
+      if (plan.kind === "feast9" && S0) {
+        // A feast without its own first-nocturn lessons (e.g. the Circumcision) reads them
+        // from the day's temporal office.
+        for (var i = 1; i <= 9; i++) seq.push({ L: S0.l[i] || tem.l[i], R: i < 9 ? ((S0.r || {})[i] || tem.r[i]) : null, noct: Math.ceil(i / 3) });
+      } else if (plan.kind === "sunday9" || (plan.kind === "auto" && plan.nine && tem.l[9])) {
+        for (var j = 1; j <= 9; j++) seq.push({ L: tem.l[j], R: (j < 9 || plan.tri) ? tem.r[j] : null, noct: Math.ceil(j / 3) });
+      } else if (plan.kind === "sunday3") {
+        seq.push({ L: tem.l[1], R: tem.r[1] });
+        seq.push({ L: joinLessons(tem.l[2], tem.l[3]), R: tem.r[3] || tem.r[2] });
+        seq.push({ L: tem.l[7], R: null, evang: true });
+      } else if (plan.kind === "bvmsat" && S0) {
+        seq.push({ L: tem.l[1], R: tem.r[1], ben: S0.ben && S0.ben[0] });
+        seq.push({ L: joinLessons(tem.l[2], tem.l[3]), R: tem.r[3] || tem.r[2], ben: S0.ben && S0.ben[1] });
+        seq.push({ L: S0.l["M" + String(li.date.getMonth() + 1).padStart(2, "0")], R: null, ben: S0.ben && S0.ben[2] });
+      } else if (plan.kind === "feast3" && S0) {
+        seq.push({ L: tem.l[1], R: (S0.r && S0.r[1]) || tem.r[1] });
+        seq.push({ L: joinLessons(tem.l[2], tem.l[3]), R: (S0.r && S0.r[3]) || tem.r[3] || tem.r[2] });
+        seq.push({ L: S0.l[3], R: null, saint: true });
+      } else {
+        for (var k = 1; k <= 3; k++) seq.push({ L: tem.l[k], R: tem.r[k] });
+      }
+      seq = seq.filter(function (s) { return s.L; });
+      if (!seq.length) {
+        box.appendChild(el("p", "off-direction muted", T("The lessons for this day are not in the data yet.")));
+        return;
+      }
+      var nine = seq.length > 3;
+      seq.forEach(function (s, idx) {
+        var n = idx + 1, noct = nine ? Math.ceil(n / 3) : 1, inN = nine ? (n - 1) % 3 : idx;
+        if (nine && inN === 0) {
+          box.appendChild(el("p", "off-label off-nocturn", "Nocturnus " + ["I", "II", "III"][noct - 1]));
+          if (psalmsFn) box.appendChild(psalmsFn(noct - 1));
+          box.appendChild(secretoBlock(PATER_SECRETO));
+          if (!plan.tri) {
+            box.appendChild(versicleBlock("V. Et ne nos indúcas in tentatiónem.<br>R. Sed líbera nos a malo."));
+            box.appendChild(block("Absolutio", rubricate(ABSOLUTIONES[noct - 1] + " <span class='rub-vr'>℟</span>. Amen.")));
+          }
+        }
+        var ben;
+        if (nine) ben = (noct === 3 && inN === 0) ? BEN_EVANG : (noct === 3 && inN === 2 ? BEN_EVANG9 : BENEDICTIONES[noct - 1][inN]);
+        else if (s.ben) ben = s.ben;
+        else if (s.evang) ben = BEN_EVANG;
+        else if (s.saint) ben = BEN_FEAST;
+        else ben = BENEDICTIONES[set][inN];
+        if (!plan.tri) {
+          box.appendChild(versicleBlock("V. Iube, Dómine, benedícere."));
+          box.appendChild(block("Benedictio", rubricate(ben + " <span class='rub-vr'>℟</span>. Amen.")));
+        }
+        box.appendChild(lessonEl(n, s.L, plan.tri));
+        var last = idx === seq.length - 1;
+        if (s.R && !(last && plan.teDeum)) {
+          var r = responsoryEl(n, s.R, false);
+          if (r) box.appendChild(r);
+        }
+      });
+    }
+    return box;
+  }
+  // What kind of Matins today is, for the lessons.
+  function matinsPlan(li) {
+    var tk = temporalLessonKeys(li.date);
+    var mmdd = String(li.date.getMonth() + 1).padStart(2, "0") + "-" + String(li.date.getDate()).padStart(2, "0");
+    var sanctFeast = li.feast && li.feastKey === mmdd;
+    var mf = MFEAST[tk.key];
+    var p;
+    if (/^Quad6-[456]$/.test(tk.key)) p = { kind: "sunday9", nine: true, teDeum: false, tri: true };            // Triduum (Tenebrae)
+    else if (sanctFeast && (li.feastRank === 1 || li.feastRank === 2)) p = { kind: "feast9", mmdd: mmdd, nine: true, teDeum: true };
+    else if (sanctFeast && li.feastRank === 3) p = { kind: "feast3", mmdd: mmdd, teDeum: true };
+    else if (/^Pasc[07]-\d$/.test(tk.key)) p = { kind: "feria", teDeum: true };                    // Easter & Pentecost octaves
+    else if (li.feast && !sanctFeast && li.feastKey && MFEAST[li.feastKey]) p = { kind: "feast9", mmdd: li.feastKey, nine: true, teDeum: true };   // Christ the King, Holy Name
+    else if (!li.feast && li.weekdayIndex === 6 && /^(Epi\d|Quadp[12]|Pasc[1-5]|Pent\d\d)/.test(tk.key) && tk.md !== "093-6")
+      p = { kind: "bvmsat", mmdd: "bvmsat", teDeum: true };                                     // Saturday of Our Lady
+    else if (li.feast) {                                                                       // movable feasts
+      var n9 = !!(mf && mf.ps && mf.ps.length === 9) || (li.isSunday && isNineLessonSunday(tk.key));
+      p = { kind: "auto", nine: n9, teDeum: true };
+    }
+    else if (li.isSunday) p = isNineLessonSunday(tk.key) ? { kind: "sunday9", nine: true, teDeum: true } : { kind: "sunday3", teDeum: true };
+    else p = { kind: "feria", teDeum: false };
+    return p;
+  }
+
+
   /* ---------- Matins (Matutinum) — invitatory, hymn, one nocturn, lessons ---------- */
   // The Te Deum (said at the end of Matins on Sundays and feasts, not on ordinary ferias).
   var TE_DEUM = [
@@ -1327,88 +1615,160 @@
   // Antiphon text without the intonation asterisk (for the repeat after each psalm).
   function antPlain(a) { return String(a).replace(/\s*\*\s*/, " ").trim(); }
   // Render a nocturn psalm from its spec — a whole psalm ("29") or a portion ("17(2-16b)").
-  function renderNocturnPsalm(spec, ant) {
-    var m = String(spec).match(/^(\d+)(?:\(([^)]*)\))?$/);
-    var num = m ? +m[1] : parseInt(spec, 10), rng = m && m[2];
-    var mode = modeOf(ant), diff = diffOf(ant);
-    var wrap;
-    if (!rng) {
-      wrap = renderPsalm(num, ant, true, mode, diff);
-    } else {
-      // Portion: the plain psalter is Vulgate-versified 1:1, so slice by verse number.
-      var rm = rng.match(/(\d+)[a-z]?\s*-\s*(\d+)/);
-      var from = rm ? +rm[1] : 1, to = rm ? +rm[2] : 9999;
-      var verses = A(PS[num]).slice(from - 1, to);
-      wrap = el("div", "off-psalm");
-      wrap.appendChild(el("p", "off-psalm__title", "Psalmus " + num +
-        ' <span class="off-pointed">' + from + "–" + to + "</span>" +
-        ' <a class="off-psalm__link" href="' + (window.PSALTER_BASE || "/psalmi/") + num + '/">' + T("full") + " &rsaquo;</a>"));
-      wrap.appendChild(antLine(ant));
-      var body = el("div", "off-verses");
-      verses.forEach(function (v, i) {
-        body.appendChild(el("p", "psalm-verse", '<span class="v-num">' + (from + i) + '</span><span class="v-text">' + esc(v) + "</span>"));
-      });
-      GLORIA2.forEach(function (g) {
-        body.appendChild(el("p", "psalm-verse off-gloria", '<span class="v-num"></span><span class="v-text">' + esc(g) + "</span>"));
-      });
-      wrap.appendChild(body);
-    }
-    wrap.appendChild(el("p", "off-ant", "Ant. " + antPlain(ant)));
+  // Render a nocturn psalm from its spec — a whole psalm ("29") or a portion ("17(2-16b)").
+  // opts.open / opts.close (default true) say whether the antiphon is said before / after
+  // it — false when one antiphon covers the whole nocturn (Paschaltide). opts.tone is the
+  // antiphon that sets the psalm tone when this psalm has none of its own.
+  function renderNocturnPsalm(spec, ant, opts) {
+    opts = opts || {};
+    var toneAnt = ant || opts.tone || "";
+    var wrap = renderPsalm(String(spec).replace(/'/g, ""), opts.open === false ? null : ant, true, modeOf(toneAnt), diffOf(toneAnt));
+    if (opts.close !== false && ant) wrap.appendChild(el("p", "off-ant", "Ant. " + antPlain(ant)));
     return wrap;
+  }
+  // Proper Matins (invitatory, hymn, nocturn antiphons + psalms, versicles) for feasts,
+  // from matins_feasts.json: keyed MM-DD for the sanctoral, Tempora file name for the
+  // movable feasts and the great Sundays. III-class feasts have only inv + hymn (their
+  // psalms are of the feria).
+  function matinsProper(li, plan) {
+    if (plan.mmdd && MFEAST[plan.mmdd]) return MFEAST[plan.mmdd];
+    var tk = temporalLessonKeys(li.date).key;
+    if ((li.feast || li.isSunday || /^Pasc[07]-/.test(tk) || /^Quad6-[456]$/.test(tk)) && MFEAST[tk]) return MFEAST[tk];
+    if (/^Pasc[07]-\d$/.test(tk)) return MFEAST[tk.replace(/-\d$/, "-0")] || null;   // octave days repeat the Sunday's
+    return null;
+  }
+  // The invitatory and hymn of the season or weekday, when the day has no proper ones.
+  function seasonalMatins(li) {
+    var SE = MFEAST._season; if (!SE) return {};
+    var k = temporalLessonKeys(li.date).key, dow = li.weekdayIndex || 0, m;
+    if ((m = /^Adv(\d)/.exec(k))) return { inv: +m[1] >= 3 ? SE.inv_adv3 : SE.inv_adv, hymn: SE.hymn_adv };
+    if (/^(Quad[1-4]|Quadp3-[3-6])/.test(k)) return { inv: SE.inv_quad, hymn: SE.hymn_quad };
+    if (/^Quad[56]/.test(k)) return { inv: SE.inv_quad5, hymn: SE.hymn_quad5 };
+    if (/^Pasc5-[4-6]$|^Pasc6/.test(k) && MFEAST["Pasc5-4"]) return MFEAST["Pasc5-4"];   // Ascensiontide
+    if (/^Pasc[1-5]/.test(k)) return { inv: SE.inv_pasch, hymn: SE.hymn_pasch };
+    if (/^Nat/.test(k) && (li.date.getMonth() === 11 || li.date.getDate() <= 5) && MFEAST["12-25"]) return MFEAST["12-25"];
+    if (/^Nat/.test(k)) return {};
+    var hymn = SE.hymn && SE.hymn[dow];
+    if (dow === 0) {
+      // "Nocte surgentes" in summer (the Pentecost weeks before October's first Sunday),
+      // "Primo die" otherwise.
+      var oct1 = new Date(li.date.getFullYear(), 9, 1), firstOctSun = addDays(oct1, (7 - oct1.getDay()) % 7);
+      var summer = /^Pent/.test(k) && li.date < firstOctSun;
+      hymn = summer ? SE.hymn[0] : SE.hymn_sun2;
+    }
+    return { inv: SE.inv && SE.inv[dow], hymn: hymn };
   }
   function buildMatins(li) {
     var wd = (li.weekdayIndex || 0) + 1;               // MATINS is keyed 1=Sun … 7=Sat
     var md = MATINS[wd] || MATINS[String(wd)];
     var view = el("div", "office-hour");
     view.appendChild(el("h2", "office-hour__title", "Matutínum <span class='muted'>· " + T("Matins") + "</span>"));
-    view.appendChild(el("p", "off-hour-note", "The night Office of readings — the first and longest Hour."));
-    if (!md) { view.appendChild(el("p", "office-todo", T("Matins lessons are not yet assembled; the rest of the Hour is shown below."))); return view; }
-    var feast = !!li.feast;
-    if (feast) view.appendChild(direction("On feasts the invitatory, hymn, antiphons and lessons are proper; the ferial nocturn is shown here as a placeholder."));
+    view.appendChild(el("p", "off-hour-note", T("The night Office of readings — the first and longest Hour.")));
+    if (!md) { view.appendChild(el("p", "office-todo", T("Matins is not yet assembled for this day."))); return view; }
+    var plan = matinsPlan(li);
+    var mp = matinsProper(li, plan);
+    var sm = (mp && (mp.inv || mp.noinv)) ? {} : seasonalMatins(li);
+    var inv = (mp && mp.inv) || sm.inv || md.inv;
+    var hymn = (mp && mp.hymn) || (mp && mp.noinv ? null : (sm.hymn || md.hymn));
+    var psalms = (mp && mp.ps) ? mp.ps : A(md.psalms);
+    var properPs = !!(mp && mp.ps);
+    // Psalter Matins of the season: Advent Sunday antiphons, the nocturn versicles, and in
+    // Paschaltide one antiphon over the whole nocturn.
+    var PSM = MFEAST._psm || {}, tkey = temporalLessonKeys(li.date).key, dow = li.weekdayIndex || 0;
+    var sname = /^Adv/.test(tkey) ? "Adv" : /^Quad[56]/.test(tkey) ? "Quad5" : /^Quad\d/.test(tkey) ? "Quad" : /^Pasc[1-6]/.test(tkey) ? "Pasch" : "";
+    var asc = /^Pasc6|^Pasc5-[4-6]$/.test(tkey);
+    var versList = properPs ? A(mp.vers) : A(((PSM.day || [])[dow] || {}).vers);
+    var oneAnt = null;
+    if (!properPs) {
+      if (dow === 0 && sname === "Adv" && PSM.adv0) { psalms = PSM.adv0.ps; versList = A(PSM.adv0.vers); }
+      else if (sname && PSM.vers && PSM.vers[sname] && dow === 0) versList = [1, 2, 3].map(function (i) { return PSM.vers[sname][i]; });
+      if (sname === "Pasch" && !(li.feast)) oneAnt = (dow === 0 && !/^Pasc6/.test(tkey) && PSM.pasch0) ? PSM.pasch0[0] : "Allelúia, * allelúia, allelúia.";
+    }
+    // The versicle after a single nocturn: the season's for the weekday, else the psalter's third.
+    var vn = dow === 0 ? 1 : (dow > 3 ? dow - 3 : dow);
+    var singleVers = null;
+    if (!properPs) {
+      if (asc && MFEAST["Pasc5-4"] && MFEAST["Pasc5-4"].vers) singleVers = MFEAST["Pasc5-4"].vers[vn - 1];
+      else if (sname && PSM.vers && PSM.vers[sname]) singleVers = PSM.vers[sname][vn];
+      else singleVers = versList[2] || null;
+    }
+    var nocturns = psalms.length === 9 && plan.nine && (properPs || plan.kind === "sunday9");
+    if (li.feast && !properPs) view.appendChild(direction(T("On this feast the invitatory and hymn are proper; the psalms and antiphons are of the feria.")));
+    if (plan.kind === "bvmsat") view.appendChild(direction(T("Saturday of Our Lady: the invitatory, hymn, blessings and third lesson are of the Blessed Virgin; the psalms are of the Saturday.")));
 
     // — Incipit —
     view.appendChild(section("Incipit", "Opening"));
-    view.appendChild(versicleBlock("V. Dómine, lábia ✠ mea apéries.<br>R. Et os meum annuntiábit laudem tuam."));
-    view.appendChild(versicleBlock("V. ✠ Deus, in adiutórium meum inténde.<br>R. Dómine, ad adiuvándum me festína."));
-    view.appendChild(gloriaBlock(li));
-
-    // — Invitatory (Ps 94, Venite) —
-    view.appendChild(section("Invitatórium", "Invitatory — Ps 94"));
-    view.appendChild(direction("The invitatory antiphon is intoned and repeated after each strophe of the Venite."));
-    var invPs = el("div", "off-psalms");
-    invPs.appendChild(renderPsalm(94, md.inv, true, modeOf(md.inv), diffOf(md.inv)));
-    invPs.appendChild(el("p", "off-ant", "Ant. " + antPlain(md.inv)));
-    view.appendChild(invPs);
-
-    // — Hymn —
-    view.appendChild(section("Hymnus", "Hymn — " + (md.hymn || "").split("\n")[0].replace(/,\s*$/, "")));
-    if (md.hymn) view.appendChild(hymnBlock(md.hymn.replace(/\n/g, "<br>").replace(/(<br>\s*){2,}/g, "<br><br>")));
-
-    // — Nocturn —
-    view.appendChild(section("Nocturnus", "Nocturn — 9 psalms with antiphons"));
-    var noct = el("div", "off-psalms");
-    A(md.psalms).forEach(function (p) { noct.appendChild(renderNocturnPsalm(p[1], p[0])); });
-    view.appendChild(noct);
-    if (md.versicle) view.appendChild(versicleBlock("V. " + md.versicle.v + "<br>R. " + md.versicle.r));
-
-    // — Lessons —
-    view.appendChild(section("Lectiónes", "Lessons"));
-    view.appendChild(direction("The Pater noster is said silently; then the absolution and, before each lesson, a blessing."));
-    view.appendChild(secretoBlock("Pater noster, qui es in cælis, sanctificétur nomen tuum: advéniat regnum tuum: fiat volúntas tua, sicut in cælo, et in terra. Panem nostrum cotidiánum da nobis hódie: et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris:"));
-    view.appendChild(versicleBlock("V. Et ne nos indúcas in tentatiónem.<br>R. Sed líbera nos a malo."));
-    view.appendChild(block("Absolutio", rubricate("Exáudi, Dómine Iesu Christe, preces servórum tuórum, et miserére nobis: Qui cum Patre et Spíritu Sancto vivis et regnas in sǽcula sæculórum. <span class='rub-vr'>℟</span>. Amen.")));
-    for (var i = 0; i < 3; i++) {
-      view.appendChild(versicleBlock("V. Iube, Dómine, benedícere."));
-      view.appendChild(block("Benedictio", rubricate(MATINS_BEN[i] + " <span class='rub-vr'>℟</span>. Amen.")));
-      var lz = el("div", "off-block");
-      lz.appendChild(el("p", "off-label", "Léctio " + (i + 1)));
-      lz.appendChild(el("p", "off-direction muted", T("The occurring Scripture reading (lesson " + (i + 1) + ") is to be added.")));
-      lz.appendChild(el("p", "off-versicle-line", '<span class="rub-vr">℣</span>. Tu autem, Dómine, miserére nobis. <span class="rub-vr">℟</span>. Deo grátias.'));
-      view.appendChild(lz);
+    if (plan.tri) {
+      view.appendChild(direction(T("In the Sacred Triduum Matins begins in silence with the Pater noster, Ave Maria and Credo, without Domine labia mea or Deus in adiutorium; the Gloria Patri, the blessings and the Te Deum are omitted.")));
+    } else {
+      view.appendChild(versicleBlock("V. Dómine, lábia ✠ mea apéries.<br>R. Et os meum annuntiábit laudem tuam."));
+      view.appendChild(versicleBlock("V. ✠ Deus, in adiutórium meum inténde.<br>R. Dómine, ad adiuvándum me festína."));
+      view.appendChild(gloriaBlock(li));
     }
 
-    // — Te Deum (Sundays & feasts) —
-    if (li.weekdayIndex === 0 || feast) {
+    // — Invitatory (Ps 94, Venite) —
+    if (mp && mp.noinv) {
+      view.appendChild(direction(T("Today there is no invitatory and no hymn: Matins begins at once with the first antiphon. Psalm 94 is said in the third nocturn.")));
+    } else {
+      view.appendChild(section("Invitatórium", "Invitatory — Ps 94"));
+      view.appendChild(direction("The invitatory antiphon is intoned and repeated after each strophe of the Venite."));
+      var invPs = el("div", "off-psalms");
+      invPs.appendChild(renderPsalm(94, inv, true, modeOf(inv), diffOf(inv)));
+      invPs.appendChild(el("p", "off-ant", "Ant. " + antPlain(inv)));
+      view.appendChild(invPs);
+    }
+
+    // — Hymn —
+    if (hymn) {
+      view.appendChild(section("Hymnus", "Hymn — " + hymn.split("\n")[0].replace(/,\s*$/, "")));
+      view.appendChild(hymnBlock(hymn.replace(/\n/g, "<br>").replace(/(<br>\s*){2,}/g, "<br><br>")));
+    } else if (!(mp && mp.noinv) && mp) {
+      view.appendChild(direction(T("The hymn is omitted today.")));
+    }
+
+    function versOf(n) {
+      var v = versList[n];
+      return v ? versicleBlock("V. " + v.v + "<br>R. " + v.r) : null;
+    }
+    function psalmItems(list, box) {
+      list.forEach(function (p, i) {
+        if (oneAnt) box.appendChild(renderNocturnPsalm(p[1], i === 0 ? oneAnt : null, { tone: oneAnt }));
+        else box.appendChild(renderNocturnPsalm(p[1], p[0]));
+      });
+      if (oneAnt) box.appendChild(el("p", "off-ant", "Ant. " + antPlain(oneAnt)));
+    }
+    function nocturnPsalms(n) {   // n = 0, 1, 2
+      var box = el("div", "off-psalms");
+      psalmItems(psalms.slice(n * 3, n * 3 + 3), box);
+      var v = versOf(n); if (v) box.appendChild(v);
+      return box;
+    }
+
+    if (!nocturns) {
+      // — One nocturn: the psalms, then the lessons —
+      view.appendChild(section("Nocturnus", psalms.length === 3 ? "Nocturn — 3 psalms with antiphons" : "Nocturn — 9 psalms with antiphons"));
+      var noct = el("div", "off-psalms");
+      psalmItems(psalms, noct);
+      view.appendChild(noct);
+      var v1 = properPs ? versOf(versList.length ? versList.length - 1 : 0) : (singleVers ? versicleBlock("V. " + singleVers.v + "<br>R. " + singleVers.r) : null);
+      if (v1) view.appendChild(v1);
+      else if (md.versicle && !properPs) view.appendChild(versicleBlock("V. " + md.versicle.v + "<br>R. " + md.versicle.r));
+    }
+
+    // — Lessons —
+    view.appendChild(section("Lectiónes", nocturns ? "Three nocturns — psalms and lessons" : "Lessons"));
+    view.appendChild(direction("The Pater noster is said silently; then the absolution and, before each lesson, a blessing."));
+    if (!plan.nine) {
+      view.appendChild(secretoBlock(PATER_SECRETO));
+      view.appendChild(versicleBlock("V. Et ne nos indúcas in tentatiónem.<br>R. Sed líbera nos a malo."));
+      var absN = li.weekdayIndex === 0 ? 0 : ((li.weekdayIndex + 2) % 3);
+      var absT = plan.kind === "bvmsat" ? "Précibus et méritis beátæ Maríæ semper Vírginis et ómnium Sanctórum, perdúcat nos Dóminus ad regna cælórum." : ABSOLUTIONES[absN];
+      view.appendChild(block("Absolutio", rubricate(absT + " <span class='rub-vr'>℟</span>. Amen.")));
+    }
+    view.appendChild(matinsLessons(li, plan, nocturns ? nocturnPsalms : null));
+
+    // — Te Deum (Sundays, feasts, the Easter and Pentecost octaves) —
+    if (plan.teDeum) {
       view.appendChild(section("Hymnus Ambrosiánus", "Te Deum"));
       // The Te Deum has its own proper melody (not a psalm tone), so it is shown as
       // pointed text rather than forced onto the psalm-tone renderer.
@@ -1418,7 +1778,7 @@
       tdWrap.appendChild(tb);
       view.appendChild(tdWrap);
     } else {
-      view.appendChild(direction("On ferias the Te Deum is omitted; Matins concludes and Lauds follows."));
+      if (!plan.tri) view.appendChild(direction("On ferias the Te Deum is omitted; Matins concludes and Lauds follows."));
     }
     view.appendChild(direction("Matins is joined to Lauds; the versicle, collect and conclusion are said there."));
     return view;
@@ -1736,46 +2096,35 @@
         '<button class="office-role-btn' + (ROLE === "priest" ? " is-active" : "") + '" data-role="priest">' + T("A priest or deacon") + '</button>' +
         '<button class="office-role-btn' + (ROLE === "lay" ? " is-active" : "") + '" data-role="lay">' + T("No ordained minister") + '</button>';
       Array.prototype.forEach.call(roleEl.querySelectorAll("button"), function (b) {
-        b.onclick = function () { ROLE = b.getAttribute("data-role"); paintRoles(); renderHour(false); };
+        b.onclick = function () { ROLE = b.getAttribute("data-role"); try { localStorage.setItem("officeRole", ROLE); } catch (e) {} paintRoles(); renderHour(false); };
       });
     }
     paintRoles();
     if (viewEl && viewEl.parentNode) viewEl.parentNode.insertBefore(roleEl, viewEl);
 
-    // Said / Sung toggle — text-and-pointing vs. chant notation.
+    // Reading mode — one row, three choices. "Sung" sets the tone over the first verse and
+    // points the rest; "every verse set" notates the whole psalm; "Said" drops notation.
     var modeEl = el("div", "office-roles");
+    var MODES = [["said", "Said · pointed text"], ["sung", "Sung · first verse set"], ["sungfull", "Sung · every verse set"]];
     function paintMode() {
       modeEl.innerHTML =
         '<span class="office-roles__label">' + T("Mode") + '</span>' +
-        '<button class="office-role-btn' + (!SUNG ? " is-active" : "") + '" data-mode="said">' + Tlabel("Said · pointed text") + '</button>' +
-        '<button class="office-role-btn' + (SUNG ? " is-active" : "") + '" data-mode="sung">' + Tlabel("Sung · chant") + '</button>';
+        MODES.map(function (m) {
+          return '<button class="office-role-btn' + (OFFICE_MODE === m[0] ? " is-active" : "") +
+                 '" data-mode="' + m[0] + '">' + Tlabel(m[1]) + "</button>";
+        }).join("");
       Array.prototype.forEach.call(modeEl.querySelectorAll("button"), function (b) {
-        b.onclick = function () { SUNG = b.getAttribute("data-mode") === "sung"; paintMode(); paintNotation(); renderHour(false); };
+        b.onclick = function () {
+          OFFICE_MODE = b.getAttribute("data-mode");
+          SUNG = OFFICE_MODE !== "said";
+          NOTATION = OFFICE_MODE === "sungfull" ? "full" : "incipit";
+          try { localStorage.setItem("officeMode", OFFICE_MODE); } catch (e) {}
+          paintMode(); renderHour(false);
+        };
       });
     }
     paintMode();
     if (viewEl && viewEl.parentNode) viewEl.parentNode.insertBefore(modeEl, viewEl);
-
-    // How much of a sung psalm carries notation. Only meaningful in sung mode, so the row
-    // hides itself in said mode. Every verse is shown either way — this only chooses
-    // whether the tone is printed once (as a psalter does) or over every verse.
-    var notEl = el("div", "office-roles");
-    function paintNotation() {
-      notEl.style.display = SUNG ? "" : "none";
-      notEl.innerHTML =
-        '<span class="office-roles__label">' + T("Notation") + '</span>' +
-        '<button class="office-role-btn' + (NOTATION === "incipit" ? " is-active" : "") + '" data-not="incipit">' + T("First verse set") + '</button>' +
-        '<button class="office-role-btn' + (NOTATION === "full" ? " is-active" : "") + '" data-not="full">' + T("Every verse set") + '</button>';
-      Array.prototype.forEach.call(notEl.querySelectorAll("button"), function (b) {
-        b.onclick = function () {
-          NOTATION = b.getAttribute("data-not");
-          try { localStorage.setItem("officeNotation", NOTATION); } catch (e) {}
-          paintNotation(); renderHour(false);
-        };
-      });
-    }
-    paintNotation();
-    if (viewEl && viewEl.parentNode) viewEl.parentNode.insertBefore(notEl, viewEl);
 
     // Language selector — English / German / French for the rubric directions and labels
     // (the Latin liturgical text is unchanged). Persists and reloads to re-render everything.
@@ -1801,8 +2150,7 @@
       viewEl.innerHTML = "";
       // On a feast we can name the day, but its proper office isn't assembled yet.
       if (li.feast) viewEl.appendChild(el("p", "office-todo",
-        T("Today's feast:") + " <strong>" + li.feast + "</strong>. " +
-        T("Matins lessons are not yet assembled; the rest of the Hour is shown below.")));
+        T("Today's feast:") + " <strong>" + li.feast + "</strong>."));
       try {
         viewEl.appendChild(activeHour === "completorium" ? buildCompline(li)
           : activeHour === "matutinum" ? buildMatins(li)
@@ -1839,7 +2187,26 @@
       if (window.console) console.error("office init error", e);
     }
   }
+  // Shared renderers for other pages built on this engine (e.g. the Little Office of
+  // the BVM, assets/js/bvm.js). Exposed before the page check so they're available
+  // even where there is no #office-app.
+  window.OfficeKit = {
+    el: el, esc: esc, T: T, rubricate: rubricate, roleize: roleize, antLine: antLine,
+    hymnBlock: hymnBlock, respBlock: respBlock, versicleBlock: versicleBlock,
+    renderPsalm: renderPsalm, renderCanticle: renderCanticle, pointedHtml: pointedHtml,
+    gloriaBlock: gloriaBlock, chantFor: chantFor, renderExsurge: renderExsurge,
+    liturgical: liturgical, loadData: loadData, buildData: buildData,
+    getState: function () { return { ROLE: ROLE, OFFICE_MODE: OFFICE_MODE, SUNG: SUNG, LANG: LANG }; },
+    setRole: function (r) { ROLE = r === "priest" ? "priest" : "lay"; try { localStorage.setItem("officeRole", ROLE); } catch (e) {} },
+    setMode: function (m) {
+      if (m !== "said" && m !== "sung" && m !== "sungfull") return;
+      OFFICE_MODE = m; SUNG = m !== "said"; NOTATION = m === "sungfull" ? "full" : "incipit";
+      try { localStorage.setItem("officeMode", m); } catch (e) {}
+    },
+    setChantWidth: function (w) { CHANT_W = w; }
+  };
   function start() {
+    if (!document.getElementById("office-app")) return;
     var v0 = document.getElementById("office-view");
     if (v0) v0.innerHTML = '<p class="muted">Fetching the Office…</p>';
     loadData(function (d) {

@@ -439,5 +439,69 @@
 "Every verse set": {
 "de": "Alle Verse vertont",
 "fr": "Tous les versets notés"
+},
+"first verse set": {
+"de": "erster Vers vertont",
+"fr": "premier verset noté"
+},
+"every verse set": {
+"de": "alle Verse vertont",
+"fr": "tous les versets notés"
+},
+"The night Office of readings — the first and longest Hour.": {
+"de": "Die nächtliche Lesehore – die erste und längste Hore.",
+"fr": "L’office nocturne des lectures – la première et la plus longue des Heures."
+},
+"Matins is not yet assembled for this day.": {
+"de": "Die Matutin ist für diesen Tag noch nicht zusammengestellt.",
+"fr": "Les Matines de ce jour ne sont pas encore composées."
+},
+"On this feast the invitatory and hymn are proper; the psalms and antiphons are of the feria.": {
+"de": "An diesem Fest sind Invitatorium und Hymnus eigen; Psalmen und Antiphonen sind vom Wochentag.",
+"fr": "En cette fête, l’invitatoire et l’hymne sont propres ; les psaumes et les antiennes sont de la férie."
+},
+"Today there is no invitatory and no hymn: Matins begins at once with the first antiphon. Psalm 94 is said in the third nocturn.": {
+"de": "Heute entfallen Invitatorium und Hymnus: Die Matutin beginnt sogleich mit der ersten Antiphon. Psalm 94 wird in der dritten Nokturn gebetet.",
+"fr": "Aujourd’hui, ni invitatoire ni hymne : les Matines commencent aussitôt par la première antienne. Le psaume 94 se dit au troisième nocturne."
+},
+"The hymn is omitted today.": {
+"de": "Der Hymnus entfällt heute.",
+"fr": "L’hymne est omise aujourd’hui."
+},
+"In the Sacred Triduum Matins begins in silence with the Pater noster, Ave Maria and Credo, without Domine labia mea or Deus in adiutorium; the Gloria Patri, the blessings and the Te Deum are omitted.": {
+"de": "Im Heiligen Triduum beginnt die Matutin still mit Pater noster, Ave Maria und Credo, ohne Domine labia mea und Deus in adiutorium; Gloria Patri, Segensworte und Te Deum entfallen.",
+"fr": "Durant le Triduum sacré, les Matines commencent en silence par le Pater noster, l’Ave Maria et le Credo, sans Domine labia mea ni Deus in adiutorium ; le Gloria Patri, les bénédictions et le Te Deum sont omis."
+},
+"Loading the lessons…": {
+"de": "Die Lesungen werden geladen …",
+"fr": "Chargement des leçons…"
+},
+"The lessons for this day are not in the data yet.": {
+"de": "Die Lesungen dieses Tages sind noch nicht in den Daten.",
+"fr": "Les leçons de ce jour ne figurent pas encore dans les données."
+},
+"Three nocturns": {
+"de": "Drei Nokturnen",
+"fr": "Trois nocturnes"
+},
+"psalms and lessons": {
+"de": "Psalmen und Lesungen",
+"fr": "psaumes et leçons"
+},
+"Lessons": {
+"de": "Lesungen",
+"fr": "Leçons"
+},
+"Nocturn": {
+"de": "Nokturn",
+"fr": "Nocturne"
+},
+"3 psalms with antiphons": {
+"de": "3 Psalmen mit Antiphonen",
+"fr": "3 psaumes avec antiennes"
+},
+"Saturday of Our Lady: the invitatory, hymn, blessings and third lesson are of the Blessed Virgin; the psalms are of the Saturday.": {
+"de": "Marien-Samstag: Invitatorium, Hymnus, Segensworte und dritte Lesung sind von der seligen Jungfrau; die Psalmen sind vom Samstag.",
+"fr": "Samedi de Notre-Dame : l’invitatoire, l’hymne, les bénédictions et la troisième leçon sont de la Sainte Vierge ; les psaumes sont du samedi."
 }
 }

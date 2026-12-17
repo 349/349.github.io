@@ -8,3 +8,6 @@ node_modules/
 # Operating brief — local orders, not website content. Kept out of the public repo
 # because it references the private vault's structure. Do NOT commit.
 /_brief/
+
+# scratch files from Claude sessions
+.claude-work/

@@ -1,0 +1,599 @@
+{
+ "_note": "Little Office of the BVM (Officium parvum B.M.V., Rubrics 1960) - Gregorian melodies from GregoBase (read from the GregoBase backup snapshot github.com/bbloomf/gregobase-backup, 2026-10-28). SHAPE: three FLAT maps, each shaped exactly like the site files so they can be merged over them: 'antiphons' entries = data/chant.json entries {mode, gabc, diff} (+ info fields gregobase, source, text, optional gabc_pasch); 'hymns' entries = data/hymn_chant.json entries {m, g} (+ gregobase, source, title); 'responsories' entries = data/resp_chant.json entries {m, g} (+ gregobase, source, text) - these are Matins (prolix) responsories. USE: index = Object.assign({}, /data/chant.json, bvm.antiphons) and look up with office.js chantFor() (longest-prefix, 9..2 words, over normAnt()); hymns = Object.assign({}, /data/hymn_chant.json, bvm.hymns) with hymnChant()/normIncipitHy(); responsories = bvm.responsories with respChant()/normIncipitResp(). Pieces already present in the site files are NOT duplicated and resolve through the merge: invitatory 'Ave Maria gratia plena * Dominus tecum' -> chant.json 'ave maria' (mode 8); Advent Magnificat/Benedictus/Nunc dimittis 'Spiritus Sanctus in te descendet' -> chant.json; Christmastide 'Mirabile mysterium' and 'Magnum hereditatis' -> chant.json; hymn 'O gloriosa virginum' -> hymn_chant.json. Deliberate overrides of site keys (Little-Office-specific melody/longer key): 'ave maris stella' (simple Officium-parvum tone, not the festal tone in hymn_chant.json), 'dum esset rex in accubitu' and 'in odorem unguentorum tuorum currimus' (site has mode only, no gabc), 'ave maria gratia plena dominus tecum benedicta' and 'ne timeas maria invenisti gratiam' (Annunciation set; longer keys so the Advent Lauds/Vespers antiphons do not hit the site's different 'ave maria'/'ne timeas maria' melodies, while the 6-word invitatory still falls through to site 'ave maria'). KEYS = normAnt() of the Divinum Officium text (asterisk dropped) cut to the first 5+ words (lengthened until unique among Little Office texts); DO spells j and ae-ligatures, so each key is ALSO emitted in the i-for-j, 'ae'/'oe'-spelled and Genitrix/Genetrix forms (normAnt turns ae-ligature into a space, e.g. 'regina c li l tare'). Hymn keys = normIncipitHy(first line); responsory keys = first 4 words of normIncipitResp(). GABC is pre-sanitised like office.js prepAntGabc/sanitizeNeumes (no header, no <tags>/{}/[hints], no oriscus/accidental/cavum marks, no empty neumes); the EUOUAE differentia is kept in the score as in chant.json. diff = first pitch letter of each EUOUAE syllable, the same rule that produced chant.json (verified against all 146 site entries; note office.js currently does not use diff when drawing psalm tones). PASCHALTIDE: where the source gives a 'T. P. Alleluia' ending, 'gabc' is the plain (non-paschal) form and 'gabc_pasch' the form with the alleluia joined on; use gabc_pasch when the Office is in Paschaltide (when.alleluia). Matins nocturn antiphons other than 'Benedicta tu', the Advent 'Angelus Domini' and responsory 'Felix namque' have no Roman/Solesmes-edition melody on GregoBase (only the 2002 Nocturnale Romanum) and are deliberately absent: render them as text. Sources: Antiphonale Romanum (Vatican 1912) Officium parvum appendix, Liber Usualis 1961, Liber antiphonarius 1960, Cantus selecti 1957; see chant_coverage.md.",
+ "antiphons": {
+  "benedicta tu in mulieribus et": {
+   "mode": "4",
+   "gabc": "(c3) BE(e')ne(f)dí(h)cta(hi) tu(i.) *(,) in(h_i) mu(j)li(ih)é(i')ri(i)bus,(i.) (;) et(f_i) be(g)ne(h)dí(f_e)ctus(f_e) (,) fru(d)ctus(e) ven(f')tris(h) tu(f.)i.(f.) (::) E(i) u(h) o(i) u(j) a(h) e.(f.) (::)",
+   "diff": [
+    "i",
+    "h",
+    "i",
+    "j",
+    "h",
+    "f"
+   ],
+   "gregobase": 12807,
+   "source": "Liber antiphonarius, 1960, p. 221",
+   "text": "Benedícta tu * in muliéribus, et benedíctus fructus ventris tui."
+  },
+  "assumpta est maria in c": {
+   "mode": "7",
+   "gabc": "(c3)AS(e)SUM(e)PTA(e) est(g) Ma(h)rí(i)a(j) in(h) coe(ii)lum:(g) *(;) gau(hg)dent(ef) An(h)ge(h)li,(g) (;) lau(gh)dán(ij)tes(i) be(hg)ne(f)dí(g)cunt(f) Dó(e)mi(e)num.(e.) (::) E(i) u(i) o(j) u(i) a(h) e.(gf) (::)",
+   "diff": [
+    "i",
+    "i",
+    "j",
+    "i",
+    "h",
+    "g"
+   ],
+   "gregobase": 3290,
+   "source": "Antiphonale Romanum, 1912, p. 690",
+   "text": "Assúmpta est María in cælum: * gaudent Angeli, laudántes benedícunt Dóminum."
+  },
+  "assumpta est maria in caelum": {
+   "mode": "7",
+   "gabc": "(c3)AS(e)SUM(e)PTA(e) est(g) Ma(h)rí(i)a(j) in(h) coe(ii)lum:(g) *(;) gau(hg)dent(ef) An(h)ge(h)li,(g) (;) lau(gh)dán(ij)tes(i) be(hg)ne(f)dí(g)cunt(f) Dó(e)mi(e)num.(e.) (::) E(i) u(i) o(j) u(i) a(h) e.(gf) (::)",
+   "diff": [
+    "i",
+    "i",
+    "j",
+    "i",
+    "h",
+    "g"
+   ],
+   "gregobase": 3290,
+   "source": "Antiphonale Romanum, 1912, p. 690",
+   "text": "Assúmpta est María in cælum: * gaudent Angeli, laudántes benedícunt Dóminum."
+  },
+  "maria virgo assumpta est ad": {
+   "mode": "8",
+   "gabc": "(c4)MA(g)RI(g)A(g) Vir(gvFD)go(e) as(f)súm(gh)pta(h) est(g) *(,) ad(g) ae(i)thé(k)re(j)um(jh~) thá(j)la(j)mum,(i) (;) in(k) quo(j) Rex(kl) re(k)gum(ji/jkj) (,) stel(h)lá(h)to(g) se(hiwjh)det(i) só(g)li(g)o.(g) (::) E(j) u(j) o(i) u(j) a(h) e.(g) (::)",
+   "diff": [
+    "j",
+    "j",
+    "i",
+    "j",
+    "h",
+    "g"
+   ],
+   "gregobase": 3294,
+   "source": "Antiphonale Romanum, 1912, p. 690",
+   "text": "María Virgo assúmpta est * ad æthéreum thálamum, in quo Rex regum stelláto sedet sólio."
+  },
+  "in odorem unguentorum tuorum currimus": {
+   "mode": "4",
+   "gabc": "(c3)IN(e) o(f)dó(hi)rem(i) *(,) un(h)guen(i)tó(j)rum(i) tu(h)ó(i)rum(ij) cúr(h)ri(g)mus:(f) (;) a(fi)do(g)les(h)cén(f)tu(e)lae(fe) (,) di(d)le(e)xé(fg)runt(h) te(h) ni(f)mis.(f) (::) E(i) u(h) o(i) u(j) a(h) e.(f) (::)",
+   "diff": [
+    "i",
+    "h",
+    "i",
+    "j",
+    "h",
+    "f"
+   ],
+   "gregobase": 3295,
+   "source": "Antiphonale Romanum, 1912, p. 690",
+   "text": "In odórem * unguentórum tuórum cúrrimus: adolescéntulæ dilexérunt te nimis."
+  },
+  "benedicta filia tu a domino": {
+   "mode": "7",
+   "gabc": "(c3)BE(hg)NE(h)DI(ih/ij)CTA(i) *(,) fí(ijwkj)li(ih)a(h) tu(hg) a(fi) Dó(h)mi(h)no:(ef) (;) qui(e)a(d) per(ef~) te(f) (,) fruc(ii)tum(ef) vi(hf)tae(g) com(fd~)mu(ef)ni(f)cá(e)vi(e)mus.(e) (::) E(i) u(i) o(j) u(i) a(h) e.(ih) (::)",
+   "diff": [
+    "i",
+    "i",
+    "j",
+    "i",
+    "h",
+    "i"
+   ],
+   "gregobase": 3296,
+   "source": "Antiphonale Romanum, 1912, p. 690",
+   "text": "Benedícta * fília tu a Dómino: quia per te fructum vitæ communicávimus."
+  },
+  "pulchra es et decora filia": {
+   "mode": "1",
+   "gabc": "(c4)PUL(f)CHRA(f) es(h) * et(i) de(g)có(h)ra,(fh) (,) fí(h)li(g)a(h) Je(f)rú(g)sa(fe)lem:(dewf) (;) ter(cd)rí(f)bi(fg)lis(g) (,) ut(f) cas(g)tró(h)rum(gf) á(g)ci(fe)es(dg) or(e)di(fe)ná(d)ta.(d) (::) E(h) u(h) o(g) u(f) a(g) e.(ghg) (::)",
+   "diff": [
+    "h",
+    "h",
+    "g",
+    "f",
+    "g",
+    "g"
+   ],
+   "gregobase": 3297,
+   "source": "Antiphonale Romanum, 1912, p. 691",
+   "text": "Pulchra es, * et decóra, fília Jerúsalem: terríbilis ut castrórum ácies ordináta."
+  },
+  "dum esset rex in accubitu": {
+   "mode": "3",
+   "gabc": "(c4)DUM(g) és(gj)set(hg/hjh~) rex(j) *(,) in(i) ac(j)cú(k)bi(j)tu(h) sú(j)o,(ih) (;) nár(g)dus(h) mé(j)a(i) dé(ghwig)dit(h) (,) o(g)dó(e)rem(f) su(gf)a(gh)vi(gf)tá(e)tis.(e) (::) E(j) u(j) o(j) u(h) a(j) e.(ih) (::)",
+   "diff": [
+    "j",
+    "j",
+    "j",
+    "h",
+    "j",
+    "i"
+   ],
+   "gabc_pasch": "(c4)DUM(g) és(gj)set(hg/hjh~) rex(j) *(,) in(i) ac(j)cú(k)bi(j)tu(h) sú(j)o,(ih) (;) nár(g)dus(h) mé(j)a(i) dé(ghwig)dit(h) (,) o(g)dó(e)rem(f) su(gf)a(gh)vi(gf)tá(e)tis,(e) (;) al(g)le(gf)lú(e)ia.(e) (::) E(j) u(j) o(j) u(h) a(j) e.(ih) (::)",
+   "gregobase": 3280,
+   "source": "Antiphonale Romanum, Vatican, 1912, p. [77] (Officium parvum B.M.V.)",
+   "text": "Dum esset Rex * in accúbitu suo, nardus mea dedit odórem suavitátis."
+  },
+  "l va eius sub capite": {
+   "mode": "4",
+   "gabc": "(c3)LAé(e)va(f) é(hi)jus(i) *(,) sub(hi) cá(j)pi(i)te(h) mé(i)o,(i) (;) et(i) déx(f)te(i)ra(g) il(h)lí(fe)us(fe) (,) am(d)ple(e)xá(fg)bi(h)tur(h) me.(f) (::) E(i) u(h) o(i) u(j) a(h) e.(f) (::)",
+   "diff": [
+    "i",
+    "h",
+    "i",
+    "j",
+    "h",
+    "f"
+   ],
+   "gabc_pasch": "(c3)LAé(e)va(f) é(hi)jus(i) *(,) sub(hi) cá(j)pi(i)te(h) mé(i)o,(i) (;) et(i) déx(f)te(i)ra(g) il(h)lí(fe)us(fe) (,) am(d)ple(e)xá(fg)bi(h)tur(h) me,(f) (;) al(de)le(fh)lú(f)ia.(f) (::) E(i) u(h) o(i) u(j) a(h) e.(f) (::)",
+   "gregobase": 3281,
+   "source": "Antiphonale Romanum, 1912, p. [77]",
+   "text": "Læva ejus * sub cápite meo, et déxtera illíus amplexábitur me."
+  },
+  "l va ejus sub capite": {
+   "mode": "4",
+   "gabc": "(c3)LAé(e)va(f) é(hi)jus(i) *(,) sub(hi) cá(j)pi(i)te(h) mé(i)o,(i) (;) et(i) déx(f)te(i)ra(g) il(h)lí(fe)us(fe) (,) am(d)ple(e)xá(fg)bi(h)tur(h) me.(f) (::) E(i) u(h) o(i) u(j) a(h) e.(f) (::)",
+   "diff": [
+    "i",
+    "h",
+    "i",
+    "j",
+    "h",
+    "f"
+   ],
+   "gabc_pasch": "(c3)LAé(e)va(f) é(hi)jus(i) *(,) sub(hi) cá(j)pi(i)te(h) mé(i)o,(i) (;) et(i) déx(f)te(i)ra(g) il(h)lí(fe)us(fe) (,) am(d)ple(e)xá(fg)bi(h)tur(h) me,(f) (;) al(de)le(fh)lú(f)ia.(f) (::) E(i) u(h) o(i) u(j) a(h) e.(f) (::)",
+   "gregobase": 3281,
+   "source": "Antiphonale Romanum, 1912, p. [77]",
+   "text": "Læva ejus * sub cápite meo, et déxtera illíus amplexábitur me."
+  },
+  "laeva eius sub capite meo": {
+   "mode": "4",
+   "gabc": "(c3)LAé(e)va(f) é(hi)jus(i) *(,) sub(hi) cá(j)pi(i)te(h) mé(i)o,(i) (;) et(i) déx(f)te(i)ra(g) il(h)lí(fe)us(fe) (,) am(d)ple(e)xá(fg)bi(h)tur(h) me.(f) (::) E(i) u(h) o(i) u(j) a(h) e.(f) (::)",
+   "diff": [
+    "i",
+    "h",
+    "i",
+    "j",
+    "h",
+    "f"
+   ],
+   "gabc_pasch": "(c3)LAé(e)va(f) é(hi)jus(i) *(,) sub(hi) cá(j)pi(i)te(h) mé(i)o,(i) (;) et(i) déx(f)te(i)ra(g) il(h)lí(fe)us(fe) (,) am(d)ple(e)xá(fg)bi(h)tur(h) me,(f) (;) al(de)le(fh)lú(f)ia.(f) (::) E(i) u(h) o(i) u(j) a(h) e.(f) (::)",
+   "gregobase": 3281,
+   "source": "Antiphonale Romanum, 1912, p. [77]",
+   "text": "Læva ejus * sub cápite meo, et déxtera illíus amplexábitur me."
+  },
+  "laeva ejus sub capite meo": {
+   "mode": "4",
+   "gabc": "(c3)LAé(e)va(f) é(hi)jus(i) *(,) sub(hi) cá(j)pi(i)te(h) mé(i)o,(i) (;) et(i) déx(f)te(i)ra(g) il(h)lí(fe)us(fe) (,) am(d)ple(e)xá(fg)bi(h)tur(h) me.(f) (::) E(i) u(h) o(i) u(j) a(h) e.(f) (::)",
+   "diff": [
+    "i",
+    "h",
+    "i",
+    "j",
+    "h",
+    "f"
+   ],
+   "gabc_pasch": "(c3)LAé(e)va(f) é(hi)jus(i) *(,) sub(hi) cá(j)pi(i)te(h) mé(i)o,(i) (;) et(i) déx(f)te(i)ra(g) il(h)lí(fe)us(fe) (,) am(d)ple(e)xá(fg)bi(h)tur(h) me,(f) (;) al(de)le(fh)lú(f)ia.(f) (::) E(i) u(h) o(i) u(j) a(h) e.(f) (::)",
+   "gregobase": 3281,
+   "source": "Antiphonale Romanum, 1912, p. [77]",
+   "text": "Læva ejus * sub cápite meo, et déxtera illíus amplexábitur me."
+  },
+  "nigra sum sed formosa fili": {
+   "mode": "3",
+   "gabc": "(c4)NI(g)gra(g) sum(i) sed(j) for(h)mó(j)sa,(i) (,) fí(g)li(h)ae(h) Je(h)rú(i')sa(h)lem:(g) (:) í(i)de(i)o(h) di(h)lé(j)xit(i) me(g) rex,(h) (;) et(g) in(h)tro(f)dú(g)xit(g) me(e) (,) in(f) cu(d)bí(ef)cu(gh)lum(gf~) su(e)um.(e) (::) E(j) u(j) o(j) u(h) a(j) e.(i) (::)",
+   "diff": [
+    "j",
+    "j",
+    "j",
+    "h",
+    "j",
+    "i"
+   ],
+   "gabc_pasch": "(c4)NI(g)gra(g) sum(i) sed(j) for(h)mó(j)sa,(i) (,) fí(g)li(h)ae(h) Je(h)rú(i')sa(h)lem:(g) (:) í(i)de(i)o(h) di(h)lé(j)xit(i) me(g) rex,(h) (;) et(g) in(h)tro(f)dú(g)xit(g) me(e) (,) in(f) cu(d)bí(ef)cu(gh)lum(gf~) su(e)um,(e) (;) al(g)le(gf)lú(e)ia.(e) (::) E(j) u(j) o(j) u(h) a(j) e.(i) (::)",
+   "gregobase": 3282,
+   "source": "Antiphonale Romanum, 1912, p. [78]",
+   "text": "Nigra sum, * sed formósa, fíliæ Jerúsalem; ídeo diléxit me Rex, et introdúxit me in cubículum suum."
+  },
+  "nigra sum sed formosa filiae": {
+   "mode": "3",
+   "gabc": "(c4)NI(g)gra(g) sum(i) sed(j) for(h)mó(j)sa,(i) (,) fí(g)li(h)ae(h) Je(h)rú(i')sa(h)lem:(g) (:) í(i)de(i)o(h) di(h)lé(j)xit(i) me(g) rex,(h) (;) et(g) in(h)tro(f)dú(g)xit(g) me(e) (,) in(f) cu(d)bí(ef)cu(gh)lum(gf~) su(e)um.(e) (::) E(j) u(j) o(j) u(h) a(j) e.(i) (::)",
+   "diff": [
+    "j",
+    "j",
+    "j",
+    "h",
+    "j",
+    "i"
+   ],
+   "gabc_pasch": "(c4)NI(g)gra(g) sum(i) sed(j) for(h)mó(j)sa,(i) (,) fí(g)li(h)ae(h) Je(h)rú(i')sa(h)lem:(g) (:) í(i)de(i)o(h) di(h)lé(j)xit(i) me(g) rex,(h) (;) et(g) in(h)tro(f)dú(g)xit(g) me(e) (,) in(f) cu(d)bí(ef)cu(gh)lum(gf~) su(e)um,(e) (;) al(g)le(gf)lú(e)ia.(e) (::) E(j) u(j) o(j) u(h) a(j) e.(i) (::)",
+   "gregobase": 3282,
+   "source": "Antiphonale Romanum, 1912, p. [78]",
+   "text": "Nigra sum, * sed formósa, fíliæ Jerúsalem; ídeo diléxit me Rex, et introdúxit me in cubículum suum."
+  },
+  "iam hiems transiit imber abiit": {
+   "mode": "8",
+   "gabc": "(c4)JAM(gj) hí(h)ems(gf) trán(gh)si(h)it,(g) *(;) ím(i)ber(j) á(k)bi(j)it(h) et(j) re(j)cés(i)sit:(i) (:) súr(jk)ge(ji) a(h)mí(i)ca(j) mé(hvGF)a,(f) (;) et(hiwjhi) vé(g)ni.(g) (::) E(j) u(j) o(i) u(j) a(h) e.(g) (::)",
+   "diff": [
+    "j",
+    "j",
+    "i",
+    "j",
+    "h",
+    "g"
+   ],
+   "gabc_pasch": "(c4)JAM(gj) hí(h)ems(gf) trán(gh)si(h)it,(g) *(;) ím(i)ber(j) á(k)bi(j)it(h) et(j) re(j)cés(i)sit:(i) (:) súr(jk)ge(ji) a(h)mí(i)ca(j) mé(hvGF)a,(f) (;) et(hiwjhi) vé(g)ni,(g) (;) al(hi)le(h)lú(g)ia.(g) (::) E(j) u(j) o(i) u(j) a(h) e.(g) (::)",
+   "gregobase": 3283,
+   "source": "Antiphonale Romanum, 1912, p. [78]",
+   "text": "Jam hiems tránsiit, * imber ábiit et recéssit: surge, amíca mea, et veni."
+  },
+  "jam hiems transiit imber abiit": {
+   "mode": "8",
+   "gabc": "(c4)JAM(gj) hí(h)ems(gf) trán(gh)si(h)it,(g) *(;) ím(i)ber(j) á(k)bi(j)it(h) et(j) re(j)cés(i)sit:(i) (:) súr(jk)ge(ji) a(h)mí(i)ca(j) mé(hvGF)a,(f) (;) et(hiwjhi) vé(g)ni.(g) (::) E(j) u(j) o(i) u(j) a(h) e.(g) (::)",
+   "diff": [
+    "j",
+    "j",
+    "i",
+    "j",
+    "h",
+    "g"
+   ],
+   "gabc_pasch": "(c4)JAM(gj) hí(h)ems(gf) trán(gh)si(h)it,(g) *(;) ím(i)ber(j) á(k)bi(j)it(h) et(j) re(j)cés(i)sit:(i) (:) súr(jk)ge(ji) a(h)mí(i)ca(j) mé(hvGF)a,(f) (;) et(hiwjhi) vé(g)ni,(g) (;) al(hi)le(h)lú(g)ia.(g) (::) E(j) u(j) o(i) u(j) a(h) e.(g) (::)",
+   "gregobase": 3283,
+   "source": "Antiphonale Romanum, 1912, p. [78]",
+   "text": "Jam hiems tránsiit, * imber ábiit et recéssit: surge, amíca mea, et veni."
+  },
+  "speciosa facta es et suavis": {
+   "mode": "4",
+   "gabc": "(c3)SPe(e)ci(f)ó(h)sa(h) fác(h)ta(ij) es(i) *(,) et(hi) su(jh)á(i)vis(i) (;) in(f) de(i)lí(h)ci(g)is(h) tú(fe)is,(fe) (,) sán(d)cta(e) Dé(f)i(h) Gé(f)ni(f)trix.(f) (::) E(i) u(h) o(i) u(j) a(h) e.(f) (::)",
+   "diff": [
+    "i",
+    "h",
+    "i",
+    "j",
+    "h",
+    "f"
+   ],
+   "gabc_pasch": "(c3)SPe(e)ci(f)ó(h)sa(h) fác(h)ta(ij) es(i) *(,) et(hi) su(jh)á(i)vis(i) (;) in(f) de(i)lí(h)ci(g)is(h) tú(fe)is,(fe) (,) sán(d)cta(e) Dé(f)i(h) Gé(f)ni(f)trix,(f) (;) al(de)le(fh)lú(f)ia.(f) (::) E(i) u(h) o(i) u(j) a(h) e.(f) (::)",
+   "gregobase": 3284,
+   "source": "Antiphonale Romanum, 1912, p. [79]",
+   "text": "Speciósa * facta es et suávis in delíciis tuis, sancta Dei Génetrix."
+  },
+  "beata mater et intacta virgo": {
+   "mode": "2",
+   "gabc": "(f3)BE(f)á(f)ta(h) Ma(f)ter(e) *(,) et(f) in(e)tác(f)ta(h) Vir(hg)go,(e) (;) glo(e)ri(f)ó(hi)sa(hg) Re(fe)gí(f)na(hg) mun(f)di,(f) (;) in(e)ter(f)cé(hi)de(h) pro(hg) no(fe)bis(g) ad(hg) Dó(f)mi(f)num.(f) (::) E(h) u(h) o(h) u(g) a(e) e.(f) (::)",
+   "diff": [
+    "h",
+    "h",
+    "h",
+    "g",
+    "e",
+    "f"
+   ],
+   "gregobase": 3286,
+   "source": "Antiphonale Romanum, 1912, p. [87]",
+   "text": "Beáta Mater * et intácta Virgo, gloriósa Regína mundi, intercéde pro nobis ad Dóminum."
+  },
+  "beata dei genetrix maria virgo": {
+   "mode": "8",
+   "gabc": "(c4)BE(g)A(g)TA(f) De(e)i(d) Gé(e)ni(f)trix(hg) Ma(fg)rí(g)a,(g) *(,) Vir(jji~)go(h) per(ji)pé(g)tu(fg)a,(g) (;) tem(j)plum(k) Dó(j)mi(ji)ni,(h) (,) sa(j)crá(ji)ri(hg)um(gh) Spí(gf)ri(h)tus(hih) San(g)cti:(g) (:) so(gh)la(gf) si(f)ne(h) e(j)xém(jl/jk~)plo(k) (,) pla(kl)cu(k)ís(ji)ti(hj) Dó(jk)mi(ji)no(ghGF) Je(hiwjh)su(ih) Chris(g)to:(g) (:) o(ghGF)ra(g) pro(hg) pó(j)pu(kj)lo,(j) (;) in(jl)tér(k)ve(ji)ni(hg) pro(fg) cle(gh)ro,(gf) (;) in(f)ter(hg~)cé(jjk)de(j) (,) pro(l) de(k)vó(ji)to(hg) fe(gh)mí(hg)ne(fe)o(fgf) se(g)xu.(g) (::) E(j) u(j) o(i) u(j) a(h) e.(g) (::)",
+   "diff": [
+    "j",
+    "j",
+    "i",
+    "j",
+    "h",
+    "g"
+   ],
+   "gregobase": 3292,
+   "source": "Antiphonale Romanum, 1912, p. [88]",
+   "text": "Beáta Dei Génetrix, María, * Virgo perpétua, templum Dómini, sacrárium Spíritus Sancti, sola sine exémplo placuísti Dómino nostro Jesu Christo: ora pro pópulo, intérveni pro clero, intercéde pro devóto femíneo sexu."
+  },
+  "beata dei genitrix maria virgo": {
+   "mode": "8",
+   "gabc": "(c4)BE(g)A(g)TA(f) De(e)i(d) Gé(e)ni(f)trix(hg) Ma(fg)rí(g)a,(g) *(,) Vir(jji~)go(h) per(ji)pé(g)tu(fg)a,(g) (;) tem(j)plum(k) Dó(j)mi(ji)ni,(h) (,) sa(j)crá(ji)ri(hg)um(gh) Spí(gf)ri(h)tus(hih) San(g)cti:(g) (:) so(gh)la(gf) si(f)ne(h) e(j)xém(jl/jk~)plo(k) (,) pla(kl)cu(k)ís(ji)ti(hj) Dó(jk)mi(ji)no(ghGF) Je(hiwjh)su(ih) Chris(g)to:(g) (:) o(ghGF)ra(g) pro(hg) pó(j)pu(kj)lo,(j) (;) in(jl)tér(k)ve(ji)ni(hg) pro(fg) cle(gh)ro,(gf) (;) in(f)ter(hg~)cé(jjk)de(j) (,) pro(l) de(k)vó(ji)to(hg) fe(gh)mí(hg)ne(fe)o(fgf) se(g)xu.(g) (::) E(j) u(j) o(i) u(j) a(h) e.(g) (::)",
+   "diff": [
+    "j",
+    "j",
+    "i",
+    "j",
+    "h",
+    "g"
+   ],
+   "gregobase": 3292,
+   "source": "Antiphonale Romanum, 1912, p. [88]",
+   "text": "Beáta Dei Génetrix, María, * Virgo perpétua, templum Dómini, sacrárium Spíritus Sancti, sola sine exémplo placuísti Dómino nostro Jesu Christo: ora pro pópulo, intérveni pro clero, intercéde pro devóto femíneo sexu."
+  },
+  "sub tuum pr sidium confugimus": {
+   "mode": "7",
+   "gabc": "(c3)SUB(e) tu(e)um(g) præ(h)sí(i)di(i)um(g) con(h)fú(ij)gi(j)mus,(i) *(,) san(i)cta(i) De(h)i(f) ge(h)ni(h)trix:(g) (;) nos(e)tras(e) de(g)pre(h)ca(i)ti(h)ó(ij)nes(i) (,) ne(j) des(i)pí(h)ci(f)as(gh) in(ih) ne(f)ces(g)si(f)tá(e)ti(e)bus,(e) (:) sed(f) a(d) pe(f)rí(h)cu(g)lis(f) cun(hi)ctis(i) (,) lí(i)be(i)ra(h) nos(h) sem(iji)per,(hg/hih) (;) Vir(f)go(e) glo(f)ri(h)ó(hi)sa(hg) (,) et(fe) be(f!gwhf)ne(gf)dic(e)ta.(e) (::) E(i) u(i) o(j) u(i) a(h) e.(gf) (::)",
+   "diff": [
+    "i",
+    "i",
+    "j",
+    "i",
+    "h",
+    "g"
+   ],
+   "gregobase": 3289,
+   "source": "Antiphonale Romanum, Vatican, 1912, p. [91] (Officium parvum B.M.V.; same melody as GregoBase 18957)",
+   "text": "Sub tuum præsídium * confúgimus, sancta Dei Génetrix: nostras deprecatiónes ne despícias in necessitátibus, sed a perículis cunctis líbera nos semper, Virgo gloriósa et benedícta."
+  },
+  "sub tuum praesidium confugimus sancta": {
+   "mode": "7",
+   "gabc": "(c3)SUB(e) tu(e)um(g) præ(h)sí(i)di(i)um(g) con(h)fú(ij)gi(j)mus,(i) *(,) san(i)cta(i) De(h)i(f) ge(h)ni(h)trix:(g) (;) nos(e)tras(e) de(g)pre(h)ca(i)ti(h)ó(ij)nes(i) (,) ne(j) des(i)pí(h)ci(f)as(gh) in(ih) ne(f)ces(g)si(f)tá(e)ti(e)bus,(e) (:) sed(f) a(d) pe(f)rí(h)cu(g)lis(f) cun(hi)ctis(i) (,) lí(i)be(i)ra(h) nos(h) sem(iji)per,(hg/hih) (;) Vir(f)go(e) glo(f)ri(h)ó(hi)sa(hg) (,) et(fe) be(f!gwhf)ne(gf)dic(e)ta.(e) (::) E(i) u(i) o(j) u(i) a(h) e.(gf) (::)",
+   "diff": [
+    "i",
+    "i",
+    "j",
+    "i",
+    "h",
+    "g"
+   ],
+   "gregobase": 3289,
+   "source": "Antiphonale Romanum, Vatican, 1912, p. [91] (Officium parvum B.M.V.; same melody as GregoBase 18957)",
+   "text": "Sub tuum præsídium * confúgimus, sancta Dei Génetrix: nostras deprecatiónes ne despícias in necessitátibus, sed a perículis cunctis líbera nos semper, Virgo gloriósa et benedícta."
+  },
+  "regina c li l tare": {
+   "mode": "1",
+   "gabc": "(c4)Re(dc)gi(f)na(fg) cæ(gff)li(dc) * læ(f)tá(ed)re,(f) al(g)le(fe)lú(d)ja:(d) (;) qui(deDC)a(c) quem(c) me(fe)ru(fg)ís(gff)ti(dc) por(f)tá(ed)re,(f) al(g)le(fe)lú(d)ja:(d) (;) re(h)sur(g)ré(h)xit(h) si(j)cut(ig~) di(h)xit,(hih) al(g)le(gh)lú(h)ja:(h) (;) o(hvGF)ra(g) pro(gh) no(fe)bis(dc) De(f)um,(ef) al(g)le(fe)lú(d)ja.(d) (::) E(h) u(h) o(g) u(f) a(gf) e.(d) (::)",
+   "diff": [
+    "h",
+    "h",
+    "g",
+    "f",
+    "g",
+    "d"
+   ],
+   "gregobase": 18964,
+   "source": "Antiphonale Romanum, 1912, p. [89]",
+   "text": "Regína cæli, * lætáre, allelúja; quia quem meruísti portáre, allelúja; resurréxit, sicut dixit, allelúja: ora pro nobis Deum, allelúja."
+  },
+  "regina caeli laetare alleluia quia": {
+   "mode": "1",
+   "gabc": "(c4)Re(dc)gi(f)na(fg) cæ(gff)li(dc) * læ(f)tá(ed)re,(f) al(g)le(fe)lú(d)ja:(d) (;) qui(deDC)a(c) quem(c) me(fe)ru(fg)ís(gff)ti(dc) por(f)tá(ed)re,(f) al(g)le(fe)lú(d)ja:(d) (;) re(h)sur(g)ré(h)xit(h) si(j)cut(ig~) di(h)xit,(hih) al(g)le(gh)lú(h)ja:(h) (;) o(hvGF)ra(g) pro(gh) no(fe)bis(dc) De(f)um,(ef) al(g)le(fe)lú(d)ja.(d) (::) E(h) u(h) o(g) u(f) a(gf) e.(d) (::)",
+   "diff": [
+    "h",
+    "h",
+    "g",
+    "f",
+    "g",
+    "d"
+   ],
+   "gregobase": 18964,
+   "source": "Antiphonale Romanum, 1912, p. [89]",
+   "text": "Regína cæli, * lætáre, allelúja; quia quem meruísti portáre, allelúja; resurréxit, sicut dixit, allelúja: ora pro nobis Deum, allelúja."
+  },
+  "regina caeli laetare alleluja quia": {
+   "mode": "1",
+   "gabc": "(c4)Re(dc)gi(f)na(fg) cæ(gff)li(dc) * læ(f)tá(ed)re,(f) al(g)le(fe)lú(d)ja:(d) (;) qui(deDC)a(c) quem(c) me(fe)ru(fg)ís(gff)ti(dc) por(f)tá(ed)re,(f) al(g)le(fe)lú(d)ja:(d) (;) re(h)sur(g)ré(h)xit(h) si(j)cut(ig~) di(h)xit,(hih) al(g)le(gh)lú(h)ja:(h) (;) o(hvGF)ra(g) pro(gh) no(fe)bis(dc) De(f)um,(ef) al(g)le(fe)lú(d)ja.(d) (::) E(h) u(h) o(g) u(f) a(gf) e.(d) (::)",
+   "diff": [
+    "h",
+    "h",
+    "g",
+    "f",
+    "g",
+    "d"
+   ],
+   "gregobase": 18964,
+   "source": "Antiphonale Romanum, 1912, p. [89]",
+   "text": "Regína cæli, * lætáre, allelúja; quia quem meruísti portáre, allelúja; resurréxit, sicut dixit, allelúja: ora pro nobis Deum, allelúja."
+  },
+  "missus est gabriel angelus ad": {
+   "mode": "8",
+   "gabc": "(c4) MIs(f)sus(fg) est(gg) *(,) Gá(f)bri(g)el(h_i) An(h)ge(g)lus(f.) (;) ad(h') Ma(j)rí(i')am(j) Vír(h')gi(j)nem(i_j) (,) de(h)spon(gf)sá(g_h)tam(i) Jo(h)seph.(g.) (::) E(j) u(j) o(i) u(j) a(h) e.(g.) (::)",
+   "diff": [
+    "j",
+    "j",
+    "i",
+    "j",
+    "h",
+    "g"
+   ],
+   "gabc_pasch": "(c4) MIs(f)sus(fg) est(gg) *(,) Gá(f)bri(g)el(h_i) An(h)ge(g)lus(f.) (;) ad(h') Ma(j)rí(i')am(j) Vír(h')gi(j)nem(i_j) (,) de(h)spon(gf)sá(g_h)tam(i) Jo(h)seph,(g.) (;) al(fe~)le(fg)lú(g.)ia.(g.) (::) E(j) u(j) o(i) u(j) a(h) e.(g.) (::)",
+   "gregobase": 2503,
+   "source": "The Liber Usualis, 1961, p. 1416 & Liber antiphonarius, 1960, p. 668",
+   "text": "Missus est * Gábriel Angelus ad Maríam Vírginem desponsátam Joseph."
+  },
+  "ave maria gratia plena dominus tecum benedicta": {
+   "mode": "1",
+   "gabc": "(c4) A(f)ve(c') Ma(d)rí(dh'!iv)a,(h.) *(,) grá(h)ti(g)a(f) ple(g_h)na :(h.) (,) Dó(h)mi(g)nus(f') te(g)cum :(d.) (;) be(g)ne(g)dí(h')cta(g) tu(f.) (,) in(ec~) mu(d)li(fe)é(d)ri(d)bus.(d.) (::) E(h) u(h) o(g) u(f) a(gh) e.(g.) (::)",
+   "diff": [
+    "h",
+    "h",
+    "g",
+    "f",
+    "g",
+    "g"
+   ],
+   "gabc_pasch": "(c4) A(f)ve(c') Ma(d)rí(dh'!iv)a,(h.) *(,) grá(h)ti(g)a(f) ple(g_h)na :(h.) (,) Dó(h)mi(g)nus(f') te(g)cum :(d.) (;) be(g)ne(g)dí(h')cta(g) tu(f.) (,) in(ec~) mu(d)li(fe)é(d)ri(c)bus,(ef) al(g)le(fe)lú(d.)ia.(d.) (::) E(h) u(h) o(g) u(f) a(gh) e.(g.) (::)",
+   "gregobase": 1953,
+   "source": "The Liber Usualis, 1961, p. 1416 & Liber antiphonarius, 1960, p. 668",
+   "text": "Ave, María, * grátia plena; Dóminus tecum: benedícta tu in muliéribus."
+  },
+  "ne timeas maria invenisti gratiam": {
+   "mode": "8",
+   "gabc": "(c4) NE(g) tí(gj)me(hg)as,(h') * Ma(f)rí(g_h)a,(g_h) (,) in(g)ve(g)ní(h')sti(g) grá(h_j!kv)ti(ji)am(g_h) a(i)pud(h') Dó(g)mi(fg)num :(g.) (:) ec(h')ce(g) con(ge~)cí(fg'h)pi(fe)es,(d.) (;) et(d) pá(e_f)ri(gh)es(h) fí(g')li(g)um.(g.) (::) E(j) u(j) o(i) u(j) a(h) e.(g.) (::)",
+   "diff": [
+    "j",
+    "j",
+    "i",
+    "j",
+    "h",
+    "g"
+   ],
+   "gabc_pasch": "(c4) NE(g) tí(gj)me(hg)as,(h') * Ma(f)rí(g_h)a,(g_h) (,) in(g)ve(g)ní(h')sti(g) grá(h_j!kv)ti(ji)am(g_h) a(i)pud(h') Dó(g)mi(fg)num :(g.) (:) ec(h')ce(g) con(ge~)cí(fg'h)pi(fe)es,(d.) (;) et(d) pá(e_f)ri(gh)es(h) fí(g')li(g)um,(gv_FD') al(f)le(fg)lú(g.)ia.(g.) (::) E(j) u(j) o(i) u(j) a(h) e.(g.) (::)",
+   "gregobase": 2627,
+   "source": "The Liber Usualis, 1961, p. 1417 & Liber antiphonarius, 1960, p. 668",
+   "text": "Ne tímeas, María, * invenísti grátiam apud Dóminum: ecce concípies et páries fílium."
+  },
+  "dabit ei dominus sedem david": {
+   "mode": "1",
+   "gabc": "(c4) DA(d)bit(dc) e(f)i(g') Dó(f)mi(gh)nus(h.) *(,) se(i_h)dem(g.) Da(e_f)vid(g') pa(g)tris(d') e(d)jus,(c.) (;) et(c) re(d)gná(ff)bit(f_e) in(g) ae(fe)tér(d.)num.(d.) (::) E(h) u(h) o(g) u(f) a(gh) e.(gf..) (::)",
+   "diff": [
+    "h",
+    "h",
+    "g",
+    "f",
+    "g",
+    "g"
+   ],
+   "gabc_pasch": "(c4) DA(d)bit(dc) e(f)i(g') Dó(f)mi(gh)nus(h.) *(,) se(i_h)dem(g.) Da(e_f)vid(g') pa(g)tris(d') e(d)jus,(c.) (;) et(c) re(d)gná(ff)bit(f_e) in(g) ae(fe)tér(d.)num,(d.) (;) al(e)le(fe)lú(d.)ia.(d.) (::) E(h) u(h) o(g) u(f) a(gh) e.(gf..) (::)",
+   "gregobase": 2088,
+   "source": "The Liber Usualis, 1961, p. 1417 & Liber antiphonarius, 1960, p. 669",
+   "text": "Dabit ei Dóminus * sedem David, patris ejus, et regnábit in ætérnum."
+  },
+  "ecce ancilla domini fiat mihi": {
+   "mode": "8",
+   "gabc": "(c4) EC(j_)ce(ji) an(hg~)cíl(hi)la(h) Dó(gh)mi(g)ni :(g.) *(;) fi(g_e)at(g.) mi(f_e)hi(f'_) (,) se(d)cún(e')dum(f) ver(gh)bum(h) tu(g.)um.(g.) (::) E(j) u(j) o(h) u(j) a(k) e.(j.) (::)",
+   "diff": [
+    "j",
+    "j",
+    "h",
+    "j",
+    "k",
+    "j"
+   ],
+   "gabc_pasch": "(c4) EC(j_)ce(ji) an(hg~)cíl(hi)la(h) Dó(gh)mi(g)ni :(g.) *(;) fi(g_e)at(g.) mi(f_e)hi(f'_) (,) se(d)cún(e')dum(f) ver(gh)bum(h) tu(g.)um,(g.) (;) al(hi)le(h)lú(g.)ia.(g.) (::) E(j) u(j) o(h) u(j) a(k) e.(j.) (::)",
+   "gregobase": 1948,
+   "source": "The Liber Usualis, 1961, p. 1417 & Liber antiphonarius, 1960, p. 669",
+   "text": "Ecce ancílla Dómini: * fiat mihi secúndum verbum tuum."
+  },
+  "o admirabile commercium creator generis": {
+   "mode": "6",
+   "gabc": "(c4) O(ffddc) ad(f')mi(f)rá(fg)bi(g)le(g') com(f)mér(gh)ci(gf)um!(f.) *(;) Cre(f)á(g')tor(f) gé(g')ne(f)ris(g) hu(gh)má(f)ni,(f.) (;) a(f)ni(f)má(fh'_!iv_H'G)tum(g') cor(i)pus(h') su(g)mens,(f.) (;) de(f) Vír(g')gi(f)ne(f') na(g)sci(f') di(f)gná(fh'_!iv_H'G)tus(hg) est :(g.) (:) et(g) pro(g)cé(h')dens(g) ho(fg)mo(f) si(fe)ne(d!ewf) sé(f_g)mi(f)ne,(c.) (;) lar(c_d)gí(f')tus(f) est(f) no(g_h)bis(g') su(h)am(hj) de(hg)i(h)tá(f.)tem.(f.) (::) E(h) u(h) o(f) u(gh) a(g) e.(f.) (::)",
+   "diff": [
+    "h",
+    "h",
+    "f",
+    "g",
+    "g",
+    "f"
+   ],
+   "gregobase": 2008,
+   "source": "The Liber Usualis, 1961, p. 442 & Liber antiphonarius, 1960, p. 294",
+   "text": "O admirábile commércium: * Creátor géneris humáni, animátum corpus sumens, de Vírgine nasci dignátus est; et procédens homo sine sémine, largítus est nobis suam Deitátem."
+  },
+  "quando natus es ineffabiliter ex": {
+   "mode": "3",
+   "gabc": "(c4) QUan(e)do(ed) na(g)tus(hj) es(j'_) *(,) in(j)ef(i')fa(g)bí(i')li(j)ter(h) ex(gf) Vír(g_h)gi(h)ne,(g.) (;) tunc(g) im(g)plé(i)tae(j) sunt(hgh___) Scri(gh)ptú(e.)rae :(e.) (:) sic(g)ut(h) plú(j')vi(i)a(jkj) in(i') vel(j)lus(h') de(h)scen(g')dí(i)sti,(h.) (;) ut(h) sal(j')vum(i) fá(j')ce(i)res(g) ge(hv_GF)nus(g) hu(gf)má(e.)num :(e.) (:) te(h_i) lau(g)dá(gf)mus(d_e) De(g)us(ghg) no(e.)ster.(e.) (::) E(j) u(j) o(ji) u(hi) a(h) e.(gh..) (::)",
+   "diff": [
+    "j",
+    "j",
+    "j",
+    "h",
+    "h",
+    "g"
+   ],
+   "gregobase": 2973,
+   "source": "The Liber Usualis, 1961, p. 443 & Liber antiphonarius, 1960, p. 294",
+   "text": "Quando natus es * ineffabíliter ex Vírgine, tunc implétæ sunt Scriptúræ: sicut plúvia in vellus descendísti, ut salvum fáceres genus humánum: te laudámus, Deus noster."
+  },
+  "rubum quem viderat moyses incombustum": {
+   "mode": "4",
+   "gabc": "(c4) RU(d)bum(e') quem(f) ví(g')de(g)rat(g) * Mó(gvFDef)y(e)ses(e') in(e)com(f)bú(g)stum,(g.) (;) con(g)ser(g)vá(g')tam(f) a(gh~)gnó(h)vi(gh)mus(e.) (;) tu(dh)am(h) lau(h)dá(hi)bi(h)lem(g') vir(f)gi(g)ni(gf)tá(e)tem :(e.) (:) De(h)i(g_f) Gé(g)ni(fe)trix,(d'_) (,) in(f)ter(g)cé(h')de(g) pro(f') no(g)bis.(e.) (::) E(h) u(g) o(h) u(ih) a(gf) e.(e.) (::)",
+   "diff": [
+    "h",
+    "g",
+    "h",
+    "i",
+    "g",
+    "e"
+   ],
+   "gregobase": 1903,
+   "source": "The Liber Usualis, 1961, p. 443 & Liber antiphonarius, 1960, p. 295",
+   "text": "Rubum, quem víderat Móyses * incombústum, conservátam agnóvimus tuam laudábilem virginitátem: Dei Génetrix, intercéde pro nobis."
+  },
+  "germinavit radix iesse orta est": {
+   "mode": "1",
+   "gabc": "(c4) GEr(d)mi(e_f)ná(g)vit(ge~) * ra(gh)dix(fe) Jes(d)se,(d_fddc.) (;) or(dc~)ta(f') est(g) stel(h)la(f_g) ex(h) Ja(g)cob :(f.) (:) Vir(f')go(g) pé(h')pe(g)rit(f') Sal(g)va(f)tó(f_gF'D)rem :(d.) (;) te(g_h) lau(f)dá(fe)mus,(c_e) De(g_e)us(f_e) no(d.)ster.(d.) (::) E(h) u(h) o(g) u(f) a(gh) e.(gf..) (::)",
+   "diff": [
+    "h",
+    "h",
+    "g",
+    "f",
+    "g",
+    "g"
+   ],
+   "gregobase": 2195,
+   "source": "The Liber Usualis, 1961, p. 443 & Liber antiphonarius, 1960, p. 295",
+   "text": "Germinávit radix Jesse, * orta est stella ex Jacob: Virgo péperit Salvatórem; te laudámus, Deus noster."
+  },
+  "germinavit radix jesse orta est": {
+   "mode": "1",
+   "gabc": "(c4) GEr(d)mi(e_f)ná(g)vit(ge~) * ra(gh)dix(fe) Jes(d)se,(d_fddc.) (;) or(dc~)ta(f') est(g) stel(h)la(f_g) ex(h) Ja(g)cob :(f.) (:) Vir(f')go(g) pé(h')pe(g)rit(f') Sal(g)va(f)tó(f_gF'D)rem :(d.) (;) te(g_h) lau(f)dá(fe)mus,(c_e) De(g_e)us(f_e) no(d.)ster.(d.) (::) E(h) u(h) o(g) u(f) a(gh) e.(gf..) (::)",
+   "diff": [
+    "h",
+    "h",
+    "g",
+    "f",
+    "g",
+    "g"
+   ],
+   "gregobase": 2195,
+   "source": "The Liber Usualis, 1961, p. 443 & Liber antiphonarius, 1960, p. 295",
+   "text": "Germinávit radix Jesse, * orta est stella ex Jacob: Virgo péperit Salvatórem; te laudámus, Deus noster."
+  },
+  "ecce maria genuit nobis salvatorem": {
+   "mode": "2",
+   "gabc": "(f3) EC(g)ce(e') Ma(f)rí(f)a(f'_) *(,) gé(h)nu(g)it(f') no(g)bis(fe) Sal(fg)va(g')tó(f)rem,(f.) (:) quem(e') Jo(f)án(h)nes(h') vi(g)dens(i_jIG') (,) ex(e)cla(f)má(h_g)vit,(hih) di(f.)cens :(f.) (:) Ec(h)ce(g') A(h)gnus(f') De(g)i,(f.) (;) ec(h)ce(hg) qui(f') tol(g)lit(f') pec(e)cá(fg)ta(g') mun(f)di,(fv_EC') al(e)le(ef)lú(f.)ia.(f.) (::) E(h) u(h) o(h) u(g) a(e) e.(f.) (::)",
+   "diff": [
+    "h",
+    "h",
+    "h",
+    "g",
+    "e",
+    "f"
+   ],
+   "gregobase": 2234,
+   "source": "The Liber Usualis, 1961, p. 444",
+   "text": "Ecce María génuit * nobis Salvatórem, quem Joánnes videns, exclamávit, dicens: Ecce Agnus Dei, ecce qui tollit peccáta mundi, allelúja."
+  }
+ },
+ "hymns": {
+  "quem terra pontus sidera": {
+   "m": "2",
+   "g": "(c4)Quem(h) ter(h_g)ra,(ed) pon(g)tus,(hj) sí(ji)de(h)ra(i.) (;) Co(hk)lunt,(k) ad(i)ó(ji)rant,(h) præ(ih)di(g)cant,(h.) (:) Tri(k)nam(k') re(i)gén(k)tem(klk) má(ji)chi(hi)nam,(ivHG.) (;) Claus(ji)trum(jk) Ma(i)rí(ji)æ(h) bá(ih)ju(g)lat.(h.) (::) 2. Cui(h) lu(h_g)na,(ed) sol,(g) et(hj) óm(ji)ni(h)a(i.) (;) De(hk)sér(k)vi(i)unt(ji) per(h) tém(ih)po(g)ra,(h.) (:) Per(k)fú(k')sa(i) cæ(k)li(klk) grá(ji)ti(hi)a,(ivHG.) (;) Ges(ji)tant(jk) pu(i)él(ji)læ(h) ví(ih)sce(g)ra.(h.) (::) 3. Be(h)á(h_g)ta(ed) Ma(g)ter(hj) mú(ji)ne(h)re,(i.) (;) Cu(hk)jus(k) su(i)pér(ji)nus(h) Ar(ih)ti(g)fex(h.) (:) Mun(k)dum(k') pu(i)gíl(k)lo(klk) cón(ji)ti(hi)nens,(ivHG.) (;) Ven(ji)tris(jk) sub(i) ar(ji)ca(h) clau(ih)sus(g) est.(h.) (::) 4. Be(h)á(h_g)ta(ed) cæ(g)li(hj) nún(ji)ti(h)o,(i.) (;) Fœ(hk)cún(k)da(i) sanc(ji)to(h) Spí(ih)ri(g)tu,(h.) (:) De(k)si(k')de(i)rá(k)tus(klk) gén(ji)ti(hi)bus,(ivHG.) (;) Cu(ji)ius(jk) per(i) al(ji)vum(h) fu(ih)sus(g) est.(h.) (::) 5. Je(h)su,(h_g) ti(ed)bi(g) sit(hj) gló(ji)ri(h)a,(i.) (;) Qui(hk) na(k)tus(i) es(ji) de(h) Vír(ih)gi(g)ne,(h.) (:) Cum(k) Pa(k')tre,(i) et(i) al(k)mo(klk) Spí(ji)ri(hi)tu(ivHG.) (;) In(ji) sem(jk)pi(i)tér(ji)na(h) sǽ(ih)cu(g)la.(h.) (::) A(hih)men.(g.h.) (::)",
+   "gregobase": 19341,
+   "source": "GregoBase 19341 (no book given; transcription of the Officium parvum hymn tone \"tonus O gloriosa\", note-for-note the Antiphonale Romanum 1912 tone of GregoBase 3288/3291)",
+   "title": "Quem terra, pontus, sídera"
+  },
+  "ave maris stella": {
+   "m": "1",
+   "g": "(c4)A(d)ve,(hi) ma(h)ris(g) stel(h)la,(g) (,) De(g)i(h) Ma(g)ter(f) al(g)ma,(h) (;) At(f)que(e) sem(f)per(gf) Vir(e)go,(d) (,) Fe(e)lix(f) cae(d)li(cd) por(d)ta.(d) (::) 2. Su(d)mens(hi) il(h)lud(g) A(h)ve(g) (,) Ga(g)bri(h)e(g)lis(f) o(g)re,(h) (;) Fun(f)da(e) nos(f) in(gf) pa(e)ce,(d) (,) Mu(e)tans(f) E(d)vae(cd) no(d)men.(d) (::) 3. Sol(d)ve(hi) vin(h)cla(g) re(h)is,(g) (,) Pro(g)fer(h) lu(g)men(f) cae(g)cis,(h) (;) Ma(f)la(e) no(f)stra(gf) pel(e)le,(d) (,) Bo(e)na(f) cun(d)cta(cd) po(d)sce(d) (::) 4. Mon(d)stra(hi) te es(h)se(g) ma(h)trem,(g) (,) Su(g)mat(h) per(g) te(f) pre(g)ces,(h) (;) Qui(f) pro(e) no(f)bis(gf) na(e)tus(d) (,) Tu(e)lit(f) es(d)se(cd) tu(d)us.(d) (::) 5. Vir(d)go(hi) sin(h)gu(g)la(h)ris,(g) (,) In(g)ter(h) om(g)nes(f) mi(g)tis,(h) (;) Nos(f) cul(e)pis(f) so(gf)lu(e)tos,(d) (,) Mi(e)tes(f) fac(d) et(cd) ca(d)stos.(d) (::) 6. Vi(d)tam(hi) prae(h)sta(g) pu(h)ram,(g) (,) I(g)ter(h) pa(g)ra(f) tu(g)tum,(h) (;) Ut(f) vi(e)den(f)tes(gf) Je(e)sum,(d) (,) Sem(e)per(f) col(d)lae(cd)te(d)mur.(d) (::) 7. Sit(d) laus(hi) De(h)o(g) Pa(h)tri,(g) (,) Sum(g)mo(h) Chri(g)sto(f) de(g)cus(h) (;) Spi(f)ri(e)tu(f)i(gf) San(e)cto,(d) (,) Tri(e)bus(f) ho(d)nor(cd) u(d)nus.(d) (::) A(ded)men.(cd) (::)",
+   "gregobase": 3285,
+   "source": "Antiphonale Romanum, Vatican, 1912 - Officium parvum B.M.V. tone (GregoBase 3285; = Liber antiphonarius 1960 p. [126], GregoBase 14959)",
+   "title": "Ave maris stella"
+  },
+  "memento rerum conditor": {
+   "m": "2",
+   "g": "(c4) ME(h)men(hg)to,(ed) re(g)rum(hj) Cón(ji)di(h)tor(i) (;) Nos(hk)tri(k) quod(i) o(ji)lim(h) cór(ih)po(g)ris(h) (:) Sac(k)rá(k')ta ab(i) al(k)vo(klk) Vír(ji)gi(hi)nis(ivHG) (;) Nas(ji)cén(jk)do,(i) for(ji)mam(h) sump(ih)se(g)ris.(h) (::) 2. Ma(h)rí(hg)a(ed) Ma(g)ter(hj) grá(ji)ti(h)æ,(i) (;) Dul(hk)cis(k) Pa(i)rens(ji) clem(h)én(ih)ti(g)ae,(h) (:) Tu(k) nos(k) ab(i) hos(k)te(klk) pró(ji)te(hi)ge,(ivHG) (;) Et(ji) mor(jk)tis(i) ho(ji)ra(h) sus(ih)cí(g)pe.(h) (::) 3. Je(h)su(hg) ti(ed)bi(g) sit(hj) gló(ji)ri(h)a,(i) (;) Qui(hk) na(k)tus(i) es(ji) de(h) Vír(ih)gi(g)ne,(h) (:) Cum(k) Patre(k') et(i) al(k)mo(klk) Spí(ji)ri(hi)tu,(ivHG) (;) In (ji) sem(jk)pi(i)tér(ji)na(h) saé(ih)cu(g)la.(h.) (::) A(hih)men(g.h.) (::)",
+   "gregobase": 3288,
+   "source": "Antiphonale Romanum, Vatican, 1912, Officium parvum B.M.V. (GregoBase 3288; = AR 1912 p. [91] GregoBase 3324, which reads \"Sancto Spiritu\" for DO \"almo Spiritu\")",
+   "title": "Meménto, rerum Cónditor"
+  }
+ },
+ "responsories": {
+  "sancta et immaculata virginitas": {
+   "m": "2",
+   "g": "(c3) SAn(f)cta(fhffe.) (,) * et(f) im(ge~)ma(f)cu(h)lá(g_hG__F'Ef_g)ta(f) vir(f!gwh/ih'hg')gí(f)ni(fg!hv_GF'g)tas,(gf..) (;) qui(f)bus(fhg) te(h) láu(hji')di(ivH'_G_hv_GF'g)bus(g_f_) (,) éf(f)fe(fg!hvGF'E)ram,(f) (`) né(hg/hih)sci(hv_GF'g)o :(ffe.) (:) * Qui(e)a(e) quem(fh~) cae(h)li(hg) cá(fg)pe(f)re(fe) non(g) pót(f_//gf/g_h)e(e)rant,(c_d//ceD'_C_dv_/CBcb..) (;) tu(e)o(fg) gré(ghg')mi(e/f'g)o(g'_) con(h_)tu(hg)lí(f_g_f_)sti.(f.) (::) V/. Be(f)ne(e)dí(e.f!gwhhi)cta(h) tu(ij) in(ig~) mu(hi)li(gh)é(f)ri(f!gwh_g)bus,(gf..) (;) et(f) be(ef)ne(f)dí(fg)ctus(f') fru(f)ctus(f!gwh_GF'_E_) ven(f)tris(hg/hih) tu(hv_GF'g)i.(ffe.) (::) * Qui(e)a.(e) (::)",
+   "gregobase": 3189,
+   "source": "The Liber Usualis, 1961, p. 384 & Cantus selecti, 1957, p. 117*",
+   "text": "R. Sancta et immaculáta virgínitas, quibus te láudibus éfferam, néscio: * Quia quem cæli cápere non póterant, tuo grémio contulísti."
+  },
+  "beata es virgo maria": {
+   "m": "1",
+   "g": "(c4) BE(d)á(d)ta(d_f_d'_dc) es,(f'_) *(,) Vir(g)go(f') Ma(g)rí(g_h_G_F'gwhg/h_i)a,(h.) (,) quae(f) Dó(gh)mi(h)num(hg'ge') por(g)tá(ghf'fvED)sti,(d_//ef_d'_/e_d'dc.) (;) Cre(fe)a(fg)tó(g_f)rem(ev_D_C'/!dwe_DC'd) mun(d!ewfef)di :(ed..) (:) * Ge(f)nu(gh)í(h)sti(hg/hiHGg) qui(e) te(g) fe(ghf'fvED)cit,(d_//ef_d'_/e_d'dc.) (;) et(dfED'e) in(c) ae(d)tér(d!ewf!gv_F_E'/!fwg!hv_G~F~)num(gf..) (,) pér(fgf'fe)ma(dc)nes(e) Vir(egF_E_fv_E_D'ewfef)go.(ed..) (::) V/. A(h)ve,(hg/hg'gf) Ma(g)rí(gh)a,(g.) (,) grá(hf)ti(gh)a(gh) ple(h_/iih)na :(h.) (;) Dó(hg/hg)mi(gf)nus(f!gwhg/hih) te(hv_GF_E'_fw!g_h)cum.(gf..) (::) * Ge(f)nu(gh)í(h)sti.(hg/hiHGg) (::)",
+   "gregobase": 4040,
+   "source": "Cantus selecti, 1957, p. 279*",
+   "text": "R. Beáta es, Virgo María, quæ Dóminum portásti, Creatórem mundi: * Genuísti qui te fecit, et in ætérnum pérmanes Virgo."
+  }
+ }
+}

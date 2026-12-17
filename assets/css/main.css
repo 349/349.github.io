@@ -574,3 +574,11 @@ a.psalm-chip:hover { border-color: var(--accent-dim); color: var(--accent-hi); b
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Matins lessons */
+.off-lesson__title { font-style: italic; margin: 0.2rem 0 0.1rem; }
+.off-lesson__ref { font-size: 0.85rem; margin: 0 0 0.4rem; }
+.off-lesson__text { margin: 0 0 0.6rem; }
+.off-lesson .off-versicle-line { margin-top: 0.3rem; }
+.off-responsory .off-text { margin-left: 0.75rem; }
+.off-nocturn { margin-top: 1.4rem; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }

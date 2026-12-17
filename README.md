@@ -30,6 +30,7 @@ content/                    the writing — one Markdown file per entry
 static/                     favicon, and audio/ + images served as-is
 .github/workflows/hugo.yml  builds with Hugo and deploys to Pages on every push
 CONTENT-GUIDE.md            how to author entries + the Architectonic handoff contract
+layouts/horae/, assets/horae/, static/horae/   Horae, the Office as a home-screen app
 ```
 
 ## How deployment works
@@ -58,6 +59,28 @@ edit / add Markdown  →  git add . && git commit -m "…"  →  git push  →  
    (The workflow also auto-detects the URL, so this mainly helps local runs.)
 
 Watch the first build under the repo's **Actions** tab.
+
+## Horae — the Office as a home-screen app
+
+`/horae/` is the same Office engine (`assets/js/office.js`) and the same
+`static/data/*.json` as `/officium/`, laid out for a phone and installable
+(Safari → Share → Add to Home Screen). Pieces:
+
+- `content/horae/_index.md` — the app's short About text.
+- `layouts/horae/list.html` — a standalone page (no site header/footer). It inlines
+  `main.css` + `assets/horae/horae.css`, `office.js` and `assets/horae/horae.js`,
+  and renders the manifest and service worker from `assets/horae/`.
+- `assets/horae/sw.js` — offline cache. Its version is the build stamp the page
+  hands the engine as `DATA_VER`, and its file list is read from `static/data/`
+  at build time, so **every push is a new cache** and a new data file is picked up
+  automatically. Nothing to bump by hand.
+- `static/horae/icons/` — home-screen icons (`icon.svg` is the source).
+- The disclaimer in the app's About sheet is read from the blockquote on
+  `content/officium/_index.md`, so edit it there.
+
+Once installed, open the app once with a connection so it can save itself;
+after that it opens and renders with no signal. After a push, the app picks up
+the new version on its next launch while online.
 
 ## Custom domain later (no rework)
 
