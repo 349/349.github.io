@@ -127,8 +127,8 @@ sents:[
 comp:[
 ['Unde sūmpta est prīma pars "Avē Marīa"?',['Ex ēvangeliō Lūcae.','Ex librō Caesaris.','Ex Psalmīs.'],'v:lucas'],
 ['Quis Marīam sīc salūtāvit?',['Angelus.','Iōhannēs.','Pater eius.'],'v:angelus'],
-['Prō quibus Marīa ōrāre rogātur?',['Prō nōbīs peccātōribus.','Prō mīlitibus.','Prō angelīs.'],'v:peccator'],
-['Cui glōria datur?',['Patrī, Fīliō, Spīrituī Sānctō.','Rēgī et senātuī.','Marīae et angelō.'],'v:gloria']],
+['Prō quibus Marīa ōrāre rogātur?',['Prō nōbīs peccātōribus.','Prō mīlitibus et rēgibus.','Prō angelīs in caelō.'],'v:peccator'],
+['Cui glōria datur?',['Patrī, Fīliō, Spīrituī Sānctō.','Marīae et angelō Gabriēlī.','Rēgī, populō et senātuī.'],'v:gloria']],
 form:[
 ['Avē Marīa, grātiā ___.',['plēna','plēnam','plēnae'],'g:voc','Hail Mary, full of grace.'],
 ['Glōria ___, et Fīliō.',['Patrī','Pater','Patrem'],'g:dat','Glory be to the Father, and to the Son.'],
@@ -150,7 +150,7 @@ sents:[
 ['et|et|conj lūx|lux|nom,decl3 in|in|inabl tenebrīs|tenebrae|ablpl lūcet|luceo|v3s , et|et|conj tenebrae|tenebrae|nompl eam|is|acc,isea nōn|non| conprehendērunt|comprehendo|v3p,perf .','and the light shines in the darkness, and the darkness has not overcome it.'],
 ['Fuit|sum|esse,perf homō|homo|nom,decl3 missus|mitto|perf,pass,perfpass,nom ā|ab|prepabl Deō|deus|abl,prepabl , cui|qui|dat,rel nōmen|nomen|nom,neut3 erat|sum|esse,impf Iōhannēs|iohannes|nom .','There was a man sent from God, whose name was John.']],
 comp:[
-['Ā quō incipit ēvangelium Iōhannis?',['Ā prīncipiō omnium rērum.','Ā Iēsū nātō.','Ā Caesare.'],'v:principium'],
+['Ā quō incipit ēvangelium Iōhannis?',['Ā prīncipiō omnium rērum.','Ā Iēsū nātō in Bethlehem.','Ā Iōhanne ā Deō missō.'],'v:principium'],
 ['Quid erat in prīncipiō?',['Verbum.','Lūx sōla.','Terra.'],'v:verbum2'],
 ['Quid erat lūx hominum?',['Vīta.','Sōl.','Ignis.'],'v:lux'],
 ['Quid tenebrae nōn conprehendērunt?',['Lūcem.','Verbum Iōhannis.','Hominēs.'],'v:comprehendo'],
@@ -199,9 +199,9 @@ sents:[
 ['Alius|alius|adj,nom psalmus|psalmus|nom sīc|sic| incipit|incipio|v3s : « Ecce|ecce| quam|quam| bonum|bonus|adj,nom et|et|conj quam|quam| iūcundum|iucundus2|adj,nom habitāre|habito|inf frātrēs|frater|accpl,decl3 in|in|adacc ūnum|unus|adj,acc ! »','Another psalm begins like this: "Behold how good and how pleasant it is for brothers to dwell together in unity!"']],
 comp:[
 ['Quid sunt psalmī?',['Carmina sacra Hebraeōrum.','Lēgēs Rōmānōrum.','Epistulae Caesaris.'],'v:psalmus'],
-['Quōs psalmus iubet Dominum laudāre?',['Omnēs gentēs et omnēs populōs.','Sōlōs sacerdōtēs.','Sōlōs Rōmānōs.'],'v:gens'],
-['Cūr Dominus laudandus est?',['Misericordia eius cōnfirmāta est super nōs.','Rēx est omnium gentium in terrā.','Multum aurī et argentī habet.'],'v:misericordia'],
-['Quid est bonum et iūcundum?',['Habitāre frātrēs in ūnum.','Pugnāre in bellō.','Nāvigāre in marī.'],'v:iucundus2']],
+['Quōs psalmus iubet Dominum laudāre?',['Omnēs gentēs et omnēs populōs.','Sōlōs sacerdōtēs et Hebraeōs.','Frātrēs sōlōs, quī ūnā habitant.'],'v:gens'],
+['Cūr Dominus laudandus est?',['Misericordia eius cōnfirmāta est super nōs.','Rēx est omnium gentium quae in terrā sunt.','Multum aurī et argentī in templō habet.'],'v:misericordia'],
+['Quid est bonum et iūcundum?',['Habitāre frātrēs in ūnum.','Pugnāre in bellō prō patriā.','Nāvigāre in marī magnō.'],'v:iucundus2']],
 form:[
 ['___ Dominum, omnēs gentēs.',['Laudāte','Laudat','Laudāre'],'g:impl','Praise the Lord, all nations.'],
 ['Cōnfirmāta ___ super nōs misericordia eius.',['est','sunt','es'],'g:perfpass','His mercy has been established over us.'],
@@ -222,7 +222,7 @@ sents:[
 comp:[
 ['Quōmodo hic psalmus Dominum canit?',['Ut pāstōrem bonum.','Ut rēgem bellī.','Ut nautam.'],'v:pastor'],
 ['Quid psalmista nōn timēbit?',['Mala, etiam in umbrā mortis.','Nihil timet nisi lupōs.','Tenebrās sōlās.'],'g:futp'],
-['Quae rēs psalmistam cōnsōlāta sunt?',['Virga et baculus Dominī.','Vīnum et oleum.','Amīcī eius.'],'v:baculus'],
+['Quae rēs psalmistam cōnsōlāta sunt?',['Virga et baculus Dominī.','Aurum et argentum rēgis.','Amīcī et frātrēs eius.'],'v:baculus'],
 ['Ubi vult psalmista inhabitāre?',['In domō Dominī.','In oppidō magnō.','In pāscuīs.'],'v:inhabito']],
 form:[
 ['Dominus reget mē, et nihil mihi ___.',['deerit','deest','dēfuit'],'g:fut','The Lord will be my shepherd, and I shall want for nothing.'],

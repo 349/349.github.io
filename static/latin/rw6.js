@@ -31,7 +31,7 @@ sents:[
 ['Subitō|subito| Gāius|gaius|nom in|in|inabl viā|via|inabl virum|vir|acc malum|malus|adj,acc videt|video|v3s : inimīcus|inimicus|nom Titī|titus|gen est|sum|esse !','Suddenly Gaius sees a bad man on the road: it is Titus\'s enemy!'],
 ['« Unde|unde| venit|venio|v3s inimīcus|inimicus|nom , pater|pater|voc,decl3 ? Quō|quo| it|eo|v3s ? »','"Where is the enemy coming from, father? Where is he going?"'],
 ['Titus|titus|nom respondet|respondeo|v3s : « Rōmā|roma|abl,town venit|venio|v3s et|et|conj Ostiam|ostia|acc,town it|eo|v3s , nōn|non|conj ad|ad|adacc portum|portus|acc,adacc,decl4 , sed|sed|conj ad|ad|adacc tabernam|taberna|acc,adacc . »','Titus answers: "He is coming from Rome and going to Ostia, not to the harbour but to a shop."'],
-['Inimīcus|inimicus|nom Titum|titus|acc videt|video|v3s , sed|sed|conj nihil|nihil| dīcit|dico|v3s et|et|conj ambulat|ambulo|v3s .','The enemy sees Titus, but says nothing and walks on.'],
+['Inimīcus|inimicus|nom Titum|titus|acc videt|video|v3s , sed|sed|conj nihil|nihil| dīcit|dico|v3s .','The enemy sees Titus, but says nothing.'],
 ['Gāius|gaius|nom rogat|rogo|v3s : « Cūr|cur| inimīcus|inimicus|nom nōn|non|conj ab|ab|agent equō|equus|abl,agent , sed|sed|conj ab|ab|agent asinō|asinus|abl,agent vehitur|veho|pass3 ? »','Gaius asks: "Why is the enemy carried not by a horse but by a donkey?"'],
 ['Titus|titus|nom rīdet|rideo|v3s : « Asinus|asinus|nom eius|is|gen,isea tam|tam| parvus|parvus|adj est|sum|esse quam|quam3| canis|canis|nom,decl3 ! Ecce|ecce| , ab|ab|agent asinō|asinus|abl,agent parvō|parvus|adj,abl vir|vir|nom magnus|magnus|adj portātur|porto|pass3 ! »','Titus laughs: "His donkey is as small as a dog! Look, a big man is carried by a small donkey!"'],
 ['Gāius|gaius|nom quoque|quoque| rīdet|rideo|v3s . Iam|iam| Ostia|ostia|nom vidētur|video|pass3 : ecce|ecce| portus|portus|nom,decl4 , ecce|ecce| nāvēs|navis|nompl,decl3 !','Gaius laughs too. Now Ostia comes into view: there is the harbour, there are the ships!'],
@@ -74,9 +74,9 @@ sents:[
 ['Omnēs|omnis|adj,nompl,decl3 rīdent|rideo|v3p ; Ferōx|ferox|nom neque|neque| rīdet|rideo|v3s neque|neque| dormit|dormio|v3s , sed|sed|conj mālum|malum|acc edit|edo|v3s .','Everyone laughs; Ferox neither laughs nor sleeps, but eats the apple.']],
 comp:[
 ['Cui Claudia ānulum mōnstrat?',['Avō.','Mātrī.','Gāiō.'],'g:dat'],
-['Cui ānulus placet?',['Nōn sōlum Claudiae, sed etiam Ferōcī.','Sōlum Gāiō, nōn Claudiae.','Neque Claudiae neque Ferōcī.'],'g:dat v:solum'],
+['Cui ānulus placet?',['Nōn sōlum Claudiae, sed etiam Ferōcī.','Sōlum Gāiō, nōn Claudiae nec canī.','Neque Claudiae neque Ferōcī placet.'],'g:dat v:solum'],
 ['Cui Ferōx ānulum capit?',['Sibi.','Claudiae.','Avō.'],'v:sibi'],
-['Quid Aurēlia Pūbliō dat?',['Pōculum aquae.','Rosam.','Mālum.'],'g:dat'],
+['Quid Aurēlia Pūbliō dat?',['Pōculum aquae.','Rosam et mālum.','Ānulum Claudiae.'],'g:dat'],
 ['Quid Gāius avō dat?',['Nōn sōlum mālum, sed etiam rosam.','Nōn sōlum rosam, sed etiam ānulum.','Neque mālum neque rosam, sed librum.'],'v:solum']],
 form:[
 ['Claudia ___ ānulum mōnstrat.',['avō','avus','avum'],'g:dat','Claudia shows the ring to her grandfather.'],

@@ -25,13 +25,13 @@ epitaphium:['epitaphium, -ī n.','versūs in sepulcrō scrīptī','epitaph'],
 passer:['passer, -eris m.','avis parva','sparrow'],
 cavea:['cavea, -ae f.','locus clausus in quō avēs aut bēstiae servantur','cage'],
 consolor:['cōnsōlor, cōnsōlārī','animum trīstem verbīs levāre','comfort'],
-tumulus:['tumulus, -ī n.','terra super mortuum posita','grave mound'],
+tumulus:['tumulus, -ī m.','terra super mortuum posita','grave mound'],
 foveo:['foveō, fovēre','cārum habēre et cūrāre; calefacere','cherish, keep warm'],
 suspiro:['suspīrō, suspīrāre','graviter spīritum dūcere (dē trīstī)','sigh'],
 libertas:['lībertās, -ātis f.','condiciō hominis līberī','freedom'],
 armo:['armō, armāre','arma dare','arm'],
 magis:['magis','plūs (adverbium)','more'],
-elegi:['elegī, -ōrum m.','versūs ēlegīacī: hexameter et pentameter','elegiac verses'],
+elegi:['elegī, -ōrum m.','versūs elegīacī: hexameter et pentameter','elegiac verses'],
 demonstro:['dēmōnstrō, dēmōnstrāre','ostendere, explicāre','show, point out'],
 quare:['quārē','cūr, quam ob rem','why'],
 claudico:['claudicō, claudicāre','male ambulāre, ut quī pede aegrō est','limp'],
@@ -54,7 +54,7 @@ sents:[
 ['Gāius|gaius|nom : « Meminī|memini|v1s,perf,memini mē|ego|acc,pers,indst hanc|hic|acc,hic fābulam|fabula|acc in|in|inabl librō|liber|inabl lēgisse|lego|inf,perfinf,indst ; sed|sed|conj nunc|nunc| sciō|scio|v1s cūr|cur| avus|avus|nom eam|is|acc,isea nārrāverit|narro|v3s,subjperf,indq : pater|pater|nom,decl3 quoque|quoque| , sī|si| captus|capio|perf,pass,perfpass,nom est|sum|esse,perfpass , fortis|fortis|adj,nom,decl3 erit|sum|esse,fut . » Aurēlia|aurelia|nom , quae|qui|nom,rel vix|vix| rīdēre|rideo|inf poterat|possum|poss,v3s,impf : « Utinam|utinam|utinam ita|ita| sit|sum|esse,subjpr,utinam ! »','Gaius: "I remember that I read this story in a book; but now I know why Grandfather has told it: father too, if he has been captured, will be brave." Aurelia, who could scarcely smile: "May it be so!"']],
 comp:[
 ['Quid Aurēlia nautās interrogat?',['Num nāvem virī suī vīderint.','Num piscēs cēperint.','Quandō Rōmam īre possit.'],'g:indq'],
-['Quid nēmō scit?',['Utrum Titus pīrātās effūgerit an nōn.','Ubi classis Rōmāna sit.','Quis Caesar fuerit.'],'g:subjperf'],
+['Quid nēmō scit?',['Utrum Titus pīrātās effūgerit an nōn.','Utrum classis Rōmāna pīrātās vīcerit.','Quis Caesar fuerit et quid ēgerit.'],'g:subjperf'],
 ['Quid Aurēlia optat?',['Ut vir suus salvus redeat.','Ut pīrātae Rōmam veniant.','Ut avus fābulam nārret.'],'g:utinam'],
 ['Quot talenta Caesar pīrātīs dare prōmīsit?',['Quīnquāgintā.','Vīgintī.','Quadrāgintā.'],'v:talentum'],
 ['Quid Caesar pīrātīs fēcit, cum līber esset?',['Omnēs in crucem ēgit.','Eōs līberāvit.','Eīs aurum dedit.'],'v:crux']],
@@ -107,7 +107,7 @@ sents:[
 comp:[
 ['Cūr Claudia flēbat?',['Passer eius mortuus erat.','Ferōx eam momorderat.','Gāius eam vexāverat.'],'v:passer'],
 ['Cūr Gāius versūs scrīpsit?',['Ut sorōrem cōnsōlārētur.','Quia magister iussit.','Ut pecūniam acciperet.'],'v:consolor'],
-['Cūr prīmus versus claudicābat?',['In "amābat" syllaba secunda longa est.','Versus nimis brevis erat.','Gāius verba Graeca posuerat.'],'g:hexam'],
+['Cūr prīmus versus claudicābat?',['In "amābat" syllaba secunda longa est.','Versus nimis brevis et sine pedibus erat.','Gāius verba Graeca in versū posuerat.'],'g:hexam'],
 ['Quid est dactylus?',['Syllaba longa et duae brevēs.','Duae syllabae longae.','Syllaba brevis et longa.'],'g:metrum'],
 ['Quis passerem puellae suae versibus flēvit?',['Catullus.','Vergilius.','Caesar.'],'v:catullus']],
 form:[
@@ -116,7 +116,7 @@ form:[
 ['Sī verbum mūtāvissēs, versus bonus ___.',['fuisset','esset','erat'],'g:condirr','If you had changed the word, the line would have been good.'],
 ['In "fovēbat" syllaba prīma ___ est.',['brevis','longa','ūna'],'g:metrum','In fovēbat the first syllable is short.']],
 prod:[
-['Quid est distichon? (hexameter, pentameter)',[['hexameter'],['pentameter']],'Hexameter et pentameter.','g:eleg','What is a couplet?'],
+['Quid Gāius prō «amābat» posuit? (fovēbat)',[['fovebat']],'Prō «amābat» verbum «fovēbat» posuit.','g:metrum','What did Gaius put in place of amābat?'],
 ['Quid avus Gāiō imperat? (scrībitō)',[['scribito']],'Versūs cotīdiē scrībitō!','g:futimp','What does Grandfather tell Gaius?'],
 ['Cūr "amābat" in versū nōn convenit? (syllaba, longa)',[['syllaba'],['longa']],'Syllaba secunda longa est.','g:metrum','Why does amābat not fit in the line?']]});
 })();

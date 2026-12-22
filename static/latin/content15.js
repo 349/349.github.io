@@ -84,9 +84,9 @@ sents:[
 ['Līberī|liberi|nompl mīrantur|miror|dep,v3p : « Cūr|cur| fortūnam|fortuna|acc bonam|bonus|adj,acc timēre|timeo|inf necesse|necesse|necesse est|sum|esse ? » Avus|avus|nom sub|sub|prepabl arbore|arbor|abl,prepabl,decl3 cōnsīdit|consido|v3s , ut|ut2|ut fābulam|fabula|acc nārret|narro|v3s,subjpr,ut,seq dē|de|prepabl tyrannō|tyrannus|abl,prepabl quem|qui|acc,rel fortūna|fortuna|nom nimis|nimis| amāvit|amo|v3s,perf .','The children are amazed: "Why is it necessary to fear good fortune?" Grandfather sits down under the tree to tell a story about a tyrant whom fortune loved too much.']],
 comp:[
 ['Cūr Titus neque edere neque dormīre volēbat?',['Tanta erat eius trīstitia.','Aeger erat et caput eī dolēbat.','Cibus malus erat et lectus dūrus.'],'g:result'],
-['Quid Aurēlia Titum ōrat?',['Ut causam trīstitiae sibi dīcat.','Ut sēcum in urbem eat.','Ut fundum vēndat.'],'g:indcmd'],
-['Quid Aurēlia timet?',['Nē Titus iterum in tempestātem incidat.','Nē fundus frūmentum nōn det.','Nē līberī aegrōtent.'],'g:fear'],
-['Cūr Titō necesse est nāvigāre?',['Sine lucrō pecūniam nōn habēbunt.','Neptūnō sacrificāre vult.','Avus eum iubet.'],'g:necesse'],
+['Quid Aurēlia Titum ōrat?',['Ut causam trīstitiae sibi dīcat.','Ut sēcum in urbem Rōmam eat.','Ut fundum avī statim vēndat.'],'g:indcmd'],
+['Quid Aurēlia timet?',['Nē Titus iterum in tempestātem incidat.','Nē fundus avī frūmentum nōn det.','Nē līberī in vīllā aegrōtent.'],'g:fear'],
+['Cūr Titō necesse est nāvigāre?',['Sine lucrō pecūniam nōn habēbunt.','Neptūnō in Graeciā sacrificāre vult.','Avus eum in Siciliam īre iubet.'],'g:necesse'],
 ['Quid avus timendum esse dīcit?',['Fortūnam quae nimis favet.','Neptūnum et tempestātēs maris.','Pīrātās quī in marī nāvigant.'],'v:fortuna']],
 form:[
 ['Timeō nē iterum in tempestātem ___.',['incidās','incidis','incīderēs'],'g:fear','I am afraid that you may run into a storm again.'],
@@ -135,11 +135,11 @@ sents:[
 ['« Nūntium|nuntius|acc Samum|samus|acc mīsit|mitto|v3s,perf , ut|ut2|ut amīcitiam|amicitia|acc fīnīret|finio|v3s,subjimpf,ut,seq . Nec|nec| multō|multus|abl post|post| Polycratēs|polycrates|nom,decl3 ab|ab|prepabl hoste|hostis|abl,prepabl,decl3 dolō|dolus|abl,ablmeans captus|capio|perf,pass,perfpass,nom est|sum|esse,perfpass et|et|conj miserē|misere| periit|pereo|v3s,perf . »','"He sent a messenger to Samos to end the friendship. Not long afterwards Polycrates was caught by an enemy by a trick and died miserably."'],
 ['Avus|avus|nom fīnit|finio|v3s : « Fortūna|fortuna|nom eius|is|gen,isea , quae|qui|nom,rel tam|tam| diū|diu| bona|bonus|adj,nom fuerat|sum|esse,plpf , tandem|tandem| in|in|adacc calamitātem|calamitas|acc,adacc,decl3 versa|verto|perf,pass,perfpass,nom est|sum|esse,perfpass . Itaque|itaque| timeō|timeo|v1s nē|ne3|fear quis|quis|nom,aliquis nimis|nimis| fēlīx|felix|adj,nom,decl3 sit|sum|esse,subjpr,fear ; fortūna|fortuna|nom enim|enim| numquam|numquam| manet|maneo|v3s . »','Grandfather finishes: "His fortune, which had been good for so long, was at last turned into disaster. So I fear for anyone who is too fortunate; for fortune never stays."']],
 comp:[
-['Cūr piscātor piscem nōn vēndidit?',['Tam magnus erat ut eum tyrannō daret.','Nēmō eum emere voluit.','Piscis mortuus erat.'],'g:result'],
-['Quid coquī in ventre piscis invēnērunt?',['Ānulum aureum Polycratis.','Gemmam novam.','Nihil.'],'v:anulus'],
+['Cūr piscātor piscem nōn vēndidit?',['Tam magnus erat ut eum tyrannō daret.','Nēmō eum in forō emere voluit.','Piscis iam mortuus et malus erat.'],'g:result'],
+['Quid coquī in ventre piscis invēnērunt?',['Ānulum aureum Polycratis.','Epistulam Amāsis rēgis.','Gemmam pretiōsam et novam.'],'v:anulus'],
 ['Quid Polycratēs crēdēbat?',['Deōs sibi favēre.','Deōs sibi invidēre.','Piscātōrem fūrem esse.'],'g:indst'],
-['Quid Amāsis timēbat?',['Nē Polycratēs magnā calamitāte perīret.','Nē piscātor redīret.','Nē ānulus perīret.'],'g:fear'],
-['Cūr Amāsis amīcitiam relīquit?',['Nē mors amīcī sē quoque dolōre afficeret.','Quia Polycratem nōn amābat.','Quia piscem cupiēbat.'],'g:ut']],
+['Quid Amāsis timēbat?',['Nē Polycratēs magnā calamitāte perīret.','Nē piscātor ānulum in forō vēnderet.','Nē Polycratēs sibi bellum īnferret.'],'g:fear'],
+['Cūr Amāsis amīcitiam relīquit?',['Nē mors amīcī sē quoque dolōre afficeret.','Quia Polycratem numquam amāverat.','Quia ānulum Polycratis cupiēbat.'],'g:ut']],
 form:[
 ['Piscātor eum ōrāvit ut dōnum ___.',['acciperet','accipiat','accēpit'],'g:seq','The fisherman begged him to accept the gift.'],
 ['Tantum erat gaudium ut deōs sibi favēre ___.',['crēderet','crēdat','crēdēbat'],'g:result','His joy was so great that he believed the gods favoured him.'],

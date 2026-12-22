@@ -48,7 +48,7 @@ sents:[
 ['« Tiberis|tiberis|nom prīmus|primus|adj,ordn fluvius|fluvius|nom est|sum|esse , Padus|padus|nom secundus|secundus|adj,ordn , Arnus|arnus|nom tertius|tertius|adj,ordn . »','"The Tiber is the first river, the Po the second, the Arno the third."'],
 ['« Suntne|sum|esse,ne Padus|padus|nom et|et|conj Arnus|arnus|nom fluviī|fluvius|nompl magnī|magnus|adj,nompl ? » « Padus|padus|nom fluvius|fluvius|nom magnus|magnus|adj est|sum|esse ; Arnus|arnus|nom nōn|non|conj magnus|magnus|adj , sed|sed|conj parvus|parvus|adj est|sum|esse . »','"Are the Po and the Arno big rivers?" "The Po is a big river; the Arno is not big but small."'],
 ['« Quot|quot| īnsulae|insula|nompl in|in|inabl tabulā|tabula|inabl sunt|sum|esse ? » « Duae|duo|num īnsulae|insula|nompl magnae|magnus|adj,nompl sunt|sum|esse , Sicilia|sicilia|nom et|et|conj Sardinia|sardinia|nom , et|et|conj multae|multus|adj,nompl īnsulae|insula|nompl parvae|parvus|adj,nompl . »','"How many islands are on the map?" "There are two big islands, Sicily and Sardinia, and many small islands."'],
-['« Num|num2| Corsica|corsica|nom īnsula|insula|nom parva|parvus|adj est|sum|esse ? » « Nōn|non|conj est|sum|esse : Corsica|corsica|nom nōn|non|conj parva|parvus|adj , sed|sed|conj magna|magnus|adj īnsula|insula|nom est|sum|esse . »','"Surely Corsica is not a small island?" "No: Corsica is not a small island but a big one."'],
+['« Num|num2| Melita|melita|nom īnsula|insula|nom magna|magnus|adj est|sum|esse ? » « Nōn|non|conj est|sum|esse : Melita|melita|nom nōn|non|conj magna|magnus|adj , sed|sed|conj parva|parvus|adj īnsula|insula|nom est|sum|esse . »','"Surely Malta is not a big island?" "No: Malta is not a big island but a small one."'],
 ['« Quot|quot| oppida|oppidum|nompl in|in|inabl Italiā|italia|inabl sunt|sum|esse ? » Titus|titus|nom rīdet|rideo|v3s : « Oppida|oppidum|nompl Italiae|italia|gen nōn|non|conj pauca|paucus|adj,nompl , sed|sed|conj multa|multus|adj,nompl sunt|sum|esse : mīlle|mille|num oppida|oppidum|nompl ! »','"How many towns are there in Italy?" Titus laughs: "The towns of Italy are not few but many: a thousand towns!"'],
 ['« Num|num2| mīlle|mille|num oppida|oppidum|nompl in|in|inabl tabulā|tabula|inabl sunt|sum|esse ? » « Nōn|non|conj sunt|sum|esse : in|in|inabl tabulā|tabula|inabl pauca|paucus|adj,nompl oppida|oppidum|nompl sunt|sum|esse et|et|conj ūna|unus|num urbs|urbs|nom,decl3 magna|magnus|adj , Rōma|roma|nom . »','"Surely there aren\'t a thousand towns on the map?" "No: on the map there are a few towns and one great city, Rome."'],
 ['« Ubi|ubi| est|sum|esse Ostia|ostia|nom ? Estne|sum|esse,ne Ostia|ostia|nom in|in|inabl tabulā|tabula|inabl ? » « Est|sum|esse : ecce|ecce| Ostia|ostia|nom , oppidum|oppidum|nom parvum|parvus|adj , et|et|conj ecce|ecce| Rōma|roma|nom , urbs|urbs|nom,decl3 magna|magnus|adj ! »','"Where is Ostia? Is Ostia on the map?" "Yes: here is Ostia, a small town, and here is Rome, a great city!"'],
@@ -65,7 +65,7 @@ form:[
 ['In tabulā sunt multa ___.',['oppida','oppidum','oppidī'],'g:nompl','On the map there are many towns.'],
 ['Padus et Arnus ___ sunt.',['fluviī','fluvius','fluvia'],'g:nompl','The Po and the Arno are rivers.'],
 ['Duae īnsulae ___ sunt.',['magnae','magna','magnī'],'g:adj g:nompl','Two islands are big.'],
-['___ Corsica īnsula parva est? Nōn est!',['Num','Quot','Ubi'],'g:ne','Surely Corsica is not a small island? It is not!']],
+['___ Melita īnsula magna est? Nōn est!',['Num','Quot','Ubi'],'g:ne','Surely Malta is not a big island? It is not!']],
 prod:[
 ['Quot fluviī in tabulā sunt?',[['tres']],'Trēs fluviī in tabulā sunt.','v:quot','How many rivers are on the map?'],
 ['Num Ferōx in tabulā est?',[['non','est'],['in','horto']],'Nōn est: Ferōx in hortō est.','g:ne','Ferox isn\'t on the map, is he?']]});
@@ -88,9 +88,9 @@ sents:[
 comp:[
 ['Cuius est liber magnus?',['Dominī.','Dominae.','Fēlīcis.'],'g:gen'],
 ['Quī liber antīquus est?',['Liber Graecus.','Liber Latīnus.','Liber ancillārum.'],'v:antiquus'],
-['Quid in pāginā prīmā est?',['Titulus librī.','Nihil.','Nummī.'],'v:titulus v:pagina'],
-['Cūr liber Fēlīcis nōn est?',['Librī dominōrum sunt, nōn servōrum.','Fēlīx librōs nōn amat.','Liber parvus est.'],'g:gen'],
-['Quid Ferōx edit?',['Pāginam prīmam librī.','Mālum.','Piscem.'],'v:pagina']],
+['Quid in pāginā prīmā est?',['Titulus librī.','Nummus dominī.','Liber parvus.'],'v:titulus v:pagina'],
+['Cūr liber Fēlīcis nōn est?',['Librī dominōrum sunt, nōn servōrum.','Fēlīx librōs antīquōs nōn amat.','Liber dominae est, nōn dominī.'],'g:gen'],
+['Quid Ferōx edit?',['Pāginam prīmam librī.','Librum parvum dominae.','Pāginās librī ancillārum.'],'v:pagina']],
 form:[
 ['Librī ___ magnī sunt.',['dominōrum','dominī','dominīs'],'g:gen','The masters\' books are big.'],
 ['In cubiculō sunt librī ___.',['ancillārum','ancillae','ancillās'],'g:gen','In the bedroom there are the maids\' books.'],
@@ -116,7 +116,7 @@ sents:[
 ['Nunc|nunc| Claudia|claudia|nom cantat|canto|v3s et|et|conj Gāius|gaius|nom quoque|quoque| cantat|canto|v3s ; Ferōx|ferox|nom autem|autem| nōn|non|conj cantat|canto|v3s , sed|sed|conj lātrat|latro|v3s !','Now Claudia sings and Gaius sings too; Ferox, however, does not sing but barks!']],
 comp:[
 ['Ubi Gāius māne est?',['In casā; dormit.','In hortō; cantat.','In portū.'],'v:dormio'],
-['Quis Gāium excitat?',['Sōl, nōn Claudia.','Ferōx.','Titus.'],'v:excito g:quis'],
+['Quis Gāium excitat?',['Sōl, nōn Claudia.','Claudia, nōn sōl.','Ferōx, nōn Titus.'],'v:excito g:quis'],
 ['Cūr Claudia laeta est?',['Quia rosae pulchrae sunt.','Quia Gāius dormit.','Quia Titus venit.'],'v:quia v:cur'],
 ['Cūr Claudia plōrat?',['Quia Gāius eam nōn amat.','Quia rosae foedae sunt.','Quia Ferōx lātrat.'],'g:acc'],
 ['Quid Ferōx facit?',['Lātrat.','Cantat.','Dormit.'],'v:latro']],
@@ -147,7 +147,7 @@ sents:[
 comp:[
 ['Quot nummī in sacculō Lūciī sunt?',['Decem.','Novem.','Nūllī.'],'v:decem'],
 ['Cūr Lūcius īrātus est?',['Quod ūnus nummus abest.','Quod Pamphilus cantat.','Quod Aulus dormit.'],'v:quod v:absum'],
-['Quis nummum in manū tenet?',['Aulus, fīlius Lūciī.','Pamphilus.','Titus.'],'g:gen'],
+['Quis nummum in manū tenet?',['Aulus, fīlius Lūciī.','Pamphilus, servus Lūciī.','Lūcius, dominus servī.'],'g:gen'],
 ['Quid Lūcius Aulō imperat?',['Pōne nummum in sacculō et discēde!','Numerā nummōs et dā mihi sacculum!','Venī ad mē et cantā cum Iūliā!'],'g:imp'],
 ['Quid est in sacculō Aulī?',['Nihil: sacculus eius vacuus est.','Decem nummī et ūnus ānulus.','Ūnus nummus: sacculus nōn plēnus est.'],'g:suus v:vacuus']],
 form:[
@@ -179,7 +179,7 @@ comp:[
 ['Quid est peristȳlum?',['Hortus pulcher post ātrium.','Cubiculum dominae prope ātrium.','Taberna parva ante iānuam.'],'v:peristylum'],
 ['Quid domina ancillīs imperat?',['Tacēte et discēdite!','Carpite rosās!','Venīte!'],'g:impl'],
 ['Quid Ferōx in aquam pōnit?',['Nāsum.','Rosam.','Cibum.'],'v:nasus'],
-['Estne domina sōla in vīllā?',['Nōn est: servī et ancillae cum eā habitant.','Est: nēmō cum eā habitat.','Gāius cum eā habitat.'],'v:solus g:prepabl']],
+['Estne domina sōla in vīllā?',['Nōn est: servī et ancillae cum eā habitant.','Est: sōla in vīllā sine servīs habitat.','Nōn est: vir eius et fīlius cum eā habitant.'],'v:solus g:prepabl']],
 form:[
 ['___, līberī! Spectāte rosās!',['Venīte','Venī','Veniunt'],'g:impl','Come, children! Look at the roses!'],
 ['Līberī rosās ___.',['carpunt','carpit','carpite'],'g:v3p','The children pick roses.'],

@@ -89,7 +89,7 @@ sents:[
 ['Magister|magister|nom : « Bene|bene| ! Nunc|nunc| laudāris|laudo|pass12 , Aule|aulus|voc . » Aulus|aulus|nom : « Laudor|laudo|pass12 ! Facile|facilis|adj,neut3 est|sum|esse ! »','The teacher: "Good! Now you are praised, Aulus." Aulus: "I am praised! It\'s easy!"'],
 ['Discipulī|discipulus|nompl clāmant|clamo|v3p : « Hodiē|hodie| nōs|nos|nom,pers omnēs|omnis|adj,nompl,decl3 laudāmur|laudo|pass12 ! »','The pupils shout: "Today we are all praised!"']],
 comp:[
-['Quālis est Claudia?',['Prūdēns.','Piger.','Indocta.'],'v:prudens'],
+['Quālis est Claudia?',['Prūdēns.','Pigra.','Indocta.'],'v:prudens'],
 ['Cūr Aulus reprehenditur?',['Numquam discit.','Sērō venit.','Tabulam nōn habet.'],'v:reprehendo v:numquam'],
 ['Quot sunt septem et octō?',['Quīndecim.','Novem.','Duodecim.'],'v:quindecim'],
 ['Quid Gāius Aulō dīcit?',['Sī discis, laudāris.','Piger es.','Nōn oportet discere.'],'g:pass12 v:si'],

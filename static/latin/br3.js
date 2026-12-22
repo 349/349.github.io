@@ -182,7 +182,7 @@ T('Ibi|ibi| pontem|pons|acc,decl3 , quī|qui|nom,rel erat|sum|esse,impf ad|ad|ad
 comp:[
 ['Ubi habitābant Helvētiī?',['Inter Rhēnum, Iūram et lacum Lemannum.','In Italiā, inter Alpēs et mare.','In Graeciā, prope mare et īnsulās.'],'v:helvetii'],
 ['Quid cupiēbat Orgetorīx?',['Rēx tōtīus Galliae fierī.','Rōmam vidēre.','Pācem cum Caesare facere.'],'v:orgetorix'],
-['Cūr Helvētiī oppida sua incendērunt?',['Nē spēs domum redeundī manēret.','Quia hiems erat.','Ut hostēs terrērent.'],'g:ut'],
+['Cūr Helvētiī oppida sua incendērunt?',['Nē spēs domum redeundī manēret.','Quia hiems longa erat.','Ut hostēs Rōmānōs terrērent.'],'g:ut'],
 ['Quid Caesar ad Genāvam fēcit?',['Pontem rescindī iussit.','Pontem novum aedificāvit.','Cum Helvētiīs pācem fēcit.'],'v:pons']],
 form:[
 ['Orgetorīx Helvētiīs persuāsit ut ē fīnibus ___.',['exīrent','exeant','exiērunt'],'g:seq','Orgetorix persuaded the Helvetii to leave their territory.'],
@@ -204,7 +204,7 @@ T('Hīs|hic|ablpl,hic rēbus|res|ablpl,decl5 fīēbat|fio|v3s,impf ut|ut2|result
 comp:[
 ['Quōmodo Caesar dē sē scrībit?',['In tertiā persōnā.','In prīmā persōnā.','Versibus.'],'v:persona'],
 ['Quid Orgetorīx cīvitātī persuāsit?',['Ut cum omnibus cōpiīs ē fīnibus exīrent.','Ut Caesarī et Rōmānīs pārērent.','Ut in fīnibus suīs domī manērent.'],'g:indcmd'],
-['Quibus rēbus Helvētiī continentur?',['Rhēnō, monte Iūrā, lacū Lemannō, Rhodanō.','Marī, īnsulīs et silvīs magnīs.','Mūrīs altīs et fossīs lātīs.'],'v:contineo'],
+['Quibus rēbus Helvētiī continentur?',['Rhēnō, monte Iūrā, lacū Lemannō, Rhodanō.','Marī Ōceanō, īnsulīs et silvīs magnīs.','Mūrīs altīs, fossīs lātīs et castellīs.'],'v:contineo'],
 ['Cūr Helvētiī magnō dolōre adficiēbantur?',['Minus facile fīnitimīs bellum īnferre poterant.','Frūmentum et aquam nōn satis habēbant.','Caesar eōs proeliō magnō vīcerat.'],'g:result']],
 form:[
 ['M. Messālā et M. Pīsōne ___ (= in the consulship of)',['cōnsulibus','cōnsulēs','cōnsulum'],'g:ablabs','In the consulship of Messala and Piso.'],
@@ -227,9 +227,9 @@ T('Ūnō|unus|adj,abl diē|dies|abl,time,decl5 Catilīna|catilina|nom ipse|ipse|
 T('Tum|tum| Cicerō|cicero|nom,decl3 surrēxit|surgo|v3s,perf et|et|conj , ōrātiōne|oratio|abl,ablmeans,decl3 nōn|non| parātā|paro|ppp,abl , Catilīnam|catilina|acc vehementer|vehementer| accūsāre|accuso|inf coepit|coepi|v3s,perf,coepi ; quae|qui|nom,rel ōrātiō|oratio|nom,decl3 hodiē|hodie| quoque|quoque| ā|ab|prepabl discipulīs|discipulus|ablpl,prepabl legitur|lego|pass3 .','Then Cicero got up and, with a speech he had not prepared, began to accuse Catiline fiercely; and that speech is still read by students today.')],
 comp:[
 ['Quis rem ad senātum referēbat?',['Cōnsul.','Catilīna.','Senātōrēs iūniōrēs.'],'v:refero'],
-['Quōs cōnsul prīmum sententiam rogābat?',['Cōnsulēs dēsignātōs.','Iūniōrēs.','Catilīnam.'],'v:sententia'],
+['Quōs cōnsul prīmum sententiam rogābat?',['Cōnsulēs dēsignātōs.','Senātōrēs iūniōrēs.','Catilīnam ipsum.'],'v:sententia'],
 ['Quid faciēbant quī nōn rogātī erant?',['Pedibus in sententiam alicuius ībant.','Domum ībant et nihil dīcēbant.','Clāmābant et sententiam rogābant.'],'v:sententia'],
-['Quid fēcērunt senātōrēs cum Catilīna vēnit?',['Surrēxērunt et eum sōlum relīquērunt.','Eum salūtāvērunt.','Eum in vincula coniēcērunt.'],'v:catilina']],
+['Quid fēcērunt senātōrēs cum Catilīna vēnit?',['Surrēxērunt et eum sōlum relīquērunt.','Eum laetī salūtāvērunt et laudāvērunt.','Eum statim in vincula coniēcērunt.'],'v:catilina']],
 form:[
 ['Nēminī ante tempus suum ___ erat.',['loquendum','loquēns','loquī'],'g:datag','No one was to speak before his turn.'],
 ['Cōnsul senātūs cōnsultum ___ cūrābat.',['scrībendum','scrībere','scrīptum'],'g:gerv','The consul had the decree written down.'],
@@ -247,7 +247,7 @@ T('Nōs|nos|nom,pers autem|autem| , fortēs|fortis|adj,nompl,decl3 virī|vir|nom
 T('Ad|ad|adacc mortem|mors|acc,adacc,decl3 tē|tu|acc,pers , Catilīna|catilina|voc , dūcī|duco|inf,pass iussū|iussus|abl cōnsulis|consul|gen,decl3 iam|iam| prīdem|pridem| oportēbat|oportet|impf , in|in|adacc tē|tu|acc,pers cōnferrī|confero|inf,pass pestem|pestis|acc,decl3 quam|qui|acc,rel tū|tu|nom,pers in|in|adacc nōs|nos|acc,pers omnīs|omnis|accpl,decl3 iam|iam| diū|diu| māchināris|machinor|dep,v2s .','You ought long ago, Catiline, to have been led to death by order of the consul; the ruin which you have long been plotting against us all ought to have been turned against you.'),
 T('Haec|hic|nompl,hic verba|verbum|nompl brevia|brevis|adj,nompl,decl3 sunt|sum|esse,v3p sed|sed|conj vehementia|vehemens|adj,nompl,decl3 : vidē|video|imp quam|quam| saepe|saepe| Cicerō|cicero|nom,decl3 interroget|interrogo|v3s,subjpr,indq , quam|quam| breviter|breviter| respondeat|respondeo|v3s,subjpr,indq , et|et|conj quōmodo|quomodo| vōcem|vox|acc,decl3 " vīvit " iterum|iterum| dīcendō|dico|gerund,abl augeat|augeo|v3s,subjpr,indq .','These words are short but forceful: see how often Cicero asks questions, how briefly he answers, and how by saying the word "vīvit" again he makes it stronger.')],
 comp:[
-['Quid senātus intellegit et cōnsul videt?',['Coniūrātiōnem Catilīnae.','Bellum Gallicum.','Lūdōs circēnsēs.'],'v:catilina'],
+['Quid senātus intellegit et cōnsul videt?',['Coniūrātiōnem Catilīnae.','Bellum Gallicum Caesaris.','Lūdōs circēnsēs novōs.'],'v:catilina'],
 ['Quid facit Catilīna in senātū?',['Notat et dēsignat oculīs ad caedem ūnum quemque.','Tacet et sōlus sedet, nēminem spectāns.','Cicerōnem et senātum laudat et ōrat.'],'v:designo'],
 ['Quid oportēbat iam prīdem?',['Catilīnam ad mortem dūcī.','Cicerōnem cōnsulem fierī.','Senātum convocārī.'],'v:oportet'],
 ['Quid Cicerō "vīvit" iterum dīcendō facit?',['Vōcem auget.','Rīdet.','Errat.'],'g:gerund']],
@@ -274,9 +274,9 @@ T('Haec|hic|nom,hic propter|propter| illōs|ille|accpl scrīpta|scribo|perf,pass
 comp:[
 ['Cūr lupus et agnus ad rīvum vēnerant?',['Sitī compulsī.','Ut pugnārent.','Ut piscēs caperent.'],'v:sitis'],
 ['Quis superior stābat?',['Lupus.','Agnus.','Pāstor.'],'v:superior'],
-['Cūr agnus aquam turbulentam facere nōn poterat?',['Aqua ā lupō ad agnum dēcurrēbat.','Agnus nōn bibēbat.','Rīvus siccus erat.'],'v:decurro'],
+['Cūr agnus aquam turbulentam facere nōn poterat?',['Aqua ā lupō ad agnum dēcurrēbat.','Agnus sitī compulsus nōn bibēbat.','Rīvus siccus erat et aquam nōn habēbat.'],'v:decurro'],
 ['Quid respondit agnus dē sex mēnsibus?',['Sē nōndum nātum esse.','Sē nihil dīxisse.','Patrem suum dīxisse.'],'v:nascor'],
-['Propter quōs haec fābula scrīpta est?',['Propter hominēs quī fictīs causīs innocentēs opprimunt.','Propter lupōs quī agnōs in silvīs edunt.','Propter puerōs quī magistrīs nōn pārent.'],'v:innocens']],
+['Propter quōs haec fābula scrīpta est?',['Propter hominēs quī fictīs causīs innocentēs opprimunt.','Propter lupōs quī agnōs in silvīs et in montibus edunt.','Propter puerōs quī magistrīs suīs numquam pārent.'],'v:innocens']],
 form:[
 ['Ad rīvum eundem lupus et agnus ___.',['vēnerant','venient','veniunt'],'g:plpf','A wolf and a lamb had come to the same brook.'],
 ['Quī possum facere quod ___, lupe?',['quereris','queris','querēris'],'g:dep','How can I do what you complain of, wolf?'],
@@ -296,9 +296,9 @@ T('multa|multus|adj,accpl quoque|quoque| et|et|conj bellō|bellum|abl passus|pat
 T('Mūsa|musa|voc , mihī|ego|dat,pers causās|causa|accpl memorā|memoro|imp , quō|qui|abl numine|numen|abl,ablabs,neut3 laesō|laedo|ppp,abl,ablabs , / quidve|quis|acc,quis dolēns|doleo|ptcpres,nom , rēgīna|regina|nom deum|deus|gen tot|tot| volvere|volvo|inf cāsūs|casus|accpl,decl4 / īnsignem|insignis|adj,acc,decl3 pietāte|pietas|abl,decl3 virum|vir|acc , tot|tot| adīre|adeo|inf labōrēs|labor|accpl,decl3 / impulerit|impello|v3s,subjperf,indq . Tantaene|tantus|adj,nompl,ne animīs|animus|dat caelestibus|caelestis|adj,dat,decl3 īrae|ira|nompl ?','Muse, tell me the causes: what divine will was offended, or what grieved the queen of the gods, that she drove a man famous for his devotion to go through so many misfortunes, to face so many toils. Is there such anger in heavenly minds?'),
 T('Ōrdō|ordo2|nom,decl3 verbōrum|verbum|gen ad|ad|adacc legendum|lego|gerund,acc facilior|facilis|adj,comp,nom,decl3 : « Canō|cano|v1s arma|arma|accpl et|et|conj virum|vir|acc quī|qui|nom,rel , fātō|fatum|abl profugus|profugus|adj,nom , prīmus|primus|adj,nom,ordn ab|ab|prepabl ōrīs|ora|ablpl,prepabl Trōiae|troia|gen in|in|adacc Ītaliam|italia|acc,adacc et|et|conj ad|ad|adacc lītora|litus|accpl,adacc,neut3 Lāvīnia|lavinius|adj,accpl vēnit|venio|v3s,perf . »','The word order made easier for reading: "I sing of arms and of the man who, an exile by fate, first came from the shores of Troy to Italy and to the Lavinian shores."')],
 comp:[
-['Dē quō Aenēis nārrat?',['Dē Aenēā, quī ā Trōiā in Ītaliam vēnit.','Dē Caesare in Galliā.','Dē Rōmulō et Remō.'],'v:aeneas'],
+['Dē quō Aenēis nārrat?',['Dē Aenēā, quī ā Trōiā in Ītaliam vēnit.','Dē Rōmulō, quī Rōmam in Ītaliā condidit.','Dē Ulixe, quī ā Trōiā domum nāvigāvit.'],'v:aeneas'],
 ['Cūr Aenēās tantum iactātus est?',['Ob īram Iūnōnis.','Quia nautās nōn habēbat.','Quia viam ignōrābat.'],'v:ira'],
-['Quid Aenēās facere voluit?',['Urbem condere et deōs Latiō īnferre.','Trōiam iterum capere.','In Graeciam redīre.'],'v:condo'],
+['Quid Aenēās facere voluit?',['Urbem condere et deōs Latiō īnferre.','Trōiam iterum aedificāre et ibi manēre.','In Graeciam nāvigāre et Iūnōnem placāre.'],'v:condo'],
 ['Quam rogat poēta ut causās memoret?',['Mūsam.','Iūnōnem.','Aenēam.'],'v:musa'],
 ['Quō versū scrībit Vergilius?',['Hexametrō.','Pentametrō.','Prōsā ōrātiōne.'],'g:hexam']],
 form:[

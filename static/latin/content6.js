@@ -99,8 +99,8 @@ sents:[
 comp:[
 ['Quō familia mēnse proximō ībit?',['Rūs, ad avum.','Rōmam.','In Graeciam.'],'g:rus g:fut'],
 ['Quid avus in collibus habet?',['Vīllam parvam.','Nāvem magnam.','Tabernam.'],'v:villa'],
-['Quid Claudia cotīdiē faciet?',['Flōrēs carpet et avō dabit.','In flūmine natābit.','Piscēs capiet.'],'g:fut'],
-['Quōmodo Gāius piscēs capiet?',['Rētī, nōn manibus.','Manibus.','Virgā.'],'g:fut g:ablmeans'],
+['Quid Claudia cotīdiē faciet?',['Flōrēs carpet et avō dabit.','In flūmine natābit cum Gāiō.','Piscēs rētī capiet et edet.'],'g:fut'],
+['Quōmodo Gāius piscēs capiet?',['Rētī, nōn manibus.','Manibus, ut pater.','Virgā et hāmō.'],'g:fut g:ablmeans'],
 ['Quandō familia proficīscētur?',['Kalendīs Iūniīs māne.','Īdibus Iūniīs vesperī.','Crās.'],'g:dies g:fut'],
 ['Ubi Ferōx erit, dum familia iter facit?',['Post raedam curret.','In raedā sedēbit.','Domī manēbit.'],'g:fut']],
 form:[
@@ -130,11 +130,11 @@ sents:[
 ['Avus|avus|nom rīdet|rideo|v3s : « Ambō|ambo|nom laudābiminī|laudo|pass12,fut,v2p , sī|si| bene|bene| labōrābitis|laboro|v2p,fut ; et|et|conj quī|qui|nom,rel optimē|bene|adv,sup,compirr labōrābit|laboro|v3s,fut , ā|ab|agent mē|ego|abl,pers,agent dōnum|donum|acc accipiet|accipio|v3s,fut . »','Grandfather laughs: "You will both be praised, if you work well; and whoever works best will receive a gift from me."']],
 comp:[
 ['Quid līberī rūrī facient?',['Nōn sōlum lūdent, sed etiam labōrābunt.','Sōlum lūdent, numquam labōrābunt.','Sōlum dormient et legent.'],'g:fut'],
-['Quid Claudia colliget?',['Ōva gallīnārum.','Pōma.','Flōrēs.'],'g:fut v:ovum'],
+['Quid Claudia colliget?',['Ōva gallīnārum.','Pōma arborum.','Flōrēs agrōrum.'],'g:fut v:ovum'],
 ['Quō Gāius bovem dūcet?',['Ad flūmen.','In forum.','In vīllam.'],'g:fut'],
-['Cūr Claudia timet?',['Bōs animal magnum est.','Bōs abest.','Lac nōn amat.'],'g:pass12'],
-['Quid merīdiē facient?',['Sub arboribus dormient et pōma edent.','In flūmine natābunt.','Frūmentum metent.'],'g:fut'],
-['Cūr vīta rūrī salūbrior erit?',['Nūllus fūmus, nūllus clāmor, nūlla turba erit.','Plūs pecūniae et plūs cibī erit.','Nēmō labōrābit et omnēs dormient.'],'g:comp g:abldeg']],
+['Cūr Claudia timet?',['Bōs animal magnum est.','Bōs abest ab agrō.','Lac recēns nōn amat.'],'g:pass12'],
+['Quid merīdiē facient?',['Sub arboribus dormient et pōma edent.','In flūmine natābunt et piscēs capient.','Frūmentum in agrō metent cum agricolā.'],'g:fut'],
+['Cūr vīta rūrī salūbrior erit?',['Nūllus fūmus, nūllus clāmor, nūlla turba erit.','Plūs pecūniae et plūs cibī ibi erit.','Nēmō ibi labōrābit et omnēs dormient.'],'g:comp g:abldeg']],
 form:[
 ['Tū, Claudia, ōva ___.',['colligēs','colligis','colligēbās'],'g:fut','You, Claudia, will gather the eggs.'],
 ['Tū, Gāī, bovem ad flūmen ___.',['dūcēs','dūcis','dūcam'],'g:fut','You, Gaius, will lead the cow to the river.'],
@@ -161,7 +161,7 @@ sents:[
 ['Omnēs|omnis|adj,nompl,decl3 rīdent|rideo|v3p . Aurēlia|aurelia|nom : « Nōlīte|nolo|imp,impl,noli rīdēre|rideo|inf,noli , līberī|liberi|voc ; nunc|nunc| Mārcus|marcus|nom quoque|quoque| venīre|venio|inf vult|volo|v3s,volo , et|et|conj nēmō|nemo|nom domī|domus|loc,domus manēre|maneo|inf māvult|malo|v3s,volo . »','Everyone laughs. Aurelia: "Don\'t laugh, children; now Marcus wants to come too, and no one would rather stay at home."'],
 ['Avus|avus|nom : « Equus|equus|nom meus|meus|adj senex|senex|nom,decl3 est|sum|esse et|et|conj lentē|lente|adv ambulat|ambulo|v3s ; nē|ne2| Mārcus|marcus|nom quidem|quidem| ab|ab|agent eō|is|abl,isea,agent dēicī|deicio|inf,pass poterit|possum|poss,fut . »','Grandfather: "My horse is old and walks slowly; not even Marcus can be thrown off by him."']],
 comp:[
-['Cūr Mārcus rūs īre nōn vult?',['Rūrī nūllī amīcī eī erunt.','Avum nōn amat.','Iter longum timet.'],'g:volo'],
+['Cūr Mārcus rūs īre nōn vult?',['Rūrī nūllī amīcī eī erunt.','Avum et equum nōn amat.','Iter longum in raedā timet.'],'g:volo'],
 ['Quid Mārcus māvult?',['Ostiae manēre apud Aulum.','In flūmine natāre.','Rōmam īre.'],'g:volo'],
 ['Quid rūrī nē est quidem, ut Mārcus dīcit?',['Forum.','Flūmen.','Equus.'],'g:nequidem'],
 ['Volunt Gāius et Claudia sine Mārcō rūs īre?',['Nōlunt.','Volunt.','Mālunt.'],'g:volo'],
@@ -195,10 +195,10 @@ sents:[
 comp:[
 ['Quandō familia ē domō exit?',['Kalendīs Iūniīs prīmā hōrā.','Īdibus Iūniīs vesperī.','Nōnīs Iūniīs merīdiē.'],'g:dies g:domus'],
 ['Quis mūlum regit?',['Avus.','Titus.','Mārcus.'],'v:mulus'],
-['Ubi merīdiē cibum sūmunt?',['Ad flūmen, sub arboribus.','In vīllā.','In raedā.'],'g:fut'],
+['Ubi merīdiē cibum sūmunt?',['Ad flūmen, sub arboribus.','In vīllā, cum agricolā.','In raedā, in viā longā.'],'g:fut'],
 ['Cūr hodiē natāre nōn possunt?',['Vesperī ad vīllam nōn pervenient.','Flūmen nimis frīgidum est.','Ferōx natāre nōn vult.'],'g:fut'],
 ['Quis eōs ad portam exspectat?',['Agricola cum uxōre et fīliō.','Pūblius cum frātre et sorōre.','Medicus cum servō suō.'],'v:agricola'],
-['Quid Rūfus Mārcō ostendet?',['Equum, flūmen et silvam.','Forum.','Nāvem.'],'g:fut']],
+['Quid Rūfus Mārcō ostendet?',['Equum, flūmen et silvam.','Bovem, gallīnās et hortum.','Vīllam, agrum et forum.'],'g:fut']],
 form:[
 ['Quandō ad vīllam ___?',['perveniēmus','pervenīmus','perveniēbāmus'],'g:fut','When will we arrive at the farm?'],
 ['Vesperī vīllam ___.',['vidēbitis','vidētis','vidēbātis'],'g:fut','In the evening you will see the farm.'],

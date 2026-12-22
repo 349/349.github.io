@@ -84,7 +84,7 @@ sents:[
 ['Rūfus|rufus|nom duās|duo|num,accpl harundinēs|harundo|accpl,decl3 et|et|conj corbem|corbis|acc,decl3 portat|porto|v3s , in|in|inabl quā|qui|rel,inabl sunt|sum|esse hāmī|hamus|nompl et|et|conj vermēs|vermis|nompl,decl3 , quōs|qui|accpl,rel herī|heri| in|in|inabl hortō|hortus|inabl ad|ad|adacc ēscam|esca|acc,adacc collēgit|colligo|v3s,perf .','Rufus carries two fishing rods and a basket, in which are hooks and the worms that he gathered in the garden yesterday for bait.'],
 ['« Prius|prius| vermem|vermis|acc,decl3 in|in|adacc hāmum|hamus|acc,adacc impōnere|impono|inf oportet|oportet| , » ait|aio|v3s,aio Rūfus|rufus|nom , « deinde|deinde| harundinem|harundo|acc,decl3 in|in|adacc aquam|aqua|acc,adacc dēmittere|demitto|inf et|et|conj tacēre|taceo|inf . »','"First you have to put a worm on the hook," says Rufus, "then lower the rod into the water and be quiet."'],
 ['Ferōx|ferox|nom , quī|qui|nom,rel forīs|foris|foris ante|ante| iānuam|ianua|acc dormiēbat|dormio|v3s,impf , surgit|surgo|v3s et|et|conj post|post| puerōs|puer|accpl currit|curro|v3s .','Ferox, who was sleeping outside in front of the door, gets up and runs after the boys.'],
-['Ad|ad|adacc flūmen|flumen|acc,adacc,neut3 perveniunt|pervenio|v3p , ubi|ubi| Mārcus|marcus|nom herī|heri| in|in|adacc aquam|aqua|acc,adacc cecidit|cado|v3s,perf ; hodiē|hodie| autem|autem| nōn|non|conj natātum|nato|supine,acc , sed|sed|conj piscātum|piscor|supine,acc vēnērunt|venio|v3p,perf .','They reach the river where Marcus fell into the water yesterday; but today they have come not to swim but to fish.'],
+['Ad|ad|adacc flūmen|flumen|acc,adacc,neut3 perveniunt|pervenio|v3p , ubi|ubi| Mārcus|marcus|nom anteā|antea| in|in|adacc aquam|aqua|acc,adacc cecidit|cado|v3s,perf ; hodiē|hodie| autem|autem| nōn|non|conj natātum|nato|supine,acc , sed|sed|conj piscātum|piscor|supine,acc vēnērunt|venio|v3p,perf .','They reach the river where Marcus had fallen into the water; but today they have come not to swim but to fish.'],
 ['Diū|diu| tacitī|tacitus|adj,nompl sedent|sedeo|v3p , dum|dum| aqua|aqua|nom lentē|lente| fluit|fluo|v3s , sed|sed|conj Mārcus|marcus|nom , quī|qui|nom,rel tacēre|taceo|inf nōn|non|conj solet|soleo|v3s , mox|mox| « Quīn|quin|quin piscēs|piscis|nompl,decl3 veniunt|venio|v3p ? » interrogat|interrogo|v3s .','For a long time they sit in silence while the water flows slowly, but Marcus, who is not used to keeping quiet, soon asks: "Why aren\'t the fish coming?"'],
 ['Rūfus|rufus|nom , quī|qui|nom,rel piscātor|piscator|nom,decl3 perītus|peritus|adj,nom est|sum|esse , respondet|respondeo|v3s piscēs|piscis|accpl,decl3,indst , quī|qui|nompl,rel vōcem|vox|acc,decl3 eius|is|gen,isea audiunt|audio|v3p , fugere|fugio|inf,indst .','Rufus, who is a skilled fisherman, answers that the fish, which hear his voice, run away.'],
 ['Tandem|tandem| harundō|harundo|nom,decl3 Mārcī|marcus|gen sē|se|acc movet|moveo|v3s , et|et|conj ubi|ubi| Mārcus|marcus|nom eam|is|acc,isea tollit|tollo|v3s , ecce|ecce| ! piscis|piscis|nom,decl3 magnus|magnus|adj in|in|inabl hāmō|hamus|inabl pendet|pendeo|v3s .','At last Marcus\'s rod moves, and when Marcus lifts it, look! a big fish hangs on the hook.'],
@@ -94,7 +94,7 @@ comp:[
 ['Cūr Rūfus Mārcum prīmā lūce vocat?',['Piscātum eunt.','Natātum eunt.','Ad forum eunt.'],'g:supine'],
 ['Quid in corbe est?',['Hāmī et ēsca.','Piscēs.','Pānis et cāseus.'],'v:hamus v:esca'],
 ['Ubi Ferōx dormiēbat?',['Forīs, ante iānuam.','In cubiculō.','Sub mēnsā.'],'g:foris'],
-['Quid prius facere oportet?',['Vermem in hāmum impōnere.','Natāre.','Clāmāre.'],'v:prius'],
+['Quid prius facere oportet?',['Vermem in hāmum impōnere.','Harundinem in aquam dēmittere.','Piscēs magnā vōce vocāre.'],'v:prius'],
 ['Cūr piscēs fugiunt, ut Rūfus ait?',['Vōcem Mārcī audiunt.','Ferōcem vident.','Sōl ārdet.'],'g:quin'],
 ['Quot piscēs puerī cēpērunt?',['Septem.','Quīnque.','Ūnum.'],'g:perf']],
 form:[
@@ -124,7 +124,7 @@ sents:[
 ['Posteā|postea| , ubi|ubi| viātor|viator|nom,decl3 discessit|discedo|v3s,perf , Mārcus|marcus|nom dīcit|dico|v3s eum|is|acc,isea,indst nōn|non|conj fūrem|fur|acc,decl3,indst fuisse|sum|inf,perfinf,indst , sed|sed|conj sē|se|acc,pers,indst eum|is|acc,isea prius|prius| timuisse|timeo|inf,perfinf,indst .','Afterwards, when the traveller has left, Marcus says that he was not a thief, but that at first he was afraid of him.']],
 comp:[
 ['Quid vir ignōtus portat?',['Sarcinam magnam.','Piscēs.','Harundinem.'],'v:sarcina'],
-['Quid Mārcus dē virō putat?',['Eum fūrem aut latrōnem esse.','Eum mercātōrem esse.','Eum medicum esse.'],'g:iste'],
+['Quid Mārcus dē virō putat?',['Eum fūrem aut latrōnem esse.','Eum vīcīnum avī esse.','Eum patrem Rūfī esse.'],'g:iste'],
 ['Cūr viātor vēnit?',['Mercēs vēnditum.','Piscātum.','Cibum petītum.'],'g:supine'],
 ['Quid vīcīnus avī fēcit?',['Multa ā viātōre ēmit.','Viātōrem pulsāvit.','Nihil ēmit.'],'g:perf'],
 ['Quid Claudia cupit?',['Ānulum.','Speculum.','Pectinem.'],'v:anulus'],
@@ -133,12 +133,12 @@ form:[
 ['Quis est ___?',['iste','ista','istud'],'g:iste','Who\'s that man?'],
 ['Quid in ___ sarcinā portat?',['istā','iste','istud'],'g:iste','What is he carrying in that pack of his?'],
 ['Mercēs ___ vēnī.',['vēnditum','vēndere','vēndidī'],'g:supine','I have come to sell goods.'],
-['___ mihi ānulum emis, avē?',['Quīn','Quis','Quod'],'g:quin','Why don\'t you buy me a ring, Grandfather?'],
+['___ mihi ānulum emis, ave?',['Quīn','Quis','Quod'],'g:quin','Why don\'t you buy me a ring, Grandfather?'],
 ['Facile ___ est.',['dictū','dictum','dīcere'],'g:supine','It is easy to say.']],
 prod:[
 ['Quid viātor vēndit?',[['merces']],'Viātor mercēs vēndit.','g:supine','What does the traveller sell?'],
 ['Quid avus dē vīcīnō dīcit? (iste)',[['iste']],'Iste vīcīnus omnia emit quae videt.','g:iste','What does Grandfather say about the neighbour? (iste)'],
-['Quid Claudia avum rogat? (quīn)',[['quin','emis']],'Quīn mihi ānulum emis, avē?','g:quin','What does Claudia ask Grandfather? (quīn)']]},
+['Quid Claudia avum rogat? (quīn)',[['quin','emis']],'Quīn mihi ānulum emis, ave?','g:quin','What does Claudia ask Grandfather? (quīn)']]},
 
 {title:'Videō, vidēre, vīdī, vīsum',svg:SVG22c,
 sents:[
@@ -153,14 +153,14 @@ sents:[
 ['Mārcus|marcus|nom , quī|qui|nom,rel forīs|foris|foris lūdere|ludo|inf māvult|malo|v3s,volo , tabulam|tabula|acc spectat|specto|v3s : « Horribile|horribilis|adj,decl3 dictū|dico|supine,abl ! Quot|quot| verba|verbum|nompl sunt|sum|esse ? »','Marcus, who would rather play outside, looks at the tablet: "Dreadful to say! How many verbs are there?"'],
 ['Avus|avus|nom rīdet|rideo|v3s : « Mīlia|milia|nompl sunt|sum|esse , sed|sed|conj nōlī|nolo|imp,noli timēre|timeo|inf,noli , nam|nam| cotīdiē|cotidie| pauca|paucus|adj,accpl discēs|disco|v2s,fut , et|et|conj post|post| ūnum|unus|num,acc annum|annus|acc omnia|omnis|accpl,decl3 sciēs|scio|v2s,fut . »','Grandfather laughs: "There are thousands, but don\'t be afraid, for every day you will learn a few, and after one year you will know them all."'],
 ['« Quīn|quin|quin nunc|nunc| forās|foras|foris īmus|eo|v1p , ave|avus|voc ? » interrogat|interrogo|v3s Mārcus|marcus|nom , quī|qui|nom,rel satis|satis| verbōrum|verbum|gen hodiē|hodie| didicit|disco|v3s,perf .','"Why don\'t we go out now, Grandfather?" asks Marcus, who has learned enough words today.'],
-['Avus|avus|nom : « Prius|prius| mihi|ego|dat,pers trēs|tres|num,accpl fōrmās|forma2|accpl verbī|verbum|gen ‹ īre|eo|inf,pparts › dīc|dico|imp ! » Mārcus|marcus|nom : « Eō|eo|v1s,pparts , īre|eo|inf,pparts , iī|eo|v1s,perf,pparts , itum|eo|supine,acc,pparts ! Et|et|conj nunc|nunc| forās|foras|foris eō|eo|v1s ! » Et|et|conj currit|curro|v3s .','Grandfather: "First tell me three forms of the verb \'īre\'!" Marcus: "Eō, īre, iī, itum! And now I\'m going out!" And he runs.']],
+['Avus|avus|nom : « Prius|prius| mihi|ego|dat,pers quattuor|quattuor|num fōrmās|forma2|accpl verbī|verbum|gen ‹ īre|eo|inf,pparts › dīc|dico|imp ! » Mārcus|marcus|nom : « Eō|eo|v1s,pparts , īre|eo|inf,pparts , iī|eo|v1s,perf,pparts , itum|eo|supine,acc,pparts ! Et|et|conj nunc|nunc| forās|foras|foris eō|eo|v1s ! » Et|et|conj currit|curro|v3s .','Grandfather: "First tell me the four forms of the verb \'īre\'!" Marcus: "Eō, īre, iī, itum! And now I\'m going out!" And he runs.']],
 comp:[
 ['Cūr avus bene docet?',['Ōlim ipse magister fuit.','Multōs librōs habet.','Senex est.'],'g:perf'],
 ['Quae sunt fōrmae prīncipālēs verbī "vidēre"?',['videō, vidēre, vīdī, vīsum','videō, vidēre, vidēvī, vidētum','vīdī, vīsum, vidēre, vīsus'],'g:pparts'],
 ['Quid significat "Rōmam vīsum eō"?',['I go to see Rome.','Rome was seen by me.','I saw Rome.'],'g:supine'],
 ['Quid Gāius prāvē dīxit?',['Capīvī prō cēpī.','Capere prō capiō.','Captum prō capere.'],'g:pparts'],
 ['Quid Mārcus māvult?',['Forīs lūdere.','Verba discere.','Dormīre.'],'g:volo g:foris'],
-['Quae sunt fōrmae verbī "īre"?',['eō, īre, iī, itum','eō, īre, īvī, ītus','īmus, īre, iī, itum'],'g:pparts']],
+['Quae sunt fōrmae verbī "īre"?',['eō, īre, iī, itum','eō, īre, ēvī, ētum','īmus, īre, iī, itum'],'g:pparts']],
 form:[
 ['videō, vidēre, vīdī, ___',['vīsum','vidētum','vīdum'],'g:pparts','see, saw, seen'],
 ['capiō, capere, ___, captum',['cēpī','capīvī','capuī'],'g:pparts','take, took, taken'],

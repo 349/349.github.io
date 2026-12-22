@@ -123,7 +123,7 @@ comp:[
 ['Quid Claudia in speculō videt?',['Oculōs suōs et ānulum.','Ferōcem in hortō.','Mātrem suam.'],'v:speculum g:suus'],
 ['Quis ānulum capit?',['Ferōx.','Gāius.','Aurēlia.'],'v:capio g:isea'],
 ['Cūr oculī Claudiae lacrimārum plēnī sunt?',['Ānulus eius abest.','Ferōx eam pulsat.','Māter īrāta est.'],'v:lacrima v:plenus'],
-['Ubi est ānulus?',['Sub rosīs, apud Ferōcem.','In mēnsā.','In casā.'],'v:illic'],
+['Ubi est ānulus?',['Sub rosīs, apud Ferōcem.','In mēnsā, ante speculum.','In casā, apud Aurēliam.'],'v:illic'],
 ['Quid Aurēlia fīliae dat?',['Ōsculum.','Ānulum.','Speculum.'],'v:osculum g:dat']],
 form:[
 ['Claudia ānulum ___ spectat.',['suum','eius','suam'],'g:suus','Claudia looks at her (own) ring.'],
@@ -179,7 +179,7 @@ sents:[
 comp:[
 ['Quid facit pāstor dum ovis errat?',['Sub arbore dormit.','Ovēs numerat.','Lupum fugat.'],'v:dum v:erro'],
 ['Ubi ovis aquam bibit?',['In rīvō.','In monte.','In silvā.'],'v:rivus v:bibo'],
-['Ubi pāstor et līberī ovem nōn reperiunt?',['In campō et in valle.','In monte.','In silvā.'],'v:reperio g:decl3'],
+['Ubi pāstor et līberī ovem nōn reperiunt?',['In campō et in valle.','In monte, ubi lupus est.','In silvā et in monte.'],'v:reperio g:decl3'],
 ['Quis lupum fugat?',['Ferōx.','Pāstor.','Gāius.'],'v:lupus'],
 ['Quid pāstor Ferōcī dat?',['Pānem.','Herbam.','Aquam.'],'v:panis g:dat']],
 form:[

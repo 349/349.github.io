@@ -54,7 +54,7 @@ sents:[
 comp:[
 ['Quid est in fīne epigrammatis?',['Acūmen.','Nōmen poētae.','Nihil.'],'v:acumen'],
 ['Cūr libellus "incipit esse tuus"?',['Quia Fīdentīnus eum male recitat.','Quia Fīdentīnus eum ēmit.','Quia Mārtiālis eum dōnāvit.'],'v:recito'],
-['Quid fēcerat Diaulus medicus?',['Quod nunc vispillō facit: hominēs sepelīverat.','Multōs aegrōs bene sānāverat.','Nihil nisi pecūniam accēperat.'],'g:plpf'],
+['Quid fēcerat Diaulus medicus?',['Quod nunc vispillō facit: hominēs sepelīverat.','Multōs aegrōs bene et celeriter sānāverat.','Nihil nisi pecūniam ab aegrīs accēperat.'],'g:plpf'],
 ['Cūr Cinna "nōn scrībit"?',['Nēmō eius carmina legit.','Nōn scit scrībere.','Stilum nōn habet.'],'v:cinna'],
 ['Cūr Laecānia dentēs niveōs habet?',['Dentēs ēmit.','Dentēs saepe lavat.','Puella est.'],'g:ppp']],
 form:[
@@ -78,7 +78,7 @@ sents:[
 comp:[
 ['Quid magister singulōs interrogāvit?',['"Quid in fēriīs fēcistī?"','"Ubi habitās?"','"Quot annōs habēs?"'],'v:feriae'],
 ['Quid Mārcus in fēriīs fēcit?',['Rūs iit, natāvit, piscem cēpit.','Domī mānsit et lēgit.','Rōmam iit et forum vīdit.'],'g:perf'],
-['Quid Gāius rogāvit?',['"Quid significat verbum fēriae?"','"Ubi est piscis?"','"Cūr Sextus nōn audit?"'],'v:significo'],
+['Quid Gāius rogāvit?',['"Quid significat verbum fēriae?"','"Ubi est piscis Sextī?"','"Cūr Sextus nōn audit magistrum?"'],'v:significo'],
 ['Quōmodo dīcitur "homework" Latīnē?',['Pēnsum.','Fēriae.','Sententia.'],'v:pensum']],
 form:[
 ['Quid in fēriīs ___, Mārce?',['fēcistī','facis','faciēs'],'g:perf','What did you do in the holidays, Marcus?'],
@@ -102,7 +102,7 @@ sents:[
 comp:[
 ['Quī prīmī in agmine ībant?',['Explōrātōrēs.','Impedīmenta.','Lēgātus.'],'v:explorator'],
 ['Cūr mīlitēs "mūlī Mariānī" vocābantur?',['Multa sēcum portābant.','Mūlōs dūcēbant.','Tardē ībant.'],'v:mulus'],
-['Quid explōrātōrēs nūntiāvērunt?',['Flūmen ante agmen esse, sed vadum inventum esse.','Hostēs trāns flūmen fūgisse.','Castra hostium capta esse.'],'g:indst'],
+['Quid explōrātōrēs nūntiāvērunt?',['Flūmen ante agmen esse, sed vadum inventum esse.','Hostēs trāns flūmen in silvam fūgisse.','Castra hostium in rīpā alterā capta esse.'],'g:indst'],
 ['Cūr lēgātus equitēs prīmōs trānsīre iussit?',['Timēbat nē hostēs in rīpā alterā latērent.','Equī celeriōrēs quam peditēs erant.','Peditēs fessī et aegrī erant.'],'g:fear'],
 ['Quid fēcērunt hostēs cum aciem vīdissent?',['In silvam fūgērunt.','Pugnāvērunt.','Pācem petīvērunt.'],'g:cumsubj']],
 form:[

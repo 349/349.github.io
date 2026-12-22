@@ -26,7 +26,7 @@ ocellus:['ocellus, -ī m.','oculus parvus (cum amōre)','little eye'],
 hendecasyllabus:['hendecasyllabus, -ī m.','versus ūndecim syllabārum','hendecasyllable'],
 impius:['impius, -a, -um','nōn pius, scelestus','wicked'],
 cathedra:['cathedra, -ae f.','sella','chair, seat'],
-pestilentia:['pestilentia, -ae f.','pestis; (hīc) hominēs quī aliōs corrumpunt','plague; scoffers'],
+pestilentia:['pestilentia, -ae f.','morbus quī multōs necat; (in Psalmō I) hominēs quī aliōs corrumpunt','plague; (Psalm 1) scoffers'],
 meditor:['meditor, meditārī','cōgitāre, sēcum dīcere','meditate'],
 planto:['plantō, plantāre','in terrā pōnere ut crēscat','plant'],
 secus:['secus + acc.','iūxtā, prope','beside'],
@@ -55,7 +55,7 @@ T('Nōnne|nonne| Claudia|claudia|nom quoque|quoque| sīc|sic| flēbat|fleo|v3s,i
 comp:[
 ['Quis mortuus est?',['Passer puellae.','Canis Catullī.','Pater puellae.'],'v:passer'],
 ['Quōmodo puella passerem amābat?',['Plūs oculīs suīs.','Nōn multum.','Minus quam canem.'],'g:abldeg'],
-['Quō it passer nunc?',['Per iter tenebricōsum illūc unde nēmō redit.','In hortum, ubi flōrēs sunt.','Ad dominam, in sinum eius.'],'v:tenebricosus'],
+['Quō it passer nunc?',['Per iter tenebricōsum illūc unde nēmō redit.','In gremium dominae, ubi semper sedēbat.','Circum puellam, modo hūc modo illūc.'],'v:tenebricosus'],
 ['Cūr ocellī puellae rubent?',['Flendō.','Quia sōl lūcet.','Quia dormīre nōn potest.'],'g:gerund']],
 form:[
 ['Passer mortuus ___ meae puellae.',['est','erat','sit'],'g:deptemp','My girl\'s sparrow is dead.'],
@@ -76,9 +76,9 @@ T('et|et|conj folium|folium|nom eius|is|gen,isea nōn|non| dēfluet|defluo|v3s,f
 T('Nōn|non| sīc|sic| impiī|impius|adj,nompl , nōn|non| sīc|sic| , sed|sed|conj tamquam|tamquam| pulvis|pulvis|nom,decl3 quem|qui|acc,rel prōicit|proicio|v3s ventus|ventus|nom ā|ab|prepabl faciē|facies|abl,prepabl,decl5 terrae|terra|gen .','Not so the wicked, not so, but they are like dust that the wind throws from the face of the earth.'),
 T('Ideō|ideo| nōn|non| resurgent|resurgo|v3p,fut impiī|impius|adj,nompl in|in|inabl iūdiciō|iudicium|inabl , neque|neque| peccātōrēs|peccator|nompl,decl3 in|in|inabl cōnsiliō|consilium|inabl iūstōrum|iustus|adj,gen ; / quoniam|quoniam| nōvit|nosco|v3s,perf Dominus|dominus|nom viam|via|acc iūstōrum|iustus|adj,gen , et|et|conj iter|iter|nom,neut3 impiōrum|impius|adj,gen peribit|pereo|v3s,fut .','Therefore the wicked will not stand in the judgement, nor sinners in the council of the righteous; for the Lord knows the way of the righteous, and the road of the wicked will perish.')],
 comp:[
-['Quid comparat prīmus psalmus?',['Viam iūstōrum et viam impiōrum.','Diem et noctem.','Rōmam et Athēnās.'],'v:iustus'],
+['Quid comparat prīmus psalmus?',['Viam iūstōrum et viam impiōrum.','Diem Dominī et noctem impiōrum.','Lēgem Dominī et lēgem rēgum.'],'v:iustus'],
 ['Ubi est voluntās virī beātī?',['In lēge Dominī.','In pecūniā.','In cōnsiliō impiōrum.'],'v:lex'],
-['Cui similis est vir beātus?',['Lignō plantātō secus dēcursūs aquārum.','Pulverī quem prōicit ventus.','Flūminī quod in mare fluit.'],'v:lignum'],
+['Cui similis est vir beātus?',['Lignō plantātō secus dēcursūs aquārum.','Pulverī quem ventus ā faciē terrae prōicit.','Flūminī quod in mare magnum fluit.'],'v:lignum'],
 ['Cui similēs sunt impiī?',['Pulverī quem prōicit ventus.','Arborī altae prope aquās.','Flūminī quod in mare fluit.'],'v:pulvis']],
 form:[
 ['In lēge eius ___ diē ac nocte.',['meditābitur','meditātur','meditābātur'],'g:fut','On his law he will meditate day and night.'],

@@ -39,7 +39,7 @@ iniuria:['iniūria, -ae f.','rēs iniūsta quae aliī fit','wrong, injury'],
 crux:['crux, crucis f.','lignum in quō servī scelestī suppliciō afficiuntur','cross'],
 clemens:['clēmēns, -entis','quī facile ignōscit','merciful'],
 clementia:['clēmentia, -ae f.','animus clēmēns','mercy'],
-crudelis:['crūdēlis, -e','quī alios cruciāre gaudet','cruel'],
+crudelis:['crūdēlis, -e','quī aliōs cruciāre gaudet','cruel'],
 avarus:['avārus, -a, -um','quī pecūniam nimis amat','greedy'],
 impendo:['impendō, impendere','pecūniam dare (in rem)','spend'],
 inutilis:['inūtilis, -e','nōn ūtilis','useless'],
@@ -73,10 +73,10 @@ sents:[
 ['Gāius|gaius|nom , quī|qui|nom,rel Dāvum|davus|acc miserum|miser|adj,acc videt|video|v3s , « Nōlī|nolo|imp,noli timēre|timeo|inf , » inquit|inquit| , « nēmō|nemo|nom tibi|tu|dat,pers nocēbit|noceo|v3s,fut ; sed|sed|conj hoc|hic|nom,hic nōbīs|nos|dat,pers,datag patrī|pater|dat,decl3 nārrandum|narro|gerv,pass,nom est|sum|esse , quia|quia| nōs|nos|nom,pers sōlī|solus|adj,nompl tē|tu|acc,pers servāre|servo|inf nōn|non|conj possumus|possum|poss,v1p . »','Gaius, who sees how wretched Davus is, says: "Don\'t be afraid, no one will harm you; but we must tell this to Father, because we cannot save you on our own."'],
 ['Mārcus|marcus|nom Dāvō|davus|dat nucēs|nux|accpl,decl3 dat|do|v3s , quās|qui|accpl,rel herī|heri| ā|ab|prepabl coquō|coquus|abl,prepabl accēperat|accipio|v3s,plpf , et|et|conj Dāvus|davus|nom eās|is|accpl,isea avidē|avide| edit|edo|v3s , nam|nam| prīdiē|pridie| nihil|nihil|acc cibī|cibus|gen,partgen ēderat|edo|v3s,plpf .','Marcus gives Davus the nuts he had got from the cook yesterday; Davus eats them greedily, for the day before he had eaten no food.']],
 comp:[
-['Quid puerī in stabulō invēnērunt?',['Hominem in faenō latentem.','Equum novum.','Canem perterritum.'],'v:lateo'],
+['Quid puerī in stabulō invēnērunt?',['Hominem in faenō latentem.','Equum novum Titī.','Canem vīcīnī perterritum.'],'v:lateo'],
 ['Cūr Dāvus puerōs ōrat nē sē prōdant?',['Quisquis eum invēnerit, ad dominum retrahet.','Fūr est et argentum Hermippī rapuit.','Puerōs timet, quia Ferōx lātrat.'],'g:quisquis'],
 ['Quid Hermippus Dāvō dīxit?',['Eum crās cruciandum esse.','Eum līberum esse.','Eum ad Titum mittendum esse.'],'g:gerv'],
-['Cūr Dāvus ad Titī vīllam vēnit?',['Audīverat Titum clēmentem esse.','Titus eum vocāverat.','Viam nōn cognōverat.'],'v:clemens'],
+['Cūr Dāvus ad Titī vīllam vēnit?',['Audīverat Titum clēmentem esse.','Titus eum ipse vocāverat.','Viam in nocte nōn cognōverat.'],'v:clemens'],
 ['Quid puerīs faciendum est?',['Hoc patrī nārrandum est.','Dāvus in stabulō cēlandus est.','Hermippus vocandus est.'],'g:datag']],
 form:[
 ['Tū crās ___ es.',['cruciandus','cruciātus','cruciāns'],'g:gerv','You are to be tortured tomorrow.'],
@@ -99,11 +99,11 @@ sents:[
 ['Titus|titus|nom rīdet|rideo|v3s : « Bene|bene| dīcis|dico|v2s , uxor|uxor|voc,decl3 , sed|sed|conj multa|multus|adj,nom pecūnia|pecunia|nom mihi|ego|dat,pers,datag in|in|adacc iter|iter|acc,adacc,neut3 impendenda|impendo|gerv,pass,nom est|sum|esse ; quantum|quantus|acc pecūniae|pecunia|gen,partgen Hermippus|hermippus|nom petet|peto|v3s,fut ? »','Titus laughs: "Well said, wife. But I have to spend a lot of money on the journey; how much money will Hermippus ask?"'],
 ['Avus|avus|nom : « Nōlī|nolo|imp,noli dubitāre|dubito|inf , nam|nam| servus|servus|nom validus|validus|adj,nom tibi|tu|dat,pers nōn|non|conj inūtilis|inutilis|adj,nom,decl3 erit|sum|esse,fut , quia|quia| in|in|inabl nāve|navis|inabl,decl3 labōrāre|laboro|inf poterit|possum|poss,v3s,fut . » Itaque|itaque| Titus|titus|nom servum|servus|acc mittit|mitto|v3s , ut|ut2|ut Hermippum|hermippus|acc ad|ad|adacc vīllam|villa|acc,adacc vocet|voco|v3s,subjpr,ut,seq .','Grandfather: "Don\'t hesitate; a strong slave will not be useless to you, for he will be able to work on the ship." So Titus sends a slave to call Hermippus to the farmhouse.']],
 comp:[
-['Quid lēx vetat?',['Servum fugitīvum cēlāre.','Servōs emere.','Servōs līberāre.'],'v:lex'],
+['Quid lēx vetat?',['Servum fugitīvum cēlāre.','Servōs in forō emere.','Servōs fugitīvōs pūnīre.'],'v:lex'],
 ['Quid servō fugitīvō faciendum est, ut lēx iubet?',['Dominō suō reddendus est.','Līberandus est.','In Graeciam mittendus est.'],'g:gerv'],
 ['Quis Dāvō ignōscere dēbet, ut Titus dīcit?',['Dominus eius.','Titus.','Claudia.'],'v:ignosco'],
 ['Quid Aurēlia Titum facere iubet?',['Dāvum ab Hermippō emere.','Dāvum cēlāre.','Hermippum pūnīre.'],'g:imp'],
-['Cūr servus validus Titō ūtilis erit?',['In nāve labōrāre poterit.','Coquus bonus est.','Litterās scit.'],'v:validus']],
+['Cūr servus validus Titō ūtilis erit?',['In nāve labōrāre poterit.','Coquus bonus esse dīcitur.','Litterās Graecās scit.'],'v:validus']],
 form:[
 ['Servus fugitīvus dominō ___ est.',['reddendus','redditus','reddēns'],'g:gerv','A runaway slave must be given back to his master.'],
 ['Lēgēs nōbīs ___ sunt.',['servandae','servātae','servantēs'],'g:gerv','We must keep the laws.'],
@@ -126,10 +126,10 @@ sents:[
 ['Hermippus|hermippus|nom rīdet|rideo|v3s : « Accipiō|accipio|v1s ; quisquis|quisquis|nom,quisquis tēcum|tu|abl,pers dē|de|prepabl pretiō|pretium|abl,prepabl agit|ago|v3s , semper|semper| vincitur|vinco|pass3,v3s ! » Pecūniā|pecunia|abl,ablabs numerātā|numero|perf,pass,perfpass,abl,ablabs , Hermippus|hermippus|nom abit|abeo|v3s , et|et|conj Dāvus|davus|nom nunc|nunc| Titī|titus|gen est|sum|esse .','Hermippus laughs: "I accept; whoever bargains with you about a price is always beaten!" When the money has been counted out, Hermippus leaves, and Davus now belongs to Titus.']],
 comp:[
 ['Quid Hermippus dē eō quī Dāvum cēlāverit dīcit?',['Poenās dabit.','Praemium accipiet.','Laudābitur.'],'g:quisquis'],
-['Quid Hermippō faciendum est, ut ipse dīcit?',['Dāvus eī inveniendus et pūniendus est.','Dāvus ei līberandus est.','Dāvō ignōscendum est.'],'g:gerv'],
+['Quid Hermippō faciendum est, ut ipse dīcit?',['Dāvus eī inveniendus et pūniendus est.','Dāvus eī līberandus et laudandus est.','Dāvō ignōscendum et parcendum est.'],'g:gerv'],
 ['Cūr Hermippus Dāvum cōram omnibus cruciāre vult?',['Ut cēterī servī timeant.','Ut Titus rīdeat.','Ut Dāvus discat nāvigāre.'],'g:ut'],
 ['Quantī Hermippus Dāvum valēre dīcit?',['Mīlle sēstertiōs.','Octingentōs sēstertiōs.','Nihil.'],'v:sestertius'],
-['Quid Titus tandem prō Dāvō dat?',['Octingentōs quīnquāgintā sēstertiōs et amphoram vīnī.','Mīlle sēstertiōs et duās amphorās vīnī.','Nōngentōs sēstertiōs sine vīnō.'],'g:num']],
+['Quid Titus tandem prō Dāvō dat?',['Octingentōs quīnquāgintā sēstertiōs et amphoram vīnī.','Mīlle ducentōs sēstertiōs et duās amphorās vīnī.','Nōngentōs quīnquāgintā sēstertiōs sine vīnō.'],'g:num']],
 form:[
 ['Dāvus mihi ___ est.',['pūniendus','pūnītus','pūniēns'],'g:gerv','I must punish Davus.'],
 ['Statim mihi ___ est!',['reddendus','reddit','reddēns'],'g:gerv','He must be given back to me at once!'],
